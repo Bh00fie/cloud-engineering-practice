@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools for Google Cloud — GCP ACE Exam Guide</title>
+<meta name="description" content="Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center for the ACE exam: what each one is for and how to tell them apart, plus free sample questions.">
+<link rel="canonical" href="https://cloudaceprep.com/topics/ai-tools-for-google-cloud/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Tools for Google Cloud — GCP ACE Exam Guide">
+<meta property="og:description" content="Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center for the ACE exam: what each one is for and how to tell them apart, plus free sample questions.">
+<meta property="og:url" content="https://cloudaceprep.com/topics/ai-tools-for-google-cloud/">
+<meta property="og:site_name" content="GCP ACE Practice">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Tools for Google Cloud — GCP ACE Exam Guide">
+<meta name="twitter:description" content="Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center for the ACE exam: what each one is for and how to tell them apart, plus free sample questions.">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
+<link rel="stylesheet" href="../../styles/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"AI Tools for Google Cloud","item":"https://cloudaceprep.com/topics/ai-tools-for-google-cloud/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: AI Tools for Google Cloud — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — AI Tools for Google Cloud"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"A platform team wants developers to deploy only from infrastructure designs that the team has approved, choosing one and customizing it for their own application. What should the platform team do?","acceptedAnswer":{"@type":"Answer","text":"Publish templates to an Application Design Center catalog — In Application Design Center a platform team creates application templates and publishes approved ones to a catalog, and developers pick one, customize a draft and deploy it. Instance templates only describe VMs, not whole application designs. Artifact Registry holds build artifacts, and an asset snapshot is an inventory rather than something to deploy."}},{"@type":"Question","name":"Your company has Gemini Code Assist Enterprise. A developer works in a local terminal and wants an AI agent that can read a repository, fix a failing test across several files and run commands, using built-in tools and MCP servers. Which tool fits?","acceptedAnswer":{"@type":"Answer","text":"Gemini CLI, run from the repository folder — Gemini CLI is an open source AI agent for the terminal that works in a reason-and-act loop with built-in tools and local or remote MCP servers, which suits multi-file fixes. The gcloud CLI manages Google Cloud resources but is not a coding agent, and Application Design Center designs and deploys application infrastructure rather than repairing source code. Google now also suggests Antigravity CLI for work with its latest models."}},{"@type":"Question","name":"You select a folder in the Google Cloud console and want Gemini Cloud Assist to answer questions about the applications in that folder, for example in Cloud Asset Inventory. Besides setting up Cloud Assist, what must be in place on the folder?","acceptedAnswer":{"@type":"Answer","text":"Application management is enabled on it — At folder level, Gemini Cloud Assist answers only about the applications related to that folder, in products that support applications, and application management must be enabled on the folder. For anything else, select a project. A billing export and an asset feed serve cost analysis and change notifications, and Shared VPC is a networking setup."}},{"@type":"Question","name":"Your team gives Google Antigravity agents multi-step coding tasks. Reviewers want to check the agent's intended approach and a record of what it did, without reading the whole chat. What should they review?","acceptedAnswer":{"@type":"Answer","text":"The Artifacts, such as plans and walkthroughs — Antigravity agents produce Artifacts, which are reviewable outputs such as implementation plans, walkthroughs and screenshots, and code changes can be inspected separately as diffs. Cloud Audit Logs record Google Cloud API activity, not an agent's plan. Cloud Build history and Cloud Trace describe builds and request latency."}},{"@type":"Question","name":"Your company has its own Terraform module for a hardened database setup. Developers should be able to place it in designs next to Google's components in Application Design Center. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Import the module as a component — Application Design Center components can be Google-designed or imported from your own Terraform modules, so importing lets developers connect it with other components on the canvas. A Helm chart packages Kubernetes manifests, not a Terraform module. Labels are key-value metadata and custom roles are IAM permission sets."}},{"@type":"Question","name":"You are on a borrowed laptop with only a web browser. Your team has Gemini Code Assist Standard, and you want to use Gemini CLI on your Google Cloud project with the least setup. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Open Cloud Shell and run Gemini CLI there — Gemini CLI is available in Cloud Shell without additional setup, and Cloud Shell runs in the browser. Creating a VM or building a container adds infrastructure that you would have to configure and clean up. Installing tools on a borrowed laptop is more work and may not be allowed."}}]}</script>
+</head>
+<body>
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
+  <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / AI Tools for Google Cloud</p>
+  <h1>AI Tools for Google Cloud</h1>
+  <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
+  the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
+
+  <p>The current exam guide names four AI tools under planning and implementing. The exam is for engineers, not for fans of any one tool, so the useful question is always the same: which one fits this job, and who approves what it does?</p>
+  <p><strong>Gemini CLI</strong> is an open source AI agent for the terminal. It can read a repository, edit files and run commands, and it's already installed in Cloud Shell. How much it may do alone is a setting: plan mode only reads and proposes, the default mode asks before each change, and the more automatic modes ask less. <strong>Google Antigravity</strong> gives agents longer coding tasks and has them hand back <em>Artifacts</em>, such as plans and walkthroughs, so a person can check the approach without reading the whole conversation.</p>
+  <p><strong>Gemini Cloud Assist</strong> lives in the Google Cloud console. It answers questions about your own resources, turns written requirements into a proposed architecture, and can investigate an alert or an error log and suggest likely causes. <strong>Application Design Center</strong> is where those designs live: a platform team builds templates on a canvas from components, publishes approved ones to a catalog, and developers deploy from it. It can also give you the Terraform.</p>
+  <p>These sit next to infrastructure as code, not in place of it. Terraform, Config Connector, Helm and Fabric FAST still describe what should exist. The AI tools help you write, check and understand it.</p>
+
+  <div class="card">
+    <h3>Exam tips for this topic</h3>
+    <ul>
+      <li>Terminal and a repository: Gemini CLI. The console and your own running resources: Gemini Cloud Assist.</li>
+      <li>Approved, reusable designs for many developers: Application Design Center templates and catalogs.</li>
+      <li>If the question says the tool must not change anything, look for the read-only option, such as plan mode.</li>
+    </ul>
+  </div>
+
+  <div class="ad-slot" data-ad-name="contentPage"></div>
+
+  <h2>Sample questions — AI Tools for Google Cloud</h2>
+  <p>These 6 questions are drawn from our full bank of 745 to show the style and
+  depth you'll get in the app. Each comes with the full explanation you'd see after answering
+  in a real practice session.</p>
+  <div class="card q-card">
+    <span class="topic">Application Design Center</span>
+    <p class="qtext">A platform team wants developers to deploy only from infrastructure designs that the team has approved, choosing one and customizing it for their own application. What should the platform team do?</p>
+    <ul class="opts">
+      <li>Save Compute Engine instance templates in a shared project</li>
+      <li>Store container images in an Artifact Registry repository</li>
+      <li>Export a Cloud Asset Inventory snapshot for developers</li>
+      <li class="correct">Publish templates to an Application Design Center catalog<span class="tag">Correct</span></li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> In Application Design Center a platform team creates application templates and publishes approved ones to a catalog, and developers pick one, customize a draft and deploy it. Instance templates only describe VMs, not whole application designs. Artifact Registry holds build artifacts, and an asset snapshot is an inventory rather than something to deploy.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Gemini CLI</span>
+    <p class="qtext">Your company has Gemini Code Assist Enterprise. A developer works in a local terminal and wants an AI agent that can read a repository, fix a failing test across several files and run commands, using built-in tools and MCP servers. Which tool fits?</p>
+    <ul class="opts">
+      <li>gcloud CLI, run with the interactive shell</li>
+      <li class="correct">Gemini CLI, run from the repository folder<span class="tag">Correct</span></li>
+      <li>Cloud Code, used to deploy to a test cluster</li>
+      <li>Application Design Center, using its canvas</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> Gemini CLI is an open source AI agent for the terminal that works in a reason-and-act loop with built-in tools and local or remote MCP servers, which suits multi-file fixes. The gcloud CLI manages Google Cloud resources but is not a coding agent, and Application Design Center designs and deploys application infrastructure rather than repairing source code. Google now also suggests Antigravity CLI for work with its latest models.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Gemini Cloud Assist</span>
+    <p class="qtext">You select a folder in the Google Cloud console and want Gemini Cloud Assist to answer questions about the applications in that folder, for example in Cloud Asset Inventory. Besides setting up Cloud Assist, what must be in place on the folder?</p>
+    <ul class="opts">
+      <li>A billing export to BigQuery is set on it</li>
+      <li>An asset feed to Pub/Sub is created on it</li>
+      <li class="correct">Application management is enabled on it<span class="tag">Correct</span></li>
+      <li>A Shared VPC host is attached under it</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> At folder level, Gemini Cloud Assist answers only about the applications related to that folder, in products that support applications, and application management must be enabled on the folder. For anything else, select a project. A billing export and an asset feed serve cost analysis and change notifications, and Shared VPC is a networking setup.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Google Antigravity</span>
+    <p class="qtext">Your team gives Google Antigravity agents multi-step coding tasks. Reviewers want to check the agent&#39;s intended approach and a record of what it did, without reading the whole chat. What should they review?</p>
+    <ul class="opts">
+      <li>The Cloud Audit Logs entries of the linked project</li>
+      <li>The Cloud Build history of the repository</li>
+      <li>The Cloud Trace spans for the application</li>
+      <li class="correct">The Artifacts, such as plans and walkthroughs<span class="tag">Correct</span></li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> Antigravity agents produce Artifacts, which are reviewable outputs such as implementation plans, walkthroughs and screenshots, and code changes can be inspected separately as diffs. Cloud Audit Logs record Google Cloud API activity, not an agent&#39;s plan. Cloud Build history and Cloud Trace describe builds and request latency.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Application Design Center</span>
+    <p class="qtext">Your company has its own Terraform module for a hardened database setup. Developers should be able to place it in designs next to Google&#39;s components in Application Design Center. What should you do?</p>
+    <ul class="opts">
+      <li class="correct">Import the module as a component<span class="tag">Correct</span></li>
+      <li>Attach the module to it as a resource label</li>
+      <li>Publish it as a Helm chart</li>
+      <li>Register it as a custom role</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> Application Design Center components can be Google-designed or imported from your own Terraform modules, so importing lets developers connect it with other components on the canvas. A Helm chart packages Kubernetes manifests, not a Terraform module. Labels are key-value metadata and custom roles are IAM permission sets.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Gemini CLI</span>
+    <p class="qtext">You are on a borrowed laptop with only a web browser. Your team has Gemini Code Assist Standard, and you want to use Gemini CLI on your Google Cloud project with the least setup. What should you do?</p>
+    <ul class="opts">
+      <li>Create a VM, install Node.js, then add the CLI</li>
+      <li>Install the gcloud CLI and the CLI on the laptop</li>
+      <li class="correct">Open Cloud Shell and run Gemini CLI there<span class="tag">Correct</span></li>
+      <li>Build a container with the CLI for Cloud Run</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> Gemini CLI is available in Cloud Shell without additional setup, and Cloud Shell runs in the browser. Creating a VM or building a container adds infrastructure that you would have to configure and clean up. Installing tools on a borrowed laptop is more work and may not be allowed.</div>
+  </div>
+
+  <div class="card band">
+    <h3>Practice this for real</h3>
+    <p>The app has dozens more questions on this and every other topic, with instant scoring,
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=2#view-home">Start practicing</a>
+  </div>
+
+  <h2>This topic shows up in</h2>
+  <div class="domain-grid">
+    <a href="../../domains/planning-and-implementing-a-cloud-solution/"><strong>Domain 2</strong>Planning and Implementing a Cloud Solution</a>
+      <a href="../../domains/ensuring-successful-operation/"><strong>Domain 3</strong>Ensuring the Successful Operation of a Cloud Solution</a>
+  </div>
+
+  <h2>Other topics</h2>
+  <div class="domain-grid">
+    <a href="../iam-roles-and-permissions/"><strong>Topic</strong>IAM Roles &amp; Permissions</a>
+      <a href="../service-accounts-and-identity/"><strong>Topic</strong>Service Accounts &amp; Identity</a>
+      <a href="../billing-pricing-and-cost-management/"><strong>Topic</strong>Billing, Pricing &amp; Cost Management</a>
+      <a href="../google-kubernetes-engine-gke/"><strong>Topic</strong>Google Kubernetes Engine (GKE)</a>
+      <a href="../gcloud-cli-commands/"><strong>Topic</strong>gcloud CLI Commands</a>
+      <a href="../choosing-the-right-compute-option/"><strong>Topic</strong>Choosing the Right Compute Option</a>
+      <a href="../compute-engine-deployment-and-operations/"><strong>Topic</strong>Compute Engine Deployment &amp; Operations</a>
+      <a href="../cloud-monitoring-logging-and-audit-logs/"><strong>Topic</strong>Cloud Monitoring, Logging &amp; Audit Logs</a>
+      <a href="../vpc-networking-and-load-balancing/"><strong>Topic</strong>VPC Networking &amp; Load Balancing</a>
+      <a href="../choosing-a-database/"><strong>Topic</strong>Choosing a Database on Google Cloud</a>
+      <a href="../resource-hierarchy-projects-and-apis/"><strong>Topic</strong>Resource Hierarchy, Projects &amp; APIs</a>
+      <a href="../cloud-storage-classes-access-and-security/"><strong>Topic</strong>Cloud Storage: Classes, Access &amp; Security</a>
+      <a href="../serverless-compute-cloud-run-and-app-engine/"><strong>Topic</strong>Serverless Compute: Cloud Run &amp; App Engine</a>
+      <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
+      <a href="../infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
+  </div>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
+</footer>
+<!-- Analytics + ad config/loaders — both inert (no script requests, no
+     cookies, no DOM insertion) while their respective config values are
+     empty, which is the committed default. -->
+<script defer src="../../analytics-config.js"></script>
+<script defer src="../../analytics.js"></script>
+<script defer src="../../ads-config.js"></script>
+<script defer src="../../ads.js"></script>
+</body>
+</html>

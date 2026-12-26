@@ -42,7 +42,7 @@
 <main class="wrap">
 
   <p>A project links to exactly <strong>one billing account</strong> at a time, and changing that link needs both Project Billing Manager on the project and Billing Account User on the account — a two-sided permission the exam likes to test directly. One billing account can fund many projects, which is the normal setup for an organization: central finance owns billing, individual teams own their projects.</p>
-  <p>The single most-repeated trap in this topic is that a <strong>budget alert doesn't cap spending</strong>. Budgets are set on a billing account with percentage thresholds that trigger email notifications to billing admins/users, and optionally a Pub/Sub message you could wire up to automate a response yourself — but nothing about a budget alert, by itself, stops a service from running or a bill from growing. If a question wants spend actually capped, the answer involves quotas, a programmed response to the Pub/Sub notification, or simply not provisioning more than intended in the first place.</p>
+  <p>The single most-repeated trap in this topic is that a <strong>budget alert doesn't cap spending</strong>. Budgets are set on a billing account with percentage thresholds that trigger email notifications to billing admins/users, and optionally a Pub/Sub message you could wire up to automate a response yourself — but nothing about a budget alert, by itself, stops a service from running or a bill from growing. (There is now a separate spend cap budget, but it only pauses certain services in one project.) If a question wants spend actually capped, the answer involves quotas, a programmed response to the Pub/Sub notification, or simply not provisioning more than intended in the first place.</p>
   <p>On discounts, keep <strong>sustained use</strong> and <strong>committed use</strong> straight: sustained use discounts apply automatically to steady month-long Compute Engine usage with no commitment required, while committed use discounts need a 1- or 3-year up-front commitment in exchange for a deeper discount. For visibility into what's actually being spent, Billing export to BigQuery writes detailed line-item usage and cost data (including labels) somewhere finance can run SQL against it or connect a BI tool like Looker Studio.</p>
 
   <div class="card">
@@ -57,7 +57,7 @@
   <div class="ad-slot" data-ad-name="contentPage"></div>
 
   <h2>Sample questions — Billing, Pricing &amp; Cost Management</h2>
-  <p>These 6 questions are drawn from our full bank of 658 to show the style and
+  <p>These 6 questions are drawn from our full bank of 745 to show the style and
   depth you'll get in the app. Each comes with the full explanation you'd see after answering
   in a real practice session.</p>
   <div class="card q-card">
@@ -137,12 +137,13 @@
   <h2>This topic shows up in</h2>
   <div class="domain-grid">
     <a href="../../domains/setting-up-a-cloud-solution-environment/"><strong>Domain 1</strong>Setting Up a Cloud Solution Environment</a>
-      <a href="../../domains/ensuring-successful-operation/"><strong>Domain 4</strong>Ensuring Successful Operation</a>
+      <a href="../../domains/ensuring-successful-operation/"><strong>Domain 3</strong>Ensuring the Successful Operation of a Cloud Solution</a>
   </div>
 
   <h2>Other topics</h2>
   <div class="domain-grid">
-    <a href="../iam-roles-and-permissions/"><strong>Topic</strong>IAM Roles &amp; Permissions</a>
+    <a href="../ai-tools-for-google-cloud/"><strong>Topic</strong>AI Tools for Google Cloud</a>
+      <a href="../iam-roles-and-permissions/"><strong>Topic</strong>IAM Roles &amp; Permissions</a>
       <a href="../service-accounts-and-identity/"><strong>Topic</strong>Service Accounts &amp; Identity</a>
       <a href="../google-kubernetes-engine-gke/"><strong>Topic</strong>Google Kubernetes Engine (GKE)</a>
       <a href="../gcloud-cli-commands/"><strong>Topic</strong>gcloud CLI Commands</a>

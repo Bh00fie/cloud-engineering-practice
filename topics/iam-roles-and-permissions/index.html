@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"IAM Roles & Permissions","item":"https://cloudaceprep.com/topics/iam-roles-and-permissions/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: IAM Roles & Permissions — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — IAM Roles & Permissions"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"A developer on your team hits a permission error attaching a service account to their new VM. Which role must a user hold ON the service account to attach it (i.e., 'act as' it)?","acceptedAnswer":{"@type":"Answer","text":"roles/iam.serviceAccountUser on that service account — serviceAccountUser gates who can deploy workloads AS the SA — a critical privilege-escalation control: whoever can act as an SA effectively has its powers. Deployment always checks it."}},{"@type":"Question","name":"Which best describes how IAM policy inheritance works?","acceptedAnswer":{"@type":"Answer","text":"Policies are inherited downward, and the effective policy is the union of the resource's policy and its ancestors' policies — IAM is additive: a resource's effective policy is the union of policies set on it and everything above it, so you cannot remove an inherited grant at a lower level (deny policies are a separate, newer mechanism). Grants at higher levels therefore deserve extra care."}},{"@type":"Question","name":"Your org must give an external auditor org-wide read-only visibility into resource configurations and IAM policies — no data access, no changes. Which role fits?","acceptedAnswer":{"@type":"Answer","text":"roles/iam.securityReviewer (plus Viewer-type roles as needed) at the organization level — Security Reviewer grants list/get on IAM policies and security configs — audit visibility without modification or data reads. Admin/Owner/Editor all allow changes."}},{"@type":"Question","name":"What are the three basic (primitive) roles that predate predefined roles?","acceptedAnswer":{"@type":"Answer","text":"Owner, Editor, Viewer — Owner, Editor, and Viewer are the legacy basic roles that apply broadly across all services in a project. Google recommends predefined (or custom) roles instead because basic roles are far too coarse for least-privilege access."}},{"@type":"Question","name":"You need to check from the CLI which roles a specific user holds on your project before an access review. Which gcloud command shows this?","acceptedAnswer":{"@type":"Answer","text":"gcloud projects get-iam-policy PROJECT --flatten=bindings --filter=bindings.members:user:ana@example.com --format='table(bindings.role)' — You inspect the policy and filter bindings by member (the console's IAM page does this visually; Policy Analyzer answers 'who can access what' at scale). The other commands don't exist."}},{"@type":"Question","name":"Which statement about the basic Editor role is a reason Google discourages its use in production?","acceptedAnswer":{"@type":"Answer","text":"It grants broad modify permissions across nearly all services, violating least privilege — Editor lets a principal modify almost every resource type in a project — far more than most jobs need — so a compromise of that account is catastrophic. Predefined roles scope permissions to a service and function. The other statements are simply false."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: IAM Roles & Permissions — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — IAM Roles & Permissions"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"A developer on your team hits a permission error attaching a service account to their new VM. Which role must a user hold ON the service account to attach it (i.e., 'act as' it)?","acceptedAnswer":{"@type":"Answer","text":"roles/iam.serviceAccountUser on that service account — serviceAccountUser gates who can deploy workloads AS the SA — a critical privilege-escalation control: whoever can act as an SA effectively has its powers. Deployment always checks it."}},{"@type":"Question","name":"Which best describes how IAM policy inheritance works?","acceptedAnswer":{"@type":"Answer","text":"Policies are inherited downward, and the effective policy is the union of the resource's policy and its ancestors' policies — IAM is additive: a resource's effective policy is the union of policies set on it and everything above it, so you cannot remove an inherited grant at a lower level (deny policies are a separate, newer mechanism). Grants at higher levels therefore deserve extra care."}},{"@type":"Question","name":"Your org must give an external auditor org-wide read-only visibility into resource configurations and IAM policies — no data access, no changes. Which role fits?","acceptedAnswer":{"@type":"Answer","text":"roles/iam.securityReviewer (plus Viewer-type roles as needed) at the organization level — Security Reviewer grants list/get on IAM policies and security configs — audit visibility without modification or data reads. Admin/Owner/Editor all allow changes."}},{"@type":"Question","name":"What are the three basic (primitive) roles that predate predefined roles?","acceptedAnswer":{"@type":"Answer","text":"Owner, Editor, Viewer — Owner, Editor, and Viewer are the legacy basic (primitive) roles that apply broadly across the services in a project; IAM now also has Admin, Writer, and Reader basic roles. Google recommends predefined (or custom) roles instead of basic roles because they are far too coarse for least-privilege access."}},{"@type":"Question","name":"You need to check from the CLI which roles a specific user holds on your project before an access review. Which gcloud command shows this?","acceptedAnswer":{"@type":"Answer","text":"gcloud projects get-iam-policy PROJECT --flatten=bindings --filter=bindings.members:user:ana@example.com --format='table(bindings.role)' — You inspect the policy and filter bindings by member (the console's IAM page does this visually; Policy Analyzer answers 'who can access what' at scale). The other commands don't exist."}},{"@type":"Question","name":"Which statement about the basic Editor role is a reason Google discourages its use in production?","acceptedAnswer":{"@type":"Answer","text":"It grants broad modify permissions across nearly all services, violating least privilege — Editor lets a principal modify almost every resource type in a project — far more than most jobs need — so a compromise of that account is catastrophic. Predefined roles scope permissions to a service and function. The other statements are simply false."}}]}</script>
 </head>
 <body>
 <header class="page-sky">
@@ -57,7 +57,7 @@
   <div class="ad-slot" data-ad-name="contentPage"></div>
 
   <h2>Sample questions — IAM Roles &amp; Permissions</h2>
-  <p>These 6 questions are drawn from our full bank of 658 to show the style and
+  <p>These 6 questions are drawn from our full bank of 745 to show the style and
   depth you'll get in the app. Each comes with the full explanation you'd see after answering
   in a real practice session.</p>
   <div class="card q-card">
@@ -98,11 +98,11 @@
     <p class="qtext">What are the three basic (primitive) roles that predate predefined roles?</p>
     <ul class="opts">
       <li class="correct">Owner, Editor, Viewer<span class="tag">Correct</span></li>
-      <li>Admin, Writer, Reader</li>
+      <li>Creator, Modifier, Reader</li>
       <li>Root, User, Guest</li>
       <li>Manager, Contributor, Auditor</li>
     </ul>
-    <div class="explain"><strong>Why:</strong> Owner, Editor, and Viewer are the legacy basic roles that apply broadly across all services in a project. Google recommends predefined (or custom) roles instead because basic roles are far too coarse for least-privilege access.</div>
+    <div class="explain"><strong>Why:</strong> Owner, Editor, and Viewer are the legacy basic (primitive) roles that apply broadly across the services in a project; IAM now also has Admin, Writer, and Reader basic roles. Google recommends predefined (or custom) roles instead of basic roles because they are far too coarse for least-privilege access.</div>
   </div>
   <div class="card q-card">
     <span class="topic">IAM</span>
@@ -131,18 +131,19 @@
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
     the ones you get wrong brought back to you, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=5#view-home">Start practicing</a>
+    <a class="cta" href="../../?domain=4#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
   <div class="domain-grid">
     <a href="../../domains/setting-up-a-cloud-solution-environment/"><strong>Domain 1</strong>Setting Up a Cloud Solution Environment</a>
-      <a href="../../domains/configuring-access-and-security/"><strong>Domain 5</strong>Configuring Access and Security</a>
+      <a href="../../domains/configuring-access-and-security/"><strong>Domain 4</strong>Configuring Access and Security</a>
   </div>
 
   <h2>Other topics</h2>
   <div class="domain-grid">
-    <a href="../service-accounts-and-identity/"><strong>Topic</strong>Service Accounts &amp; Identity</a>
+    <a href="../ai-tools-for-google-cloud/"><strong>Topic</strong>AI Tools for Google Cloud</a>
+      <a href="../service-accounts-and-identity/"><strong>Topic</strong>Service Accounts &amp; Identity</a>
       <a href="../billing-pricing-and-cost-management/"><strong>Topic</strong>Billing, Pricing &amp; Cost Management</a>
       <a href="../google-kubernetes-engine-gke/"><strong>Topic</strong>Google Kubernetes Engine (GKE)</a>
       <a href="../gcloud-cli-commands/"><strong>Topic</strong>gcloud CLI Commands</a>

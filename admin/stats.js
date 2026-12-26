@@ -11,9 +11,22 @@
 // ---------------------------------------------------------------------------
 "use strict";
 const { execSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
 
 const PROJECT = "ace-practice-91738";
-const DOMAINS = { 1: "Setup", 2: "Planning", 3: "Deploying", 4: "Operations", 5: "Security" };
+// Question ids never change, but the exam guide's sections do, so the section
+// comes from the question bank and not from the id.
+const domainOf = new Map();
+{
+  const bank = { QUESTION_BANK: [] };
+  const dir = path.join(__dirname, "..", "data");
+  for (const file of fs.readdirSync(dir)) {
+    new Function("window", fs.readFileSync(path.join(dir, file), "utf8"))(bank);
+  }
+  for (const q of bank.QUESTION_BANK) domainOf.set(q.id, q.domain);
+}
+const DOMAINS = { 1: "Set up", 2: "Plan and implement", 3: "Operate", 4: "Access" };
 
 function token() {
   try {
@@ -52,7 +65,7 @@ function analyze(doc) {
   const perDomain = {};
   for (const [qid, at] of Object.entries(attempts)) {
     c += at.c; w += at.w;
-    const d = qid.match(/^d(\d)-/)?.[1];
+    const d = domainOf.get(qid);
     if (d) {
       perDomain[d] = perDomain[d] || { c: 0, t: 0 };
       perDomain[d].c += at.c;
@@ -87,7 +100,7 @@ function analyze(doc) {
   console.log(`\n${rows.length} user(s) — project ${PROJECT}\n`);
   console.table(rows.map((r) => ({
     Email: r.email,
-    "Covered (of 658)": r.covered,
+    [`Covered (of ${domainOf.size})`]: r.covered,
     Answers: r.answered,
     "Accuracy": r.accuracy + "%",
     Sessions: r.sessions,

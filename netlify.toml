@@ -13,3 +13,16 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The exam guide went from five domains to four, so planning and deploying are
+# now one page.
+[[redirects]]
+  from = "/domains/planning-and-configuring-a-cloud-solution/*"
+  to = "/domains/planning-and-implementing-a-cloud-solution/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/domains/deploying-and-implementing-a-cloud-solution/*"
+  to = "/domains/planning-and-implementing-a-cloud-solution/"
+  status = 301
+  force = true
