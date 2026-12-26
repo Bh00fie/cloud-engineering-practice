@@ -1304,7 +1304,7 @@ function buildAboutPage() {
   <h2>What this is</h2>
   <p>${esc(SITE_NAME)} is a self-contained practice app: 658 multiple-choice and multiple-select
   questions across the exam's five official domains, each with a full written explanation, a
-  120-minute mock exam that mirrors the real exam's domain weighting, and free progress tracking.
+  120-minute mock exam that covers every domain, and free progress tracking.
   There's no paywall and no account requirement to start practicing.</p>
 
   <h2>About the questions</h2>
@@ -1555,7 +1555,7 @@ function buildHomeSeoBlock() {
     featureList: [
       "658 original practice questions across all 5 ACE exam domains",
       "Written explanation after every answer",
-      "120-minute timed mock exam matching the real exam's domain weighting",
+      "120-minute timed mock exam covering every domain",
       "Per-domain practice and a mode that brings back the questions you missed",
       "Progress tracking with charts, synced to the cloud when signed in",
     ],

@@ -9,6 +9,28 @@ can see whether you're improving.
 
 ---
 
+## How it differs
+
+| | Typical | Here |
+| --- | --- | --- |
+| Paid practice sets (Udemy and similar) | Roughly 100 to 350 questions, bought per course | 658 questions, free |
+| Free question pages (blogs, training sites) | 20 to 100 or so questions on one long page, or more once you register | All 658 without an account |
+| "Exam dump" sites | Claimed real exam questions, which break the certification's rules | Written for this app from public documentation |
+| Progress | A score per test | One picture of every question: seen, cleared or still wrong |
+
+- **You can see what is left.** Every question is a puff in one cloud, so "am I ready?" has a visible answer.
+- **Wrong answers don't slip away.** They keep raining until you get them right, and one button brings them all back.
+- **Every answer is explained**, including why the tempting wrong ones are wrong.
+
+What others do better, and what to fix first:
+
+- **The exam changed on 30 June 2026.** Google's [current guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf)
+  has four sections weighted 20/30/30/20, and names newer tools such as Gemini Cloud Assist. This bank still
+  follows the earlier five-domain guide. Some paid sets have already been updated for it.
+- **No one certified has reviewed the questions.** Paid sets often say who wrote theirs.
+
+---
+
 ## Quick start
 
 **No installation is required.** The app is plain HTML/CSS/JavaScript with zero
@@ -98,7 +120,7 @@ sitemap.xml         Generated: lists every indexable URL for search engines
 robots.txt          Generated: allows crawling, points crawlers at sitemap.xml
 ```
 
-The per-domain question counts mirror the official exam weighting
+The per-domain question counts follow the weighting of the exam guide used before 30 June 2026
 (~20% / 18% / 22% / 20% / 20%).
 
 ---
@@ -300,7 +322,7 @@ Whichever you choose, `privacy/index.html` should be updated to match before goi
 | Mode | What it does |
 |---|---|
 | **Quick quiz** | 10 questions from all domains. Good for a daily rep. |
-| **Mock exam** | 50 questions in the real exam's domain proportions, with a **120-minute countdown timer** (auto-submits at zero). The real exam passing bar is roughly 70%. |
+| **Mock exam** | 50 questions from all five domains, with a **120-minute countdown timer** (auto-submits at zero). The real exam passing bar is roughly 70%. |
 | **Domain practice** | 20 questions from a single domain you pick — drill your weak areas. |
 | **Review missed** | Rebuilds a quiz from every question you *last answered incorrectly* (up to 30 at a time). Clear this list regularly. |
 
@@ -310,7 +332,7 @@ Whichever you choose, `privacy/index.html` should be updated to match before goi
 2. Click **Check answer** (or press **Enter**; keys **1–9** select options).
 3. You immediately see whether you were right, which option was correct, and a
    short explanation covering the reasoning and the traps in the wrong options.
-4. **Next** moves on. **End session** saves what you've answered so far and exits.
+4. **Next** moves on. **End quiz** saves what you've answered so far and exits.
 
 ### How questions are chosen (spaced practice)
 The app deliberately does *not* pick uniformly at random:
