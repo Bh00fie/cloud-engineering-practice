@@ -14,7 +14,7 @@ const DOMAINS = {
 };
 
 // The current exam guide weights its four sections 20/30/30/20. This is that,
-// applied to a 50-question mock. (Until mid-2026 there were five sections.)
+// applied to a 50-question mock. The site used to follow an older guide with five.
 const MOCK_MIX = { 1: 10, 2: 15, 3: 15, 4: 10 };
 
 const STORE_KEY = "gcp-ace-progress-v1";

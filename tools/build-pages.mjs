@@ -127,10 +127,13 @@ const DOMAINS = [
        it's gone for good and its ID can never be reused), on <strong>billing</strong> (a
        billing account can fund many projects; budgets and budget alerts don't cap spend by
        themselves — they only notify), and on <strong>Cloud Identity</strong> versus a
-       Google Workspace account for managing users who don't need Gmail or Docs.`,
+       Google Workspace account for managing users who don't need Gmail or Docs. The current
+       guide adds <strong>Workforce Identity Federation</strong>, which lets people sign in through
+       an outside identity provider without any accounts being created for them in Google.`,
       `The other recurring theme is tooling: knowing what the <strong>Cloud SDK</strong>
        (<code>gcloud</code>, <code>gsutil</code>, <code>bq</code>) does versus the Console
        versus Cloud Shell, how to enable APIs a project needs before using a service, and
+       how <strong>Cloud Asset Inventory</strong> lists what you already have, and
        the difference between a user account and a service account from day one — you'll
        see service accounts again in much more depth in Domain 4.`,
     ],
@@ -214,7 +217,15 @@ const DOMAINS = [
        Recommender's rightsizing suggestions, and knowing that committed use discounts and
        sustained use discounts are different mechanisms (one requires a commitment up
        front, the other applies automatically to steady usage within a month). Finally,
-       patch management via OS Config and basic maintenance windows round out the domain.`,
+       patch management with VM Manager and basic maintenance windows round out the domain.`,
+      `The current guide also expects you to know the places that bring it all together.
+       <strong>Cloud Hub</strong> shows open alerts, incidents and upcoming maintenance for a project or
+       application on one page. <strong>Personalized Service Health</strong> tells you which Google
+       incidents touch your projects. <strong>Database Center</strong> does the same for a fleet of
+       databases. <strong>Observability Analytics</strong> (formerly Log Analytics) runs SQL over logs,
+       and a <strong>Gemini Cloud Assist</strong> investigation can start from an alert or a log entry
+       and suggest likely causes. You may also be asked about running agents on <strong>Agent
+       Runtime</strong>, and about Workbench notebooks and Cloud Workstations.`,
     ],
     tips: [
       "An alerting policy without a notification channel fires silently — always check that a channel (email, SMS, Pub/Sub) is actually attached.",
@@ -244,7 +255,8 @@ const DOMAINS = [
        to distributing a downloaded JSON key — key management (rotation, and never
        committing a key to source control) is a frequent exam trap. Understand
        impersonation and short-lived credentials as the modern alternative to long-lived
-       keys.`,
+       keys, and <strong>Workload Identity Federation</strong> as the way software outside Google
+       Cloud (a CI pipeline, a job on AWS or Azure) gets access with no key at all.`,
       `Beyond IAM proper, expect <strong>organization policies</strong> (constraints applied
        at the org/folder/project level — e.g., restricting VM external IPs or which regions
        resources can be created in) and basic <strong>data protection</strong>: Google
@@ -270,6 +282,38 @@ const DOMAINS = [
 // ---------------------------------------------------------------------------
 
 const TOPICS = [
+  {
+    slug: "ai-tools-for-google-cloud",
+    title: "AI Tools for Google Cloud",
+    matchTopics: ["Gemini CLI", "Google Antigravity", "Gemini Cloud Assist", "Application Design Center"],
+    primaryDomain: 2,
+    relatedDomains: [2, 3],
+    metaDescription:
+      "Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center for the ACE exam: what each one is for and how to tell them apart, plus free sample questions.",
+    intro: [
+      `The current exam guide names four AI tools under planning and implementing. The exam is for
+       engineers, not for fans of any one tool, so the useful question is always the same: which one
+       fits this job, and who approves what it does?`,
+      `<strong>Gemini CLI</strong> is an open source AI agent for the terminal. It can read a repository,
+       edit files and run commands, and it's already installed in Cloud Shell. How much it may do alone is
+       a setting: plan mode only reads and proposes, the default mode asks before each change, and the
+       more automatic modes ask less. <strong>Google Antigravity</strong> gives agents longer coding
+       tasks and has them hand back <em>Artifacts</em>, such as plans and walkthroughs, so a person can
+       check the approach without reading the whole conversation.`,
+      `<strong>Gemini Cloud Assist</strong> lives in the Google Cloud console. It answers questions about
+       your own resources, turns written requirements into a proposed architecture, and can investigate an
+       alert or an error log and suggest likely causes. <strong>Application Design Center</strong> is where
+       those designs live: a platform team builds templates on a canvas from components, publishes approved
+       ones to a catalog, and developers deploy from it. It can also give you the Terraform.`,
+      `These sit next to infrastructure as code, not in place of it. Terraform, Config Connector, Helm and
+       Fabric FAST still describe what should exist. The AI tools help you write, check and understand it.`,
+    ],
+    tips: [
+      "Terminal and a repository: Gemini CLI. The console and your own running resources: Gemini Cloud Assist.",
+      "Approved, reusable designs for many developers: Application Design Center templates and catalogs.",
+      "If the question says the tool must not change anything, look for the read-only option, such as plan mode.",
+    ],
+  },
   {
     slug: "iam-roles-and-permissions",
     title: "IAM Roles & Permissions",
@@ -359,7 +403,8 @@ const TOPICS = [
        spending</strong>. Budgets are set on a billing account with percentage thresholds that
        trigger email notifications to billing admins/users, and optionally a Pub/Sub message you
        could wire up to automate a response yourself — but nothing about a budget alert, by
-       itself, stops a service from running or a bill from growing. If a question wants spend
+       itself, stops a service from running or a bill from growing. (There is now a separate spend cap
+       budget, but it only pauses certain services in one project.) If a question wants spend
        actually capped, the answer involves quotas, a programmed response to the Pub/Sub
        notification, or simply not provisioning more than intended in the first place.`,
       `On discounts, keep <strong>sustained use</strong> and <strong>committed use</strong>
@@ -1153,6 +1198,24 @@ function buildTopicsIndexPage() {
 `;
   return head + belowSky(body) + FOOTER("../");
 }
+
+const WHATS_NEW = `<h2>The current exam guide</h2>
+  <p>Google's current guide covers exams taken in English on or after June 30, 2026. If your study
+  material still talks about five domains, it follows an older one. These are the names most likely
+  to be new to you:</p>
+  <ul>
+    <li><strong>AI tools:</strong> Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application
+      Design Center. <a href="../topics/ai-tools-for-google-cloud/">What each one is for</a>.</li>
+    <li><strong>Running agents:</strong> Agent Runtime on Gemini Enterprise Agent Platform (formerly
+      Vertex AI Agent Engine).</li>
+    <li><strong>Firewalls:</strong> Cloud NGFW policies and secure tags, next to VPC firewall rules.</li>
+    <li><strong>File storage:</strong> Google Cloud NetApp Volumes and Managed Lustre, next to Filestore.</li>
+    <li><strong>Operations:</strong> Cloud Hub, Database Center and Personalized Service Health.</li>
+    <li><strong>Sign-in:</strong> Workforce Identity Federation, for people who use another company's
+      identity provider.</li>
+    <li><strong>New names for old products:</strong> Dataproc is now Managed Service for Apache Spark,
+      Cloud Composer is Managed Service for Apache Airflow, and Log Analytics is Observability Analytics.</li>
+  </ul>`;
 
 function buildStudyGuidePage() {
   const canonicalPath = `/study-guide/`;
