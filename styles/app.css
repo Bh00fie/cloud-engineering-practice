@@ -163,7 +163,7 @@ button.opt.wrong, button.opt.wrong:hover { border-color: var(--wrong); backgroun
 .feedback .glyph { grid-row: span 2; width: 84px; padding: 6px; border-radius: 50%; background: var(--sky); }
 .feedback .verdict { align-self: center; font: 400 26px/1.15 var(--display); }
 #q-explanation { max-width: 68ch; margin-top: 8px; font-size: 18px; line-height: 1.55; }
-#q-source { display: inline-block; padding: 10px 0 2px; font-size: 16px; }
+#q-source { grid-column: -2; justify-self: start; padding: 10px 0 2px; font-size: 16px; }
 #q-source[hidden] { display: none; }
 .feedback .glyph + .verdict { padding-top: 6px; }
 .quiz-actions { display: flex; justify-content: flex-end; margin-top: 26px; }
