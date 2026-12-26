@@ -31,30 +31,27 @@ What others do better:
 ## How it works
 
 ```mermaid
-flowchart LR
-    data[("Question bank: data/*.js")]
-    subgraph browser["Browser"]
-        app["app.js: quiz and progress"]
-        sky["sky.js: draws the cloud"]
-        local[("localStorage")]
-        auth["auth.js: sign-in and sync"]
-    end
-    build["tools/build-pages.mjs, run by hand"]
-    pages["Static study pages"]
-    netlify["Netlify hosting"]
-    fireauth["Firebase Authentication"]
-    store[("Cloud Firestore: one document per user")]
+flowchart TB
+    data[("Question bank<br/>data/*.js")]
+    build["build-pages.mjs<br/>run by hand"]
+    pages["Study pages<br/>plain HTML"]
 
-    netlify -->|"serves files"| browser
-    data --> app
-    data --> build
-    build --> pages
-    pages --> netlify
-    app --> sky
-    app <--> local
-    app <--> auth
-    auth -->|"email and password"| fireauth
-    auth <-->|"only your own document"| store
+    subgraph browser["In the browser"]
+        direction LR
+        app["app.js<br/>quiz and progress"] --> sky["sky.js<br/>draws the cloud"]
+        app <--> local[("localStorage")]
+        app <--> auth["auth.js<br/>sign-in and sync"]
+    end
+
+    subgraph firebase["Firebase, only if you sign in"]
+        direction LR
+        login["Authentication"]
+        store[("Firestore<br/>one document per user")]
+    end
+
+    data --> build --> pages
+    data --> browser
+    browser <--> firebase
 ```
 
 The diagram leaves out the parts around the quiz: [analytics and ads](docs/ads-and-analytics.md), which load only
