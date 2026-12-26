@@ -20,7 +20,7 @@
 // gate that withholds ad loading until a choice is stored locally — it is
 // useful (it stops any ad request before consent, and lets a visitor opt
 // out), but it does not satisfy the EEA CMP requirement by itself. See
-// privacy/index.html and README.md for what a real launch still needs.
+// privacy/index.html and docs/ads-and-analytics.md for what a real launch still needs.
 // ---------------------------------------------------------------------------
 
 (function () {
@@ -193,7 +193,11 @@
     btn.type = "button";
     btn.className = "link-btn";
     btn.textContent = "Cookie preferences";
-    btn.onclick = showBanner;
+    btn.onclick = function () {
+      showBanner();
+      // The analytics choice has its own notice, and this is the only way back to it.
+      if (window.analyticsConsent) window.analyticsConsent.openPreferences();
+    };
     slot.append(btn);
   }
   if (document.readyState === "loading") {

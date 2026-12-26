@@ -13,7 +13,7 @@
 //   3. Re-run `node tools/build-pages.mjs` — regenerates ads.txt so it stays
 //      in sync with ADSENSE_CLIENT.
 //   4. Redeploy.
-// See README.md ("Turning ads on") and privacy/index.html for the full
+// See docs/ads-and-analytics.md and privacy/index.html for the full
 // walkthrough, including what still requires a Google-certified CMP.
 // ---------------------------------------------------------------------------
 window.ADS_CONFIG = {

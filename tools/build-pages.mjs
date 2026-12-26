@@ -48,7 +48,7 @@ const SAMPLES_PER_DOMAIN = 8;
 const SAMPLES_PER_TOPIC = 6;
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 // Change this only when the wording of the privacy policy changes.
-const PRIVACY_UPDATED = "2026-08-01";
+const PRIVACY_UPDATED = "2026-12-26";
 
 // ---------------------------------------------------------------------------
 // 1. Load the question bank the same way index.html does (script tags in
@@ -1456,8 +1456,11 @@ function buildPrivacyPage() {
   of the practice question you're viewing, so it can answer in context) to Google's
   <strong>Gemini API</strong> via a server-side proxy — your message isn't tied to your account or
   stored by this site beyond the current session in your browser tab.</p>
-  <p><strong>Analytics.</strong> This site does not currently run any separate analytics or
-  tracking script beyond what's described above.</p>
+  <p><strong>Analytics.</strong> If you accept the analytics notice, this site loads
+  <strong>Google Analytics</strong>, which sets a cookie and records which pages and quiz modes
+  people use. It isn't used for ads. Nothing is loaded before you accept, or if you choose
+  <strong>Necessary only</strong>. You can change your choice any time with "Cookie preferences" in
+  the footer; a change to "Necessary only" takes effect on the next page you open.</p>
 
   <h2>Cookies and similar technology</h2>
   <p>Firebase Authentication uses cookies/local storage to keep you signed in. If ads are active

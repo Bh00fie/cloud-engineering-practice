@@ -3,7 +3,7 @@
 // a public-facing ID, safe to commit once filled in, loaded before
 // analytics.js on every page.
 //
-// CURRENT STATE: GA4_MEASUREMENT_ID is empty. Until it's set, analytics.js
+// CURRENT STATE: on. If GA4_MEASUREMENT_ID is emptied again, analytics.js
 // does nothing at all — no script request, no cookies, no consent banner.
 //
 // TO GO LIVE:
