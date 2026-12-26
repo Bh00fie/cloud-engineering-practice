@@ -3,7 +3,7 @@
 // Build script for the site's crawlable SEO pages.
 //
 // WHY THIS EXISTS: the app itself is deliberately zero-build (plain HTML/JS,
-// no bundler). But its 658 questions live only inside JS arrays that never
+// no bundler). But its questions live only inside JS arrays that never
 // become real URLs, so Google has nothing to index. This script generates a
 // small set of genuinely-useful, human-readable STATIC pages — a study guide
 // and one page per exam domain with real prose plus a curated sample of
@@ -16,7 +16,7 @@
 //   node tools/build-pages.mjs
 //
 // WHAT IT WRITES
-//   domains/<slug>/index.html   (one per exam domain, 5 total)
+//   domains/<slug>/index.html   (one per exam domain, 4 total)
 //   topics/<slug>/index.html    (one per topic cluster — see TOPICS below)
 //   topics/index.html           (hub page listing all topics)
 //   study-guide/index.html
@@ -29,7 +29,7 @@
 //
 // It reads (never writes) data/*.js to pull a handful of sample questions per
 // domain — see pickSamples() for the selection rule. It intentionally does
-// NOT dump the whole 658-question bank onto these pages (thin/duplicate
+// NOT dump the whole question bank onto these pages (thin/duplicate
 // content risk, and it would hand competitors the full bank for scraping).
 //
 // The site's base URL lives in ONE place: seo.config.mjs at the repo root.
@@ -67,6 +67,9 @@ function loadBank() {
   }
   return sandbox.window.QUESTION_BANK || [];
 }
+
+// Every "N questions" on the site is this number, so it can't go stale.
+const COUNT = loadBank().length;
 
 // One question per distinct topic, round-robin, sorted for determinism so
 // re-running the script without data changes produces an identical diff.
@@ -129,7 +132,7 @@ const DOMAINS = [
        (<code>gcloud</code>, <code>gsutil</code>, <code>bq</code>) does versus the Console
        versus Cloud Shell, how to enable APIs a project needs before using a service, and
        the difference between a user account and a service account from day one — you'll
-       see service accounts again in much more depth in Domain 5.`,
+       see service accounts again in much more depth in Domain 4.`,
     ],
     tips: [
       "Memorize the hierarchy direction: Organization → Folder → Project → Resource — and that IAM inherits downward, never upward.",
@@ -139,86 +142,61 @@ const DOMAINS = [
   },
   {
     num: 2,
-    slug: "planning-and-configuring-a-cloud-solution",
-    title: "Planning & Configuring a Cloud Solution",
-    weight: "~18%",
+    slug: "planning-and-implementing-a-cloud-solution",
+    title: "Planning and Implementing a Cloud Solution",
+    weight: "~30%",
     metaDescription:
-      "ACE exam Domain 2 study guide: choosing the right compute, storage, database, and networking service on Google Cloud — plus 8 free sample questions.",
+      "ACE exam Domain 2 study guide: choosing and deploying compute, storage, databases and networking on Google Cloud, plus infrastructure as code and AI tools, with 8 free sample questions.",
     intro: [
-      `Domain 2 is where the exam checks whether you can pick the <em>right</em> Google Cloud
-       product for a scenario, not just recite what each one does. The classic
-       decision is <strong>compute</strong>: Compute Engine when you need full control over
-       the OS or specialized hardware, Google Kubernetes Engine (GKE) for containerized
-       workloads that need orchestration at scale, Cloud Run for stateless containers that
-       should scale to zero, and App Engine for a fully managed platform where you'd rather
-       never think about infrastructure. Every mock question that says "minimize operational
-       overhead" or "no infrastructure to manage" is steering you toward Cloud Run or App
-       Engine, not Compute Engine.`,
-      `The second recurring decision is <strong>storage and databases</strong>: Cloud SQL for
-       managed MySQL/PostgreSQL/SQL Server at moderate scale, Cloud Spanner when you need
-       horizontal scale <em>with</em> strong relational consistency across regions, Firestore
-       for a serverless NoSQL document store behind mobile/web apps, Bigtable for
-       high-throughput low-latency NoSQL at massive scale (time-series, IoT), and BigQuery
-       for analytics over huge datasets with SQL. Cloud Storage rounds this out for object
-       storage, and its <strong>storage classes</strong> (Standard, Nearline, Coldline,
-       Archive) come up constantly — the differentiator is retrieval frequency and minimum
-       storage duration, not just price.`,
-      `Finally, expect network <strong>planning</strong> questions: when a VPC needs custom
-       subnet ranges versus auto mode, when Cloud VPN is enough versus when Dedicated
-       Interconnect is justified, and how VPC Peering or Shared VPC fit a multi-project
-       setup. These are planning-stage questions — Domain 3 tests actually building the
-       thing you planned here.`,
+      `This is one of the two biggest parts of the exam. The current guide joins what used to be two
+       separate domains, planning and deploying, so one question can ask which product fits and the
+       next can ask for the command that creates it. The classic decision is
+       <strong>compute</strong>: Compute Engine when you need full control over the operating system
+       or special hardware, Google Kubernetes Engine (GKE) when containers need orchestration, Cloud
+       Run for stateless containers that should scale to zero, and Cloud Run functions for small pieces
+       of code that react to an event. "Minimize operational overhead" is almost always steering you
+       toward Cloud Run or GKE Autopilot, not Compute Engine.`,
+      `The second decision is <strong>storage and databases</strong>: Cloud SQL for managed MySQL,
+       PostgreSQL or SQL Server at moderate scale, AlloyDB when a PostgreSQL workload needs more
+       performance, Spanner when you need horizontal scale <em>with</em> strong relational consistency
+       across regions, Firestore for a serverless document store behind mobile and web apps, Bigtable
+       for very high throughput on key-based data such as time series, and BigQuery for analytics.
+       Cloud Storage covers objects, and its <strong>storage classes</strong> (Standard, Nearline,
+       Coldline, Archive) are chosen by how often you read the data and how long you keep it. File
+       workloads have their own choices now: Filestore, NetApp Volumes and Managed Lustre.`,
+      `Then you build it. For Compute Engine, know instance templates and managed instance groups
+       (MIGs) cold: a MIG is how you get autoscaling, autohealing and rolling updates, and many "deploy
+       this at scale" questions come down to "create an instance template, then a MIG from it." For
+       GKE, know Autopilot against Standard, zonal against regional and private clusters, and what
+       Deployments, Services and Ingress are each for. Deep YAML isn't needed, but you should recognize
+       the right object.`,
+      `<strong>Networking</strong> is planned and built here too: custom mode VPCs and subnets, Shared
+       VPC and VPC Network Peering for several projects, Cloud VPN against Cloud Interconnect, and which
+       load balancer fits. Firewalls come in two forms. VPC firewall rules belong to one network, while
+       Cloud NGFW policies hold ordered rules that can cover a whole organization, a folder or a network,
+       and can target VMs by secure tag or service account.`,
+      `Last comes <strong>tooling</strong>. Infrastructure as code means Terraform first, with Config
+       Connector, Helm and the Fabric FAST landing zone blueprints around it. The current guide also names
+       AI tools: Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center. You
+       need to know what each one is for, and that a person still reviews what it proposes. There's
+       <a href="../../topics/ai-tools-for-google-cloud/">a page on those</a>.`,
     ],
     tips: [
-      "\"Minimize ops overhead / no servers to manage\" in a question almost always points to Cloud Run or App Engine over Compute Engine or GKE.",
-      "Cloud Spanner is the answer whenever a question needs both horizontal scale AND strong (relational) consistency across regions — that combination is Spanner's whole reason to exist.",
-      "Storage class questions are about access pattern and minimum duration, not just \"how cheap\" — Archive is cheapest per GB but has the longest minimum storage duration and highest retrieval cost.",
+      "\"Minimize ops overhead / no servers to manage\" almost always points to Cloud Run or GKE Autopilot over Compute Engine or GKE Standard.",
+      "Spanner is the answer when a question needs both horizontal scale AND strong relational consistency across regions. That combination is its whole reason to exist.",
+      "If a scenario says \"scale automatically\" or \"replace unhealthy instances automatically,\" the answer is almost always a managed instance group, not a bare instance.",
+      "A Service of type LoadBalancer gives an external IP at Layer 4; an Ingress or Gateway routes HTTP(S) at Layer 7. The exam tests exactly this distinction.",
     ],
   },
   {
     num: 3,
-    slug: "deploying-and-implementing-a-cloud-solution",
-    title: "Deploying & Implementing a Cloud Solution",
-    weight: "~22%",
-    metaDescription:
-      "ACE exam Domain 3 study guide, the exam's largest domain: deploying Compute Engine, GKE, Cloud Run, and data services — plus 8 free sample questions.",
-    intro: [
-      `Domain 3 carries the most weight on the real exam, and it's where planning turns into
-       actual <code>gcloud</code> commands and console clicks. For <strong>Compute
-       Engine</strong>, know instance templates and managed instance groups (MIGs) cold —
-       MIGs are how you get autoscaling, autohealing, and rolling updates, and a huge share
-       of "how do you deploy this at scale" questions resolve to "create an instance template,
-       then a MIG from it." Custom images versus startup scripts versus baked containers is
-       another recurring choice.`,
-      `For <strong>GKE</strong>, expect questions on cluster types (zonal vs regional, and the
-       tradeoffs of Autopilot vs Standard), deploying workloads (Deployments, Services,
-       and how a LoadBalancer-type Service gets you an external IP), and node pool
-       management — resizing, upgrading, and taints/tolerations at a conceptual level. You
-       won't need deep Kubernetes YAML mastery for ACE, but you do need to recognize what
-       each object is for.`,
-      `Data-service deployment shows up too: creating a Cloud SQL instance with the right
-       machine type and high-availability configuration, setting up a GCS bucket with the
-       right location and access controls, and loading data into BigQuery. Round it out with
-       <strong>networking implementation</strong> — firewall rules (source ranges, target
-       tags, priority and the implied-deny-all default), HTTP(S) load balancers, and Cloud
-       DNS record types. This domain rewards hands-on lab time more than any other; reading
-       alone won't cement it.`,
-    ],
-    tips: [
-      "If a scenario says \"scale automatically\" or \"replace unhealthy instances automatically,\" the answer is almost always a managed instance group, not a bare Compute Engine instance.",
-      "VPC firewall rules default-deny ingress and default-allow egress; a missing firewall rule, not a broken app, is the most common reason a wrong answer says a connection \"fails.\"",
-      "Know the difference between a GKE Service of type LoadBalancer (external IP, L4) and an Ingress (HTTP(S) routing, L7) — the exam tests exactly this distinction.",
-    ],
-  },
-  {
-    num: 4,
     slug: "ensuring-successful-operation",
-    title: "Ensuring Successful Operation",
-    weight: "~20%",
+    title: "Ensuring the Successful Operation of a Cloud Solution",
+    weight: "~30%",
     metaDescription:
-      "ACE exam Domain 4 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.",
+      "ACE exam Domain 3 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.",
     intro: [
-      `Domain 4 is about keeping a deployed system healthy, visible, and affordable —
+      `Domain 3 is about keeping a deployed system healthy, visible, and affordable —
        the "day 2" operations work. <strong>Cloud Monitoring</strong> and
        <strong>Cloud Logging</strong> are the backbone: know how to build an alerting
        policy on a metric threshold, set up an uptime check, and use log-based metrics
@@ -245,14 +223,14 @@ const DOMAINS = [
     ],
   },
   {
-    num: 5,
+    num: 4,
     slug: "configuring-access-and-security",
     title: "Configuring Access and Security",
     weight: "~20%",
     metaDescription:
-      "ACE exam Domain 5 study guide: IAM roles, service accounts, org policies, and data protection on Google Cloud — plus 8 free sample questions with explanations.",
+      "ACE exam Domain 4 study guide: IAM roles, service accounts, org policies, and data protection on Google Cloud — plus 8 free sample questions with explanations.",
     intro: [
-      `Domain 5 is IAM in depth, and IAM is arguably the single most-tested subject across
+      `Domain 4 is IAM in depth, and IAM is arguably the single most-tested subject across
        the <em>whole</em> exam once you count how often it resurfaces in other domains.
        Know the three role types cold: <strong>basic roles</strong> (Owner, Editor, Viewer —
        broad, legacy, generally discouraged in production), <strong>predefined roles</strong>
@@ -296,8 +274,8 @@ const TOPICS = [
     slug: "iam-roles-and-permissions",
     title: "IAM Roles & Permissions",
     matchTopics: ["IAM", "IAM basics"],
-    primaryDomain: 5,
-    relatedDomains: [1, 5],
+    primaryDomain: 4,
+    relatedDomains: [1, 4],
     metaDescription:
       "GCP IAM roles explained for the ACE exam: basic vs predefined vs custom roles, policy inheritance, and the exam's most-tested IAM traps — plus free sample questions.",
     intro: [
@@ -333,8 +311,8 @@ const TOPICS = [
     slug: "service-accounts-and-identity",
     title: "Service Accounts & Identity",
     matchTopics: ["Service accounts", "Cloud Identity"],
-    primaryDomain: 5,
-    relatedDomains: [1, 5],
+    primaryDomain: 4,
+    relatedDomains: [1, 4],
     metaDescription:
       "Service accounts and Cloud Identity for the GCP ACE exam: key management, impersonation, and workforce identity — the exam's favorite security traps, with free sample questions.",
     intro: [
@@ -368,7 +346,7 @@ const TOPICS = [
     title: "Billing, Pricing & Cost Management",
     matchTopics: ["Billing", "Pricing", "Quotas"],
     primaryDomain: 1,
-    relatedDomains: [1, 4],
+    relatedDomains: [1, 3],
     metaDescription:
       "GCP billing, pricing, and quotas for the ACE exam: budgets vs budget caps, committed vs sustained use discounts, and billing export to BigQuery — plus free sample questions.",
     intro: [
@@ -402,8 +380,8 @@ const TOPICS = [
     slug: "google-kubernetes-engine-gke",
     title: "Google Kubernetes Engine (GKE)",
     matchTopics: ["GKE", "GKE ops"],
-    primaryDomain: 3,
-    relatedDomains: [2, 3, 4],
+    primaryDomain: 2,
+    relatedDomains: [2, 3],
     metaDescription:
       "GKE for the GCP ACE exam: zonal vs regional clusters, Autopilot vs Standard, Deployments vs Services, and day-2 operations — plus free sample questions with explanations.",
     intro: [
@@ -439,7 +417,7 @@ const TOPICS = [
     title: "gcloud CLI Commands",
     matchTopics: ["gcloud"],
     primaryDomain: 1,
-    relatedDomains: [1, 3],
+    relatedDomains: [1, 2],
     metaDescription:
       "The gcloud CLI commands most tested on the GCP ACE exam: config, auth, impersonation, and the difference between gcloud, Cloud Shell, and the Console — free sample questions.",
     intro: [
@@ -513,8 +491,8 @@ const TOPICS = [
     slug: "compute-engine-deployment-and-operations",
     title: "Compute Engine Deployment & Operations",
     matchTopics: ["Compute Engine", "Compute ops"],
-    primaryDomain: 3,
-    relatedDomains: [2, 3, 4],
+    primaryDomain: 2,
+    relatedDomains: [2, 3],
     metaDescription:
       "Compute Engine on the GCP ACE exam: instance templates, managed instance groups, startup scripts, and day-2 operations like machine-type changes — free sample questions.",
     intro: [
@@ -548,8 +526,8 @@ const TOPICS = [
     slug: "cloud-monitoring-logging-and-audit-logs",
     title: "Cloud Monitoring, Logging & Audit Logs",
     matchTopics: ["Monitoring", "Logging", "Audit logs"],
-    primaryDomain: 4,
-    relatedDomains: [4, 5],
+    primaryDomain: 3,
+    relatedDomains: [3, 4],
     metaDescription:
       "Cloud Monitoring, Cloud Logging, and audit logs for the GCP ACE exam: alerting policies, log sinks, and the admin-vs-data-access log distinction — free sample questions.",
     intro: [
@@ -583,8 +561,8 @@ const TOPICS = [
     slug: "vpc-networking-and-load-balancing",
     title: "VPC Networking & Load Balancing",
     matchTopics: ["Networking", "Load balancing"],
-    primaryDomain: 3,
-    relatedDomains: [2, 3],
+    primaryDomain: 2,
+    relatedDomains: [2],
     metaDescription:
       "VPC networking and load balancer types for the GCP ACE exam: firewall rule defaults, VPC peering pitfalls, and picking the right LB — plus free sample questions.",
     intro: [
@@ -619,7 +597,7 @@ const TOPICS = [
     title: "Choosing a Database on Google Cloud",
     matchTopics: ["Database choice", "Cloud SQL"],
     primaryDomain: 2,
-    relatedDomains: [2, 3],
+    relatedDomains: [2],
     metaDescription:
       "Cloud SQL vs Spanner vs Firestore vs Bigtable vs BigQuery for the GCP ACE exam — the exact decision framework the exam tests, plus free sample questions with explanations.",
     intro: [
@@ -691,7 +669,7 @@ const TOPICS = [
     title: "Cloud Storage: Classes, Access & Security",
     matchTopics: ["Storage", "Storage ops", "Cloud Storage", "Storage security"],
     primaryDomain: 2,
-    relatedDomains: [2, 3, 4, 5],
+    relatedDomains: [2, 3, 4],
     metaDescription:
       "Cloud Storage for the GCP ACE exam: storage classes, versioning, lifecycle rules, and access control — the difference between Storage, Persistent Disk, and Filestore.",
     intro: [
@@ -728,8 +706,8 @@ const TOPICS = [
     slug: "serverless-compute-cloud-run-and-app-engine",
     title: "Serverless Compute: Cloud Run & App Engine",
     matchTopics: ["Cloud Run", "App Engine", "Serverless ops"],
-    primaryDomain: 3,
-    relatedDomains: [2, 3, 4],
+    primaryDomain: 2,
+    relatedDomains: [2, 3],
     metaDescription:
       "Cloud Run and App Engine on the GCP ACE exam: deploying, traffic splitting, and each project's one-app-per-project rule — plus free sample questions with explanations.",
     intro: [
@@ -762,8 +740,8 @@ const TOPICS = [
     slug: "data-protection-encryption-and-secret-manager",
     title: "Data Protection: Encryption & Secret Manager",
     matchTopics: ["Encryption", "Secret Manager"],
-    primaryDomain: 5,
-    relatedDomains: [3, 5],
+    primaryDomain: 4,
+    relatedDomains: [2, 4],
     metaDescription:
       "Encryption and Secret Manager on the GCP ACE exam: default encryption vs CMEK vs CSEK, and why secrets don't belong in code — plus free sample questions.",
     intro: [
@@ -799,7 +777,7 @@ const TOPICS = [
     title: "Infrastructure as Code & Cloud Shell",
     matchTopics: ["IaC", "Cloud Shell"],
     primaryDomain: 1,
-    relatedDomains: [1, 3],
+    relatedDomains: [1, 2],
     metaDescription:
       "Cloud Shell and infrastructure-as-code basics for the GCP ACE exam: what's ephemeral, what persists, and when to reach for Terraform — plus free sample questions.",
     intro: [
@@ -1031,7 +1009,7 @@ function buildDomainPage(domain, samples) {
   ${CONTENT_AD_SLOT}
 
   <h2>Sample questions — Domain ${domain.num}</h2>
-  <p>These ${samples.length} questions are drawn from our full bank of 658 to show the style and
+  <p>These ${samples.length} questions are drawn from our full bank of ${COUNT} to show the style and
   depth you'll get in the app. Each comes with the full explanation you'd see after answering
   in a real practice session.</p>
 ${samples.map(renderQuestionCard).join("\n")}
@@ -1096,7 +1074,7 @@ function buildTopicPage(topic, samples) {
   ${CONTENT_AD_SLOT}
 
   <h2>Sample questions — ${esc(topic.title)}</h2>
-  <p>These ${samples.length} questions are drawn from our full bank of 658 to show the style and
+  <p>These ${samples.length} questions are drawn from our full bank of ${COUNT} to show the style and
   depth you'll get in the app. Each comes with the full explanation you'd see after answering
   in a real practice session.</p>
 ${samples.map(renderQuestionCard).join("\n")}
@@ -1153,7 +1131,7 @@ function buildTopicsIndexPage() {
   const body = `
   <p class="crumbs"><a href="../">${esc(SITE_NAME)}</a> / <a href="../study-guide/">Study guide</a> / Topics</p>
   <h1>GCP ACE Exam Topics</h1>
-  <p class="lede">The exam guide breaks the ACE exam into five broad domains — these pages go
+  <p class="lede">The exam guide breaks the ACE exam into four broad domains — these pages go
   narrower, into the specific subjects (IAM, GKE, networking, databases, gcloud, and more) that
   come up again and again across those domains, each with real explanations and sample questions.</p>
 
@@ -1169,7 +1147,7 @@ function buildTopicsIndexPage() {
 
   <div class="card band">
     <h3>Ready to practice?</h3>
-    <p>658 original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
+    <p>${COUNT} original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
     <a class="cta" href="../">Start practicing free</a>
   </div>
 `;
@@ -1187,7 +1165,7 @@ function buildStudyGuidePage() {
     "@type": "Course",
     name: "Google Cloud Associate Cloud Engineer (ACE) Study Guide",
     description:
-      "A free breakdown of everything on the Google Cloud Associate Cloud Engineer exam: format, cost, passing score, and the five exam domains.",
+      "A free breakdown of everything on the Google Cloud Associate Cloud Engineer exam: format, cost, passing score, and the four exam domains.",
     provider: { "@type": "Organization", name: SITE_NAME, sameAs: SITE_URL },
     hasCourseInstance: {
       "@type": "CourseInstance",
@@ -1200,7 +1178,8 @@ function buildStudyGuidePage() {
     ["What's the passing score?", "Google doesn't publish an exact cut score. ~70% is the commonly cited bar — aim for consistent 80%+ on mock exams before booking."],
     ["How much does the exam cost?", "$125 USD (plus tax where applicable), the same fee for retakes — there's no discounted retake rate."],
     ["How long is the certification valid?", "3 years from the date you pass. A shorter, cheaper renewal exam is available starting 180 days before expiry."],
-    ["What are the five exam domains?", "Setting up a cloud solution environment (~20%), planning & configuring a cloud solution (~18%), deploying & implementing a cloud solution (~22%), ensuring successful operation (~20%), and configuring access & security (~20%)."],
+    ["What are the four exam domains?", "Setting up a cloud solution environment (~20%), planning and implementing a cloud solution (~30%), ensuring the successful operation of a cloud solution (~30%), and configuring access and security (~20%). Google's guide calls them sections."],
+    ["Did the ACE exam change in 2026?", "Yes. A new exam guide applies to exams taken in English on or after June 30, 2026. It has four sections, and it names newer tools such as Gemini CLI, Google Antigravity, Gemini Cloud Assist and Application Design Center."],
     ["Is prior hands-on experience required?", "Not formally required, but Google recommends 6+ months of hands-on Google Cloud experience — the exam rewards having actually run gcloud commands, not just read about them."],
   ];
   const faqLd = {
@@ -1216,7 +1195,7 @@ function buildStudyGuidePage() {
   const head = pageHead({
     title: "Google Cloud ACE Exam Study Guide 2026 — Domains, Format & Tips",
     description:
-      "What's actually on the Google Cloud Associate Cloud Engineer exam: format, cost, passing score, and a breakdown of all five domains with links to free sample questions.",
+      "What's actually on the Google Cloud Associate Cloud Engineer exam: format, cost, passing score, and a breakdown of all four domains with links to free sample questions.",
     canonicalPath,
     jsonLd,
     rootRelPrefix: "../",
@@ -1233,7 +1212,7 @@ function buildStudyGuidePage() {
   const body = `
   <p class="crumbs"><a href="../">${esc(SITE_NAME)}</a> / Study guide</p>
   <h1>Google Cloud Associate Cloud Engineer (ACE) Exam — Study Guide</h1>
-  <p class="lede">What's actually on the exam, in plain terms — format, cost, the five domains,
+  <p class="lede">What's actually on the exam, in plain terms — format, cost, the four domains,
   and where to start. Every domain links to a page with real sample questions and explanations.</p>
 
   <h2>Exam format at a glance</h2>
@@ -1248,7 +1227,9 @@ function buildStudyGuidePage() {
 
   ${CONTENT_AD_SLOT}
 
-  <h2>The five exam domains</h2>
+  ${WHATS_NEW}
+
+  <h2>The four exam domains</h2>
   <p>Each domain below links to a dedicated page with real study content and free sample
   questions with explanations — not just a list of topics.</p>
   <table>
@@ -1271,7 +1252,7 @@ function buildStudyGuidePage() {
 
   <div class="card band">
     <h3>Ready to practice?</h3>
-    <p>658 original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
+    <p>${COUNT} original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
     <a class="cta" href="../">Start practicing free</a>
   </div>
 `;
@@ -1302,9 +1283,9 @@ function buildAboutPage() {
   <p class="lede">A free, independent study tool for the Google Cloud Associate Cloud Engineer exam.</p>
 
   <h2>What this is</h2>
-  <p>${esc(SITE_NAME)} is a self-contained practice app: 658 multiple-choice and multiple-select
-  questions across the exam's five official domains, each with a full written explanation, a
-  120-minute mock exam that covers every domain, and free progress tracking.
+  <p>${esc(SITE_NAME)} is a self-contained practice app: ${COUNT} multiple-choice and multiple-select
+  questions across the four domains of Google's current exam guide, each with a full written
+  explanation, a 120-minute mock exam mixed by the same weights, and free progress tracking.
   There's no paywall and no account requirement to start practicing.</p>
 
   <h2>About the questions</h2>
@@ -1540,9 +1521,9 @@ google.com, ${pubId}, DIRECT, f08c47fec0942fa0
 // ---------------------------------------------------------------------------
 
 function buildHomeSeoBlock() {
-  const title = "Free GCP Associate Cloud Engineer (ACE) Practice Exam – 658 Questions";
+  const title = `Free GCP Associate Cloud Engineer (ACE) Practice Exam – ${COUNT} Questions`;
   const description =
-    "658 original Associate Cloud Engineer (ACE) practice questions with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.";
+    `${COUNT} original Associate Cloud Engineer (ACE) practice questions for the current exam guide, with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -1553,9 +1534,9 @@ function buildHomeSeoBlock() {
     operatingSystem: "Any (runs in a web browser)",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     featureList: [
-      "658 original practice questions across all 5 ACE exam domains",
+      `${COUNT} original practice questions across all 4 domains of the current ACE exam guide`,
       "Written explanation after every answer",
-      "120-minute timed mock exam covering every domain",
+      "120-minute timed mock exam mixed by the weights in the current exam guide",
       "Per-domain practice and a mode that brings back the questions you missed",
       "Progress tracking with charts, synced to the cloud when signed in",
     ],
@@ -1587,7 +1568,8 @@ function patchIndexHtml() {
       "Add the markers once (see README) and re-run.");
     return;
   }
-  const patched = src.replace(marker, buildHomeSeoBlock());
+  const patched = src.replace(marker, buildHomeSeoBlock())
+    .replace(/(<[^>]*data-bank-count[^>]*>)\d+/g, `$1${COUNT}`);
   fs.writeFileSync(file, patched);
   console.log("Patched index.html SEO block.");
 }
