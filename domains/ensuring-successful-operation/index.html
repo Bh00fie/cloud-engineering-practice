@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GCP ACE Domain 4: Ensuring Successful Operation</title>
-<meta name="description" content="ACE exam Domain 4 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
+<title>GCP ACE Domain 3: Ensuring the Successful Operation of a Cloud Solution</title>
+<meta name="description" content="ACE exam Domain 3 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
 <link rel="canonical" href="https://cloudaceprep.com/domains/ensuring-successful-operation/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GCP ACE Domain 4: Ensuring Successful Operation">
-<meta property="og:description" content="ACE exam Domain 4 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
+<meta property="og:title" content="GCP ACE Domain 3: Ensuring the Successful Operation of a Cloud Solution">
+<meta property="og:description" content="ACE exam Domain 3 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/domains/ensuring-successful-operation/">
 <meta property="og:site_name" content="GCP ACE Practice">
 <meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GCP ACE Domain 4: Ensuring Successful Operation">
-<meta name="twitter:description" content="ACE exam Domain 4 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
+<meta name="twitter:title" content="GCP ACE Domain 3: Ensuring the Successful Operation of a Cloud Solution">
+<meta name="twitter:description" content="ACE exam Domain 3 study guide: Cloud Monitoring and Logging, managing compute and storage resources, and cost control — plus 8 free sample questions.">
 <meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Domain 4","item":"https://cloudaceprep.com/domains/ensuring-successful-operation/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE Domain 4: Ensuring Successful Operation — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Ensuring Successful Operation"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Which audit log type is ALWAYS on and cannot be disabled?","acceptedAnswer":{"@type":"Answer","text":"Admin Activity audit logs — Admin Activity (and System Event) audit logs are always written, free, and undisable-able. Data Access logs are mostly opt-in (BigQuery being a notable always-on exception), and flow/agent logs are features you enable."}},{"@type":"Question","name":"Your team wants the ability to restore Cloud SQL to any moment in time in case a migration goes bad. Which prerequisites does point-in-time recovery require?","acceptedAnswer":{"@type":"Answer","text":"Automated backups AND binary/write-ahead logging enabled — PITR replays logs on top of a backup to reach a moment in time — both features must be on beforehand. HA and replicas serve availability/reads, not historical recovery."}},{"@type":"Question","name":"A Linux VM stopped responding to SSH entirely. Which built-in tool lets you see boot/kernel output and even log in for debugging?","acceptedAnswer":{"@type":"Answer","text":"The serial console (view serial port output / enable interactive serial console) — Serial port output shows boot logs even when networking is broken, and the interactive serial console permits emergency login. Trace and flow logs won't show a hung boot."}},{"@type":"Question","name":"Recommender suggests 'resize VM to e2-small: idle CPU'. Where does this insight come from and what should you do?","acceptedAnswer":{"@type":"Answer","text":"Usage-based machine right-sizing recommendations; review and apply if the workload profile agrees — Recommenders analyze actual utilization to propose savings (idle VMs, oversized machines, idle disks/IPs). Validate against known peaks before applying — then apply; that's free money."}},{"@type":"Question","name":"Your CEO read about a cloud region outage and asks what would happen to your single-region (us-central1) architecture. The honest RTO today is 'days'. The business decides customer data may lose at most 1 hour (RPO) and service must return within 4 hours (RTO), at reasonable cost. Which DR strategy fits?","acceptedAnswer":{"@type":"Answer","text":"Warm standby: replicate data continuously (or near-continuously) to a second region, keep minimal infrastructure there defined as IaC, and scale it up during failover — 1h RPO / 4h RTO sits squarely in warm-standby territory: continuous data replication meets RPO, and IaC-driven scale-up meets a 4-hour RTO at a fraction of active-active cost (which the requirement explicitly bounds). Same-region backups die with the region, and paper doesn't run failovers."}},{"@type":"Question","name":"Your team needs nightly logical backups of a Cloud SQL database written to a bucket, for retention beyond the automated backups. How is this done?","acceptedAnswer":{"@type":"Answer","text":"gcloud sql export sql INSTANCE gs://bucket/backup.sql --database=app (scheduled via Scheduler + Cloud Run job or similar) — Exports write SQL/CSV dumps to GCS on your schedule — complementing (not replacing) automated backups. There is no OS access to managed instances; Filestore/BigQuery are different products."}},{"@type":"Question","name":"Which service automatically groups and counts application exceptions/stack traces and notifies you of NEW error types?","acceptedAnswer":{"@type":"Answer","text":"Error Reporting — Error Reporting deduplicates crashes into issues with first/last seen and alerts on new ones. Trace measures request latency; Profiler samples CPU/memory usage."}},{"@type":"Question","name":"VPC Flow Logs are used to:","acceptedAnswer":{"@type":"Answer","text":"Record sampled network flows to/from VM interfaces for security analysis, forensics, and traffic understanding — Flow logs (enabled per subnet) capture 5-tuple flow records with metadata — feed them to Logging/BigQuery for analysis. They observe; they don't enforce or accelerate."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Domain 3","item":"https://cloudaceprep.com/domains/ensuring-successful-operation/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE Domain 3: Ensuring the Successful Operation of a Cloud Solution — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Ensuring the Successful Operation of a Cloud Solution"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Where can you view API usage, errors, and latency for APIs enabled in your project?","acceptedAnswer":{"@type":"Answer","text":"APIs & Services dashboard in the Cloud console — The APIs & Services dashboard charts traffic, error rates, and latency per API and links to quota information. Billing shows cost, not API health; the other pages are unrelated."}},{"@type":"Question","name":"Your organization has many old test projects and nobody is sure which are still used. You want Google Cloud to suggest, based on their activity, which projects could be cleaned up or removed. What should you review?","acceptedAnswer":{"@type":"Answer","text":"Unattended project recommender results — The unattended project recommender in Active Assist analyzes project usage and suggests reclaiming or removing projects that appear unused. The IAM recommender suggests removing excess permissions rather than whole projects. An asset export lists what exists but does not judge whether it is used, and budget alerts only report spend against a threshold."}},{"@type":"Question","name":"An agent deployed to Agent Runtime responds slowly to the first requests after quiet periods. The team accepts some extra cost to keep capacity warm. Which deployment setting should they change?","acceptedAnswer":{"@type":"Answer","text":"Raise the minimum number of instances — The minimum instances setting controls how many instances stay running, so raising it (the default is 1 and it can be set from 0 to 75) keeps more capacity ready for new requests. The maximum only caps how far the agent can scale out. Pinning packages makes builds reproducible but does not keep instances warm."}},{"@type":"Question","name":"At 14:05 a bad script deleted rows from a table in your AlloyDB cluster. Continuous backup is enabled with the default settings. You need the data as it was at 14:00 while you investigate. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Restore to a new cluster at the 14:00 point in time — Continuous backup lets you recover to any chosen time in the recovery window, and an AlloyDB restore always creates a new cluster. You cannot rewind the existing cluster in place. Read pool instances reflect the primary's changes, including the deletes, and a backup taken now would already be missing the rows."}},{"@type":"Question","name":"You deployed a new App Engine version with --no-promote, and now want to shift 10% of traffic onto it. Which command?","acceptedAnswer":{"@type":"Answer","text":"gcloud app services set-traffic default --splits=v2=0.1,v1=0.9 — set-traffic splits traffic between versions by weight (with optional --split-by for stickiness) — canary releases on App Engine. Deleting v1 would send 100% instantly, the opposite of a canary."}},{"@type":"Question","name":"Which audit log type is ALWAYS on and cannot be disabled?","acceptedAnswer":{"@type":"Answer","text":"Admin Activity audit logs — Admin Activity (and System Event) audit logs are always written, free, and undisable-able. Data Access logs are mostly opt-in (BigQuery being a notable always-on exception), and flow/agent logs are features you enable."}},{"@type":"Question","name":"Before running a huge ad-hoc query on on-demand pricing, how can you check how much data it will scan?","acceptedAnswer":{"@type":"Answer","text":"Use a dry run (bq query --dry_run or the console's estimate) to see bytes processed — Dry runs validate the query and report bytes to be scanned without cost, letting you fix SELECT * mistakes before paying for them. The console shows the estimate as you type."}},{"@type":"Question","name":"A faulty job corrupted data in a Bigtable table. You have a good backup from last night and the application must get that data back. How does the restore work?","acceptedAnswer":{"@type":"Answer","text":"Restore to a new table, then repoint the app — A Bigtable backup can only be restored to a new table, so you then point the application at it or copy the needed data back. You cannot restore over an existing table. Backups also cannot be read directly or exported to Cloud Storage."}}]}</script>
 </head>
 <body>
 <header class="page-sky">
@@ -33,17 +33,18 @@
 </nav>
 <div class="page-title">
 <svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
-  <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / Domain 4</p>
-  <h1>GCP ACE Domain 4: Ensuring Successful Operation</h1>
-  <p class="lede">Roughly ~20% of the Google Cloud Associate Cloud Engineer exam. What it
+  <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / Domain 3</p>
+  <h1>GCP ACE Domain 3: Ensuring the Successful Operation of a Cloud Solution</h1>
+  <p class="lede">Roughly ~30% of the Google Cloud Associate Cloud Engineer exam. What it
   actually covers, the traps to know, and 8 free sample questions with full explanations.</p>
 </div>
 </header>
 <main class="wrap">
 
-  <p>Domain 4 is about keeping a deployed system healthy, visible, and affordable — the "day 2" operations work. <strong>Cloud Monitoring</strong> and <strong>Cloud Logging</strong> are the backbone: know how to build an alerting policy on a metric threshold, set up an uptime check, and use log-based metrics to alert on something that isn't a built-in metric. A recurring trap is confusing "an alert exists" with "someone gets notified" — alerting policies need a notification channel to actually reach a human.</p>
+  <p>Domain 3 is about keeping a deployed system healthy, visible, and affordable — the "day 2" operations work. <strong>Cloud Monitoring</strong> and <strong>Cloud Logging</strong> are the backbone: know how to build an alerting policy on a metric threshold, set up an uptime check, and use log-based metrics to alert on something that isn't a built-in metric. A recurring trap is confusing "an alert exists" with "someone gets notified" — alerting policies need a notification channel to actually reach a human.</p>
   <p>Expect questions on <strong>managing compute resources</strong> day-to-day: resizing a managed instance group manually versus letting an autoscaler do it, changing a running instance's machine type (it has to be stopped first for most machine type changes), and live migration versus instance restart during host maintenance. For <strong>storage and databases</strong>, know snapshot scheduling for persistent disks, Cloud SQL automated backups and point-in-time recovery, and object lifecycle rules that transition or delete GCS objects automatically by age.</p>
-  <p>Cost questions are common here too: reading a billing export, acting on Recommender's rightsizing suggestions, and knowing that committed use discounts and sustained use discounts are different mechanisms (one requires a commitment up front, the other applies automatically to steady usage within a month). Finally, patch management via OS Config and basic maintenance windows round out the domain.</p>
+  <p>Cost questions are common here too: reading a billing export, acting on Recommender's rightsizing suggestions, and knowing that committed use discounts and sustained use discounts are different mechanisms (one requires a commitment up front, the other applies automatically to steady usage within a month). Finally, patch management with VM Manager and basic maintenance windows round out the domain.</p>
+  <p>The current guide also expects you to know the places that bring it all together. <strong>Cloud Hub</strong> shows open alerts, incidents and upcoming maintenance for a project or application on one page. <strong>Personalized Service Health</strong> tells you which Google incidents touch your projects. <strong>Database Center</strong> does the same for a fleet of databases. <strong>Observability Analytics</strong> (formerly Log Analytics) runs SQL over logs, and a <strong>Gemini Cloud Assist</strong> investigation can start from an alert or a log entry and suggest likely causes. You may also be asked about running agents on <strong>Agent Runtime</strong>, and about Workbench notebooks and Cloud Workstations.</p>
 
   <div class="card">
     <h3>Exam tips for this domain</h3>
@@ -56,10 +57,65 @@
 
   <div class="ad-slot" data-ad-name="contentPage"></div>
 
-  <h2>Sample questions — Domain 4</h2>
-  <p>These 8 questions are drawn from our full bank of 658 to show the style and
+  <h2>Sample questions — Domain 3</h2>
+  <p>These 8 questions are drawn from our full bank of 745 to show the style and
   depth you'll get in the app. Each comes with the full explanation you'd see after answering
   in a real practice session.</p>
+  <div class="card q-card">
+    <span class="topic">APIs</span>
+    <p class="qtext">Where can you view API usage, errors, and latency for APIs enabled in your project?</p>
+    <ul class="opts">
+      <li class="correct">APIs &amp; Services dashboard in the Cloud console<span class="tag">Correct</span></li>
+      <li>The billing invoice for the current month</li>
+      <li>The Cloud Shell command history for the project</li>
+      <li>The IAM policy page under IAM &amp; Admin</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> The APIs &amp; Services dashboard charts traffic, error rates, and latency per API and links to quota information. Billing shows cost, not API health; the other pages are unrelated.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Active Assist</span>
+    <p class="qtext">Your organization has many old test projects and nobody is sure which are still used. You want Google Cloud to suggest, based on their activity, which projects could be cleaned up or removed. What should you review?</p>
+    <ul class="opts">
+      <li>IAM recommender role recommendations</li>
+      <li>Cloud Asset Inventory resource exports</li>
+      <li class="correct">Unattended project recommender results<span class="tag">Correct</span></li>
+      <li>Billing budget threshold alert emails</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> The unattended project recommender in Active Assist analyzes project usage and suggests reclaiming or removing projects that appear unused. The IAM recommender suggests removing excess permissions rather than whole projects. An asset export lists what exists but does not judge whether it is used, and budget alerts only report spend against a threshold.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">Agent Runtime</span>
+    <p class="qtext">An agent deployed to Agent Runtime responds slowly to the first requests after quiet periods. The team accepts some extra cost to keep capacity warm. Which deployment setting should they change?</p>
+    <ul class="opts">
+      <li class="correct">Raise the minimum number of instances<span class="tag">Correct</span></li>
+      <li>Raise the maximum number of instances</li>
+      <li>Lower the memory limit of each instance</li>
+      <li>Pin every package version in the requirements</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> The minimum instances setting controls how many instances stay running, so raising it (the default is 1 and it can be set from 0 to 75) keeps more capacity ready for new requests. The maximum only caps how far the agent can scale out. Pinning packages makes builds reproducible but does not keep instances warm.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">AlloyDB</span>
+    <p class="qtext">At 14:05 a bad script deleted rows from a table in your AlloyDB cluster. Continuous backup is enabled with the default settings. You need the data as it was at 14:00 while you investigate. What should you do?</p>
+    <ul class="opts">
+      <li class="correct">Restore to a new cluster at the 14:00 point in time<span class="tag">Correct</span></li>
+      <li>Rewind the existing cluster in place to 14:00</li>
+      <li>Promote a read pool instance that still holds the old rows</li>
+      <li>Take an on-demand backup now and restore from it</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> Continuous backup lets you recover to any chosen time in the recovery window, and an AlloyDB restore always creates a new cluster. You cannot rewind the existing cluster in place. Read pool instances reflect the primary&#39;s changes, including the deletes, and a backup taken now would already be missing the rows.</div>
+  </div>
+  <div class="card q-card">
+    <span class="topic">App Engine</span>
+    <p class="qtext">You deployed a new App Engine version with --no-promote, and now want to shift 10% of traffic onto it. Which command?</p>
+    <ul class="opts">
+      <li class="correct">gcloud app services set-traffic default --splits=v2=0.1,v1=0.9<span class="tag">Correct</span></li>
+      <li>Redeploy without flags</li>
+      <li>Delete v1</li>
+      <li>It&#39;s automatic after an hour</li>
+    </ul>
+    <div class="explain"><strong>Why:</strong> set-traffic splits traffic between versions by weight (with optional --split-by for stickiness) — canary releases on App Engine. Deleting v1 would send 100% instantly, the opposite of a canary.</div>
+  </div>
   <div class="card q-card">
     <span class="topic">Audit logs</span>
     <p class="qtext">Which audit log type is ALWAYS on and cannot be disabled?</p>
@@ -72,102 +128,47 @@
     <div class="explain"><strong>Why:</strong> Admin Activity (and System Event) audit logs are always written, free, and undisable-able. Data Access logs are mostly opt-in (BigQuery being a notable always-on exception), and flow/agent logs are features you enable.</div>
   </div>
   <div class="card q-card">
-    <span class="topic">Cloud SQL ops</span>
-    <p class="qtext">Your team wants the ability to restore Cloud SQL to any moment in time in case a migration goes bad. Which prerequisites does point-in-time recovery require?</p>
+    <span class="topic">BigQuery</span>
+    <p class="qtext">Before running a huge ad-hoc query on on-demand pricing, how can you check how much data it will scan?</p>
     <ul class="opts">
-      <li class="correct">Automated backups AND binary/write-ahead logging enabled<span class="tag">Correct</span></li>
-      <li>Nothing; it&#39;s always on</li>
-      <li>An HA standby</li>
-      <li>A read replica</li>
+      <li class="correct">Use a dry run (bq query --dry_run or the console&#39;s estimate) to see bytes processed<span class="tag">Correct</span></li>
+      <li>Run it and watch billing tomorrow</li>
+      <li>Count rows manually</li>
+      <li>Ask support</li>
     </ul>
-    <div class="explain"><strong>Why:</strong> PITR replays logs on top of a backup to reach a moment in time — both features must be on beforehand. HA and replicas serve availability/reads, not historical recovery.</div>
+    <div class="explain"><strong>Why:</strong> Dry runs validate the query and report bytes to be scanned without cost, letting you fix SELECT * mistakes before paying for them. The console shows the estimate as you type.</div>
   </div>
   <div class="card q-card">
-    <span class="topic">Compute ops</span>
-    <p class="qtext">A Linux VM stopped responding to SSH entirely. Which built-in tool lets you see boot/kernel output and even log in for debugging?</p>
+    <span class="topic">Bigtable</span>
+    <p class="qtext">A faulty job corrupted data in a Bigtable table. You have a good backup from last night and the application must get that data back. How does the restore work?</p>
     <ul class="opts">
-      <li class="correct">The serial console (view serial port output / enable interactive serial console)<span class="tag">Correct</span></li>
-      <li>Cloud Trace</li>
-      <li>VPC Flow Logs</li>
-      <li>The billing report</li>
+      <li>Restore the backup over the existing table</li>
+      <li>Export the backup to Cloud Storage, then import it</li>
+      <li class="correct">Restore to a new table, then repoint the app<span class="tag">Correct</span></li>
+      <li>Query the backup directly and copy out the good rows</li>
     </ul>
-    <div class="explain"><strong>Why:</strong> Serial port output shows boot logs even when networking is broken, and the interactive serial console permits emergency login. Trace and flow logs won&#39;t show a hung boot.</div>
-  </div>
-  <div class="card q-card">
-    <span class="topic">Cost ops</span>
-    <p class="qtext">Recommender suggests &#39;resize VM to e2-small: idle CPU&#39;. Where does this insight come from and what should you do?</p>
-    <ul class="opts">
-      <li class="correct">Usage-based machine right-sizing recommendations; review and apply if the workload profile agrees<span class="tag">Correct</span></li>
-      <li>Random suggestions; ignore always</li>
-      <li>Marketing; upgrade instead</li>
-      <li>It means the VM is compromised</li>
-    </ul>
-    <div class="explain"><strong>Why:</strong> Recommenders analyze actual utilization to propose savings (idle VMs, oversized machines, idle disks/IPs). Validate against known peaks before applying — then apply; that&#39;s free money.</div>
-  </div>
-  <div class="card q-card">
-    <span class="topic">DR</span>
-    <p class="qtext">Your CEO read about a cloud region outage and asks what would happen to your single-region (us-central1) architecture. The honest RTO today is &#39;days&#39;. The business decides customer data may lose at most 1 hour (RPO) and service must return within 4 hours (RTO), at reasonable cost. Which DR strategy fits?</p>
-    <ul class="opts">
-      <li class="correct">Warm standby: replicate data continuously (or near-continuously) to a second region, keep minimal infrastructure there defined as IaC, and scale it up during failover<span class="tag">Correct</span></li>
-      <li>Multi-region active-active with global databases regardless of cost</li>
-      <li>Nightly backups shipped to the same region</li>
-      <li>A printed disaster manual</li>
-    </ul>
-    <div class="explain"><strong>Why:</strong> 1h RPO / 4h RTO sits squarely in warm-standby territory: continuous data replication meets RPO, and IaC-driven scale-up meets a 4-hour RTO at a fraction of active-active cost (which the requirement explicitly bounds). Same-region backups die with the region, and paper doesn&#39;t run failovers.</div>
-  </div>
-  <div class="card q-card">
-    <span class="topic">Databases ops</span>
-    <p class="qtext">Your team needs nightly logical backups of a Cloud SQL database written to a bucket, for retention beyond the automated backups. How is this done?</p>
-    <ul class="opts">
-      <li class="correct">gcloud sql export sql INSTANCE gs://bucket/backup.sql --database=app (scheduled via Scheduler + Cloud Run job or similar)<span class="tag">Correct</span></li>
-      <li>Copying /var/lib/mysql via SSH</li>
-      <li>Filestore snapshots</li>
-      <li>BigQuery</li>
-    </ul>
-    <div class="explain"><strong>Why:</strong> Exports write SQL/CSV dumps to GCS on your schedule — complementing (not replacing) automated backups. There is no OS access to managed instances; Filestore/BigQuery are different products.</div>
-  </div>
-  <div class="card q-card">
-    <span class="topic">Error Reporting</span>
-    <p class="qtext">Which service automatically groups and counts application exceptions/stack traces and notifies you of NEW error types?</p>
-    <ul class="opts">
-      <li class="correct">Error Reporting<span class="tag">Correct</span></li>
-      <li>Cloud Trace</li>
-      <li>Cloud Profiler</li>
-      <li>Cloud Scheduler</li>
-    </ul>
-    <div class="explain"><strong>Why:</strong> Error Reporting deduplicates crashes into issues with first/last seen and alerts on new ones. Trace measures request latency; Profiler samples CPU/memory usage.</div>
-  </div>
-  <div class="card q-card">
-    <span class="topic">Flow logs</span>
-    <p class="qtext">VPC Flow Logs are used to:</p>
-    <ul class="opts">
-      <li class="correct">Record sampled network flows to/from VM interfaces for security analysis, forensics, and traffic understanding<span class="tag">Correct</span></li>
-      <li>Speed up the network</li>
-      <li>Replace firewalls</li>
-      <li>Log SSH keystrokes</li>
-    </ul>
-    <div class="explain"><strong>Why:</strong> Flow logs (enabled per subnet) capture 5-tuple flow records with metadata — feed them to Logging/BigQuery for analysis. They observe; they don&#39;t enforce or accelerate.</div>
+    <div class="explain"><strong>Why:</strong> A Bigtable backup can only be restored to a new table, so you then point the application at it or copy the needed data back. You cannot restore over an existing table. Backups also cannot be read directly or exported to Cloud Storage.</div>
   </div>
 
   <div class="card band">
     <h3>Practice this domain for real</h3>
-    <p>The app has dozens more Domain 4 questions with instant scoring, the
+    <p>The app has dozens more Domain 3 questions with instant scoring, the
     ones you get wrong brought back to you, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=4#view-home">Start Domain 4 practice</a>
+    <a class="cta" href="../../?domain=3#view-home">Start Domain 3 practice</a>
   </div>
 
   <h2>Other exam domains</h2>
   <div class="domain-grid">
     <a href="../setting-up-a-cloud-solution-environment/"><strong>Domain 1</strong>Setting Up a Cloud Solution Environment</a>
-      <a href="../planning-and-configuring-a-cloud-solution/"><strong>Domain 2</strong>Planning &amp; Configuring a Cloud Solution</a>
-      <a href="../deploying-and-implementing-a-cloud-solution/"><strong>Domain 3</strong>Deploying &amp; Implementing a Cloud Solution</a>
-      <a href="../configuring-access-and-security/"><strong>Domain 5</strong>Configuring Access and Security</a>
+      <a href="../planning-and-implementing-a-cloud-solution/"><strong>Domain 2</strong>Planning and Implementing a Cloud Solution</a>
+      <a href="../configuring-access-and-security/"><strong>Domain 4</strong>Configuring Access and Security</a>
   </div>
 
   <h2>Related topics</h2>
-  <p>Deeper, focused pages on specific subjects that show up in Domain 4:</p>
+  <p>Deeper, focused pages on specific subjects that show up in Domain 3:</p>
   <div class="domain-grid">
-    <a href="../../topics/billing-pricing-and-cost-management/"><strong>Topic</strong>Billing, Pricing &amp; Cost Management</a>
+    <a href="../../topics/ai-tools-for-google-cloud/"><strong>Topic</strong>AI Tools for Google Cloud</a>
+      <a href="../../topics/billing-pricing-and-cost-management/"><strong>Topic</strong>Billing, Pricing &amp; Cost Management</a>
       <a href="../../topics/google-kubernetes-engine-gke/"><strong>Topic</strong>Google Kubernetes Engine (GKE)</a>
       <a href="../../topics/compute-engine-deployment-and-operations/"><strong>Topic</strong>Compute Engine Deployment &amp; Operations</a>
       <a href="../../topics/cloud-monitoring-logging-and-audit-logs/"><strong>Topic</strong>Cloud Monitoring, Logging &amp; Audit Logs</a>

@@ -1,4 +1,4 @@
-// 3.3 Managing networking resources. 12 questions.
+// 3.3 Managing networking resources. 16 questions.
 window.QUESTION_BANK = window.QUESTION_BANK || [];
 window.QUESTION_BANK.push(
 {id:"d2-022",domain:3,obj:"3.3",topic:"VPC planning",
@@ -96,5 +96,41 @@ o:["The VM most likely receives a DIFFERENT external IP (unless the address was 
 "The VM loses networking permanently",
 "The IP follows the boot disk"],
 a:0,
-x:"Ephemeral IPs return to the pool on stop; a new one is assigned at start. Promote to static (or use a LB) when stability matters. Internal IPs, by contrast, persist by default."}
+x:"Ephemeral IPs return to the pool on stop; a new one is assigned at start. Promote to static (or use a LB) when stability matters. Internal IPs, by contrast, persist by default."},
+{id:"n26-062",domain:3,obj:"3.3",topic:"Cloud NGFW",
+q:"While troubleshooting, you want to find out whether one deny rule in a network firewall policy is blocking an application. The rule must be easy to restore exactly as it was. What should you do?",
+o:["Set the rule's state to disabled, then enable it again afterward",
+"Delete the rule, then recreate it from your notes after the test",
+"Remove the policy's association with the VPC network during the test",
+"Change the rule's action to goto_next and delete its match conditions"],
+a:0,
+x:"Each firewall policy rule has a state, and disabling it stops enforcement while keeping its definition intact. Deleting and retyping risks mistakes. Removing the association stops every rule in the policy from applying, which changes far more than the one thing you are testing, and stripping the match conditions loses the original rule.",
+src:"https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-details"},
+{id:"n26-063",domain:3,obj:"3.3",topic:"Cloud NGFW",
+q:"An organization-level hierarchical firewall policy blocks risky inbound traffic. For SSH from the corporate range, the security team wants lower levels, such as project firewall rules, to decide. Which action should the organization rule for that traffic use?",
+o:["Set the action to allow",
+"Set the action to deny",
+"Set the action to goto_next",
+"Set the action to apply_security_profile_group"],
+a:2,
+x:"goto_next stops evaluation within the current policy and passes the connection to the next step in the evaluation order, where lower-level policies or VPC firewall rules decide. An allow or deny action is final at the organization level. apply_security_profile_group sends traffic to a firewall endpoint for inspection, which is not delegation.",
+src:"https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-details"},
+{id:"n26-064",domain:3,obj:"3.3",topic:"VPC",
+q:"A test project uses an auto mode VPC network. One of its automatically created /20 subnets is running out of addresses. What is the largest range that you can expand this subnet to?",
+o:["/8",
+"/12",
+"/16",
+"/18"],
+a:2,
+x:"Automatically created subnets in an auto mode network can be expanded only as far as a /16, because anything broader would collide with the ranges set aside for the other regions. A /18 is allowed but is not the largest choice. Keep in mind that expanding a primary range cannot be undone.",
+src:"https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"},
+{id:"n26-065",domain:3,obj:"3.3",topic:"VPC",
+q:"Some VMs must reach an external range through a network appliance VM in your VPC; all other VMs must keep their current routing. The appliance already has IP forwarding enabled. How should you configure the custom static route?",
+o:["Next hop the appliance, restricted with the network tag of those VMs",
+"Next hop the appliance, with no tag and the highest priority number",
+"Next hop the default internet gateway, restricted with that network tag",
+"Next hop the appliance, with 0.0.0.0/0 as the destination and no tag"],
+a:0,
+x:"A static route with a network tag applies only to VMs that carry the tag, so only those VMs send the traffic to the appliance. An untagged route applies to every VM in the network, whatever its priority value, and a 0.0.0.0/0 destination widens the effect further. The internet gateway next hop would bypass the appliance.",
+src:"https://docs.cloud.google.com/vpc/docs/static-routes"}
 );

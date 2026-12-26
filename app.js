@@ -351,6 +351,9 @@ function checkAnswer() {
     ? "Correct. That one's clear."
     : `Not this time. The answer is\u00a0${letters}.`;
   document.getElementById("q-explanation").textContent = q.x;
+  const source = document.getElementById("q-source");
+  source.hidden = !q.src;
+  if (q.src) source.href = q.src;
 
   // Record the attempt
   const at = store.attempts[q.id] || { c: 0, w: 0, last: 1, t: 0 };
@@ -375,6 +378,7 @@ function checkAnswer() {
 }
 
 function nextQuestion() {
+  if (!quiz?.checked) return;
   if (quiz.i === quiz.qs.length - 1) { finishQuiz(); return; }
   quiz.i += 1;
   // Saved at question boundaries only (here and in startQuiz), never mid-
@@ -919,7 +923,17 @@ window.showToast = showToast;
     // Don't hijack keys while the user is typing in the chatbot.
     if (e.target.closest && e.target.closest("#chat-form")) return;
     if (e.key === "Enter") {
-      if (!quiz.checked && !document.getElementById("q-check").disabled) checkAnswer();
+      // Enter checks the answer, unless it is meant for whatever has the focus:
+      // an option that isn't picked yet, or another button or link.
+      const focused = e.target.closest?.("button, a, input, select, textarea");
+      const mine = !focused?.getClientRects().length || focused.id === "q-check"
+        || focused.classList.contains("selected");
+      if (mine && !quiz.checked && !document.getElementById("q-check").disabled) {
+        // Checking moves the focus to Next. Without this the same key press
+        // would go on to press it, and the explanation would never be seen.
+        e.preventDefault();
+        checkAnswer();
+      }
     } else if (!quiz.checked && e.key >= "1" && e.key <= "9") {
       const pos = Number(e.key) - 1;
       if (pos < quiz.order.length) toggleOption(quiz.order[pos]);

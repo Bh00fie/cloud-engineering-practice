@@ -1,4 +1,4 @@
-// 1.1 Setting up cloud projects and accounts. 91 questions.
+// 1.1 Setting up cloud projects and accounts. 95 questions.
 window.QUESTION_BANK = window.QUESTION_BANK || [];
 window.QUESTION_BANK.push(
 {id:"d1-001",domain:1,obj:"1.1",topic:"Resource hierarchy",
@@ -728,5 +728,41 @@ o:["Projects can be migrated between organizations (with the right permissions o
 "Only empty projects can move",
 "Export all resources to a zip file and import it"],
 a:0,
-x:"Project migration between orgs is a supported flow (resourcemanager.projects.move with permissions on source and destination); the real work is reconciling inherited IAM and org policies that change with the new ancestry. No rebuild or fictional zip export is needed, and running projects move fine."}
+x:"Project migration between orgs is a supported flow (resourcemanager.projects.move with permissions on source and destination); the real work is reconciling inherited IAM and org policies that change with the new ancestry. No rebuild or fictional zip export is needed, and running projects move fine."},
+{id:"n26-001",domain:1,obj:"1.1",topic:"Gemini Cloud Assist",
+q:"You select a folder in the Google Cloud console and want Gemini Cloud Assist to answer questions about the applications in that folder, for example in Cloud Asset Inventory. Besides setting up Cloud Assist, what must be in place on the folder?",
+o:["A billing export to BigQuery is set on it",
+"An asset feed to Pub/Sub is created on it",
+"Application management is enabled on it",
+"A Shared VPC host is attached under it"],
+a:2,
+x:"At folder level, Gemini Cloud Assist answers only about the applications related to that folder, in products that support applications, and application management must be enabled on the folder. For anything else, select a project. A billing export and an asset feed serve cost analysis and change notifications, and Shared VPC is a networking setup.",
+src:"https://docs.cloud.google.com/cloud-assist/chat-panel"},
+{id:"n26-002",domain:1,obj:"1.1",topic:"Workforce Identity",
+q:"Contractors sign in to your partner's Okta tenant. They need to use the Google Cloud console for three months. You must not create or synchronize user accounts for them in Google. What should you set up?",
+o:["Google Cloud Directory Sync from the partner's directory to Cloud Identity",
+"A workforce identity pool with a provider for the partner's Okta tenant",
+"A workload identity pool with a provider for the partner's Okta tenant",
+"One service account for each contractor, with a key sent to each person"],
+a:1,
+x:"Workforce Identity Federation lets people sign in with an external OIDC or SAML identity provider and stores no user accounts in Google Cloud. Directory Sync copies accounts into Cloud Identity, which is ruled out. Workload identity pools are for applications and other workloads, and service account keys are not a sign-in method for people.",
+src:"https://docs.cloud.google.com/iam/docs/workforce-identity-federation"},
+{id:"n26-003",domain:1,obj:"1.1",topic:"Workforce Identity",
+q:"Your company uses Workforce Identity Federation with Microsoft Entra ID, and group membership is already mapped. Everyone in the analysts group needs the BigQuery Data Viewer role on a project. What should you do?",
+o:["Grant the role to a Google group created with the same name as the Entra group",
+"Grant the role to a principal:// identifier for each analyst's subject",
+"Create a service account for analysts and share its key with the group",
+"Grant the role to the principalSet:// identifier for that workforce pool group"],
+a:3,
+x:"A principalSet:// identifier can refer to every identity in a mapped group of a workforce pool, so one binding covers current and future members. Per-subject principal:// bindings must be edited as people join and leave. A Google group with the same name has no link to the Entra group, and a shared key removes individual accountability.",
+src:"https://docs.cloud.google.com/iam/docs/workforce-identity-federation"},
+{id:"n26-004",domain:1,obj:"1.1",topic:"Organization policy",
+q:"A folder's organization policy denies a value in a list constraint. A project in that folder sets a policy with inheritFromParent set to true that allows the same value. What is the effective result for the project?",
+o:["The value is allowed, because the lower-level policy wins",
+"The value is denied, because deny takes precedence",
+"The project policy is rejected, and the folder's policy is deleted",
+"The result depends on which of the two policies was saved last"],
+a:1,
+x:"When a child inherits from its parent, list constraint values are merged, and a denied value always takes precedence over an allowed one. The lower level does not simply win in a merged policy. Neither policy is deleted, and the order in which they were saved does not affect evaluation.",
+src:"https://docs.cloud.google.com/resource-manager/docs/organization-policy/understanding-hierarchy"}
 );

@@ -58,9 +58,9 @@ window.Sky = (() => {
   // cloud stays low at the ends and tall in the middle. The columns of the
   // forecast underneath use the same widths (--slices), so they line up.
   const SLICES = [
-    { x: 0, w: 235, lean: 0.68, tall: 170 },
-    { x: 235, w: 315, lean: 0.52, tall: 250 },
-    { x: 550, w: 255, lean: 0.42, tall: 215 },
+    { x: 0, w: 210, lean: 0.68, tall: 170 },
+    { x: 210, w: 285, lean: 0.54, tall: 235 },
+    { x: 495, w: 310, lean: 0.44, tall: 250 },
     { x: 805, w: 195, lean: 0.34, tall: 165 },
   ];
 

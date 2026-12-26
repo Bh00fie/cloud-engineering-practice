@@ -1,7 +1,7 @@
 # GCP Associate Cloud Engineer — Practice App
 
 A self-contained practice-exam app for the **Google Cloud Associate Cloud Engineer (ACE)**
-certification. It ships with **658 original questions** written to match the
+certification. It ships with **745 original questions** written to match the
 [official exam guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf),
 gives you an **explanation after every answer** (why the right answer is right *and*
 why the tempting wrong ones are wrong), and **tracks your progress over time** so you
@@ -13,20 +13,20 @@ can see whether you're improving.
 
 | | Typical | Here |
 | --- | --- | --- |
-| Paid practice sets (Udemy and similar) | Roughly 100 to 350 questions, bought per course | 658 questions, free |
-| Free question pages (blogs, training sites) | 20 to 100 or so questions on one long page, or more once you register | All 658 without an account |
+| Paid practice sets (Udemy and similar) | Roughly 100 to 350 questions, bought per course | 745 questions, free |
+| Free question pages (blogs, training sites) | 20 to 100 or so questions on one long page, or more once you register | All 745 without an account |
 | "Exam dump" sites | Claimed real exam questions, which break the certification's rules | Written for this app from public documentation |
 | Progress | A score per test | One picture of every question: seen, cleared or still wrong |
 
 - **You can see what is left.** Every question is a puff in one cloud, so "am I ready?" has a visible answer.
 - **Wrong answers don't slip away.** They keep raining until you get them right, and one button brings them all back.
 - **Every answer is explained**, including why the tempting wrong ones are wrong.
+- **It follows the current exam.** Google's [guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf)
+  changed on 30 June 2026 to four sections and named newer tools. In December 2026 every question was moved to the
+  new sections, 87 were added for the new topics, and each of those links to the page in Google's docs that backs it.
 
-What others do better, and what to fix first:
+What others do better:
 
-- **The exam changed on 30 June 2026.** Google's [current guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf)
-  has four sections weighted 20/30/30/20, and names newer tools such as Gemini Cloud Assist. This bank still
-  follows the earlier five-domain guide. Some paid sets have already been updated for it.
 - **No one certified has reviewed the questions.** Paid sets often say who wrote theirs.
 
 ---
@@ -88,20 +88,7 @@ netlify.toml        Netlify config (static site, no build step)
 manifest.webmanifest  Web-app manifest so phones can "Add to Home Screen"
 icons/              App icons (SVG + PNGs generated for the manifest / iOS)
 data/
-  domain1-a.js      Domain 1: Setting up a cloud solution environment  (130 q total)
-  domain1-b.js
-  domain2-a.js      Domain 2: Planning & configuring a cloud solution  (118 q total)
-  domain2-b.js
-  domain3-a.js      Domain 3: Deploying & implementing a cloud solution (147 q total)
-  domain3-b.js
-  domain3-c.js
-  domain4-a.js      Domain 4: Ensuring successful operation             (130 q total)
-  domain4-b.js
-  domain5-a.js      Domain 5: Configuring access & security             (128 q total)
-  domain5-b.js
-  scenarios-a.js    100 exam-style scenario questions (verbose business
-  scenarios-b.js    context, written to mimic the real exam's tone) spread
-  scenarios-c.js    across all five domains — mixed into every mode
+  1.1-….js to 4.2-….js   The questions, one file per objective in the exam guide
 pyproject.toml      Only so `uv sync` / `uv run` work; no dependencies
 seo.config.mjs      THE single place the site's public base URL lives (see "SEO & crawlable pages" below)
 tools/
@@ -120,8 +107,10 @@ sitemap.xml         Generated: lists every indexable URL for search engines
 robots.txt          Generated: allows crawling, points crawlers at sitemap.xml
 ```
 
-The per-domain question counts follow the weighting of the exam guide used before 30 June 2026
-(~20% / 18% / 22% / 20% / 20%).
+The four sections hold 130, 230, 271 and 114 questions. A mock exam picks 10, 15, 15 and 10, which is the
+guide's 20 / 30 / 30 / 20.
+
+`tests/` checks the bank and the quiz logic: `node --test "tests/**/*.test.mjs"`.
 
 ---
 
@@ -130,7 +119,7 @@ The per-domain question counts follow the weighting of the exam guide used befor
 The question bank is drawn as one cloud with a puff for every question. Get a question right and
 its puff clears, so the sun behind shows through. Get it wrong and the puff goes dark and rains
 until you get it right. The picture is never decoration: it is your saved progress, one puff per
-question, in five slices that line up with the five exam domains.
+question, in four slices that line up with the four sections of the exam.
 
 - **`sky.js` only draws.** It is handed the questions and the saved attempts, and changes neither.
 - **One weather scale** is used everywhere (`WEATHER` in `sky.js`): 90% clear skies, 80% sunny, 65%
@@ -147,18 +136,18 @@ question, in five slices that line up with the five exam domains.
 ## SEO & crawlable pages
 
 The interactive app in `index.html` renders everything client-side from JS, which
-search engines can't meaningfully index — 658 questions and explanations that never
+search engines can't meaningfully index — 745 questions and explanations that never
 become real URLs. To fix that, a handful of **static, hand-written, human-readable
 pages** exist alongside the app:
 
 - `/study-guide/` — what's actually on the exam: format, cost, passing score, and a
-  breakdown of the five domains, each linking onward.
-- `/domains/<slug>/` — one page per exam domain (5 total) with real prose about what
+  breakdown of the four domains, each linking onward.
+- `/domains/<slug>/` — one page per exam domain (4 total) with real prose about what
   that domain covers and its common traps, plus **8 sample questions with full
   explanations** rendered as plain static HTML (not injected by JS, so crawlers and
   no-JS readers see them immediately).
 
-These are a deliberately small, curated sample — not the whole 658-question bank —
+These are a deliberately small, curated sample — not the whole 745-question bank —
 so the pages read as a genuine study resource rather than a thin doorway page or a
 free scrape of the entire question bank. `sitemap.xml` and `robots.txt` at the repo
 root point crawlers at all of it, and the homepage links to every page from a "Free
@@ -166,7 +155,7 @@ study guides" card so there's a real link path in, not just a sitemap entry.
 
 ### Regenerating these pages
 
-They're **generated by a script, not hand-maintained**, because keeping 5 domain
+They're **generated by a script, not hand-maintained**, because keeping the domain
 pages' sample-question sections in sync with `data/*.js` by hand would drift. The
 project is still zero-build for the app itself — this is a one-off tool a human runs,
 like `admin/stats.js`:
@@ -176,7 +165,7 @@ node tools/build-pages.mjs
 ```
 
 This reads `data/*.js` (read-only — it never modifies them) to pull sample questions,
-regenerates all 5 `domains/<slug>/index.html` pages, `study-guide/index.html`,
+regenerates all 4 `domains/<slug>/index.html` pages, `study-guide/index.html`,
 `sitemap.xml`, and `robots.txt`, and rewrites only the block between
 `<!-- SEO:START -->` / `<!-- SEO:END -->` inside `index.html`'s `<head>` (title, meta
 description, canonical, Open Graph/Twitter tags, JSON-LD) — nothing else in
@@ -322,13 +311,13 @@ Whichever you choose, `privacy/index.html` should be updated to match before goi
 | Mode | What it does |
 |---|---|
 | **Quick quiz** | 10 questions from all domains. Good for a daily rep. |
-| **Mock exam** | 50 questions from all five domains, with a **120-minute countdown timer** (auto-submits at zero). The real exam passing bar is roughly 70%. |
+| **Mock exam** | 50 questions from all four domains, mixed by the exam guide's weights, with a **120-minute countdown timer** (auto-submits at zero). Google does not publish the pass mark; aim for well over 70%. |
 | **Domain practice** | 20 questions from a single domain you pick — drill your weak areas. |
 | **Review missed** | Rebuilds a quiz from every question you *last answered incorrectly* (up to 30 at a time). Clear this list regularly. |
 
 ### How each question works
 1. Read the question, click an answer (or several — multi-select questions say
-   *"Select all answers that apply"*; there are 34 of them, like the real exam).
+   *"Select all answers that apply"*; there are 37 of them, like the real exam).
 2. Click **Check answer** (or press **Enter**; keys **1–9** select options).
 3. You immediately see whether you were right, which option was correct, and a
    short explanation covering the reasoning and the traps in the wrong options.
@@ -341,7 +330,7 @@ The app deliberately does *not* pick uniformly at random:
 2. then **questions you last got wrong** — so mistakes come back around,
 3. then previously-correct questions, **oldest first** — light spaced repetition.
 
-The 658-question bank at 10–50 questions per session gives you weeks of
+The 745-question bank at 10–50 questions per session gives you weeks of
 non-repeating practice. 100 of the questions are written in the real exam's
 verbose scenario style — several sentences of business context with constraints
 like "minimize cost" or "following Google-recommended practices" — so the mocks
@@ -458,13 +447,13 @@ owner — nobody else can do this, and app users can never read each other's dat
 node admin/stats.js
 ```
 
-It prints one row per user — questions covered (of 658), total answers, overall
+It prints one row per user — questions covered (of 745), total answers, overall
 accuracy, session count, last score, last-5-score trend, last active time — plus a
 per-domain accuracy line for each user. Example:
 
 ```
 ┌─────────┬──────────────────┬─────────┬──────────┬──────────┬────────────┬───────────────┐
-│  Email  │ Covered (of 658) │ Answers │ Accuracy │ Sessions │ Last score │ Last 5 scores │
+│  Email  │ Covered (of 745) │ Answers │ Accuracy │ Sessions │ Last score │ Last 5 scores │
 ├─────────┼──────────────────┼─────────┼──────────┼──────────┼────────────┼───────────────┤
 │ ana@…   │       212        │   340   │   78%    │    19    │ 84% (mock) │ 70% → … → 84% │
 └─────────┴──────────────────┴─────────┴──────────┴──────────┴────────────┴───────────────┘
@@ -525,7 +514,7 @@ In guest mode everything is stored in your **browser's localStorage** (key
 
 The dashboard shows:
 
-- **Stat tiles** — questions covered (of 658), overall accuracy, sessions completed,
+- **Stat tiles** — questions covered (of 745), overall accuracy, sessions completed,
   last session score.
 - **Score by session** (line chart) — your last 20 session scores, so you can see
   the trend. Hover any point for date/mode/score. The list below it shows your five
@@ -551,10 +540,13 @@ Because progress lives in the browser:
   and question style of the official exam guide, Google Cloud documentation, and the
   style of well-known community practice material. They are **not** exam dumps —
   using real leaked questions violates Google's certification terms.
-- Every question stores: `id`, `domain` (1–5), `topic`, question text `q`, options
+- Every question stores: `id`, `domain` (1–4), `obj` (the objective in the exam guide, such as `2.3`), `topic`, question text `q`, options
   `o` (correct answer(s) authored first — the app shuffles display order every time),
-  answer index `a` (a number, or an array for multi-select), and explanation `x`.
-- Cloud products evolve. Questions were written against Google Cloud as of mid-2026;
+  answer index `a` (a number, or an array for multi-select), and explanation `x`. Newer ones also
+  have `src`, the page in Google's docs behind the answer, shown as a link once you have answered.
+- **Ids never change**, because saved progress is stored by id. The number in an old id (`d3-020`) is its domain in
+  the older five-domain guide, not its section today.
+- Cloud products evolve. The bank was last checked against Google's docs in December 2026;
   if something changed since, trust the current official docs.
 
 ### Adding your own questions
@@ -562,7 +554,7 @@ Append objects to any file in `data/` (or add a new file and a `<script>` tag in
 `index.html`):
 
 ```js
-{id:"d2-101",domain:2,topic:"My topic",
+{id:"n27-001",domain:2,obj:"2.1",topic:"My topic",
 q:"The question text?",
 o:["Correct answer written first",
 "Wrong but plausible",
@@ -582,11 +574,10 @@ dashboard totals.
 - **50–60 questions, 120 minutes**, multiple choice + multiple select.
 - Passing score is not published; ~70% is the commonly cited bar — aim for
   consistent **80%+ on mock exams** here before booking.
-- Domains: setting up the environment (~20%), planning & configuring (~18%),
-  deploying & implementing (~22%), ensuring successful operation (~20%),
-  access & security (~20%).
+- Sections: setting up a cloud solution environment (~20%), planning and implementing (~30%),
+  ensuring the successful operation (~30%), configuring access and security (~20%).
 - Google recommends 6+ months hands-on experience; pair this app with the free tier
-  / Cloud Skills Boost labs — the exam heavily rewards having actually typed
+  / Google Skills labs — the exam heavily rewards having actually typed
   `gcloud` commands.
 
 Sources: [Official ACE certification page](https://cloud.google.com/learn/certification/cloud-engineer) ·

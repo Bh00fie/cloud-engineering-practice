@@ -39,7 +39,7 @@ test("ids are unique", () => {
   for (const q of BANK) {
     assert.ok(!seen.has(q.id), `duplicate id ${q.id}`);
     seen.add(q.id);
-    assert.match(q.id, /^(d[1-5]|n26)-\d{3}$/, `${q.id}: unexpected id`);
+    assert.match(q.id, /^(d[1-5]|n\d\d)-\d{3}$/, `${q.id}: unexpected id`);
   }
 });
 
