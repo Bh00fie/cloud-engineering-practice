@@ -62,6 +62,7 @@ function saveQuizProgress() {
       i: quiz.i,
       correct: quiz.correct,
       byDomain: quiz.byDomain,
+      sections: Object.keys(DOMAINS).length,
       timerEndsAt: quiz.mode === "mock" ? timerEndsAt : null,
       savedAt: Date.now(),
     }));
@@ -184,6 +185,12 @@ function buildQuizSet(mode) {
 // ---------------------------------------------------------------------------
 // Quiz state machine
 // ---------------------------------------------------------------------------
+
+// The score per section of a quiz being resumed. A snapshot from when the site
+// had five sections is counted again under today's.
+function scoresSoFar(saved, qs) {
+  return saved.sections === Object.keys(DOMAINS).length ? saved.byDomain : tallyByDomain(qs.slice(0, saved.i));
+}
 
 let quiz = null;       // { qs, i, correct, byDomain, mode, checked, selection }
 let lastMode = "quick";
@@ -561,7 +568,7 @@ function renderResumeBanner() {
   // auto-finished (and recorded) rather than offered as "resumable" with a
   // dead clock. This runs quietly — no banner flash before it resolves.
   if (saved.mode === "mock" && saved.timerEndsAt && saved.timerEndsAt <= Date.now()) {
-    quiz = { qs, i: saved.i, correct: saved.correct, byDomain: tallyByDomain(qs.slice(0, saved.i)), mode: saved.mode, checked: false, selection: new Set() };
+    quiz = { qs, i: saved.i, correct: saved.correct, byDomain: scoresSoFar(saved, qs), mode: saved.mode, checked: false, selection: new Set() };
     finishQuiz(true);
     return;
   }
@@ -584,7 +591,7 @@ function resumeQuiz() {
 
   layoutAuthForHome();
   lastMode = saved.mode;
-  quiz = { qs, i: saved.i, correct: saved.correct, byDomain: tallyByDomain(qs.slice(0, saved.i)), mode: saved.mode, checked: false, selection: new Set() };
+  quiz = { qs, i: saved.i, correct: saved.correct, byDomain: scoresSoFar(saved, qs), mode: saved.mode, checked: false, selection: new Set() };
   resetChat();
   show("view-quiz");
   const timerEl = document.getElementById("timer");
@@ -923,6 +930,8 @@ window.showToast = showToast;
     // Don't hijack keys while the user is typing in the chatbot.
     if (e.target.closest && e.target.closest("#chat-form")) return;
     if (e.key === "Enter") {
+      // A key held down would check the answer and then press Next.
+      if (e.repeat) { e.preventDefault(); return; }
       // Enter checks the answer, unless it is meant for whatever has the focus:
       // an option that isn't picked yet, or another button or link.
       const focused = e.target.closest?.("button, a, input, select, textarea");
