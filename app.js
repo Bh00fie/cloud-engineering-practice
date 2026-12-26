@@ -14,7 +14,8 @@ const DOMAINS = {
   5: "Configuring access and security",
 };
 
-// Official exam-guide weighting (20/17.5/25/20/17.5) applied to a 50-question mock.
+// Weighting from the exam guide in use until 30 June 2026 (20/17.5/25/20/17.5),
+// applied to a 50-question mock. The current guide has four sections (20/30/30/20).
 const MOCK_MIX = { 1: 10, 2: 9, 3: 12, 4: 10, 5: 9 };
 
 const STORE_KEY = "gcp-ace-progress-v1";
