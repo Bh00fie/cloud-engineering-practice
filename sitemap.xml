@@ -2,157 +2,157 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cloudaceprep.com/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/study-guide/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/domains/setting-up-a-cloud-solution-environment/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/domains/planning-and-configuring-a-cloud-solution/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/domains/deploying-and-implementing-a-cloud-solution/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/domains/ensuring-successful-operation/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/domains/configuring-access-and-security/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/iam-roles-and-permissions/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/service-accounts-and-identity/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/billing-pricing-and-cost-management/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/google-kubernetes-engine-gke/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/gcloud-cli-commands/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/choosing-the-right-compute-option/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/compute-engine-deployment-and-operations/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/cloud-monitoring-logging-and-audit-logs/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/vpc-networking-and-load-balancing/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/choosing-a-database/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/resource-hierarchy-projects-and-apis/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/cloud-storage-classes-access-and-security/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/serverless-compute-cloud-run-and-app-engine/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/data-protection-encryption-and-secret-manager/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/topics/infrastructure-as-code-and-cloud-shell/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/about/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/privacy/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://cloudaceprep.com/contact/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

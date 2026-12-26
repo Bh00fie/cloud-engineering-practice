@@ -12,24 +12,34 @@
 <meta property="og:description" content="Service accounts and Cloud Identity for the GCP ACE exam: key management, impersonation, and workforce identity — the exam&#39;s favorite security traps, with free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/topics/service-accounts-and-identity/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Service Accounts &amp; Identity — GCP ACE Exam Guide">
 <meta name="twitter:description" content="Service accounts and Cloud Identity for the GCP ACE exam: key management, impersonation, and workforce identity — the exam&#39;s favorite security traps, with free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"Service Accounts & Identity","item":"https://cloudaceprep.com/topics/service-accounts-and-identity/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: Service Accounts & Identity — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Service Accounts & Identity"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Your company wants employees to use corporate credentials for Google Cloud instead of personal Gmail accounts, and it does not use Google Workspace. What should it set up?","acceptedAnswer":{"@type":"Answer","text":"Cloud Identity, then create the organization and manage users there — Cloud Identity provides managed corporate identities (and creates the Organization node) without requiring Google Workspace, and it can federate with an existing IdP such as Active Directory. Personal accounts are unmanaged, shared accounts destroy auditability, and service accounts are for workloads, not people."}},{"@type":"Question","name":"A junior developer asks why your Cloud Run service runs as an identity that no human ever logs into. What is a service account?","acceptedAnswer":{"@type":"Answer","text":"A special non-human identity used by applications/VMs to authenticate and be authorized via IAM — Service accounts are workload identities: code running as them gets tokens from the platform, and IAM roles bind to them like any principal. They're also resources someone can be granted control OVER (e.g., serviceAccountUser)."}},{"@type":"Question","name":"What is the recommended way to grant Google Cloud access to 60 developers who all need the same permissions?","acceptedAnswer":{"@type":"Answer","text":"Add them to a Google Group and grant the IAM role to the group — Granting roles to groups centralizes membership management: joining/leaving the group adds/removes access with a full audit trail. Individual grants are unmanageable at scale, shared accounts break accountability, and service accounts are for workloads."}},{"@type":"Question","name":"An application on one of your VMs needs to write objects into exactly one Cloud Storage bucket. What is the recommended setup?","acceptedAnswer":{"@type":"Answer","text":"Run the VM as a dedicated service account and grant that SA storage.objectCreator/objectAdmin ON THE BUCKET (not project-wide), with cloud-platform scope — Least privilege = dedicated SA + resource-level grant. The default-SA-with-Editor pattern is the historical anti-pattern being phased out; public-write buckets are abuse magnets."}},{"@type":"Question","name":"Your company already uses Active Directory on-premises. How do employees keep a single identity for Google Cloud?","acceptedAnswer":{"@type":"Answer","text":"Federate AD with Cloud Identity (e.g., Google Cloud Directory Sync + SSO/SAML) so AD remains the source of truth — Directory Sync provisions users/groups from AD into Cloud Identity, and SAML SSO lets AD (or an IdP like ADFS) authenticate them — one identity, centrally disabled when someone leaves. Manual account duplication and shared logins undermine security; API keys are not user identities."}},{"@type":"Question","name":"Creating a VM, you're unsure whether to restrict its legacy access scopes or rely on IAM roles for the attached service account. What is the modern guidance?","acceptedAnswer":{"@type":"Answer","text":"Set the cloud-platform scope and control access purely with IAM roles on the service account — Scopes are a legacy per-VM credential limiter; effective access = intersection of scopes and IAM. Recommended: full cloud-platform scope + least-privilege IAM, one control plane instead of two."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / Service Accounts &amp; Identity</p>
   <h1>Service Accounts &amp; Identity</h1>
   <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
   the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p>Service accounts are identities for <strong>workloads</strong>, not people — a VM, a Cloud Run service, or a CI pipeline authenticates as one instead of borrowing a human's credentials. They can hold IAM roles exactly like a user account, and the exam's central question about them is almost always the same shape: how does this workload get credentials, and is that the safest way to do it.</p>
   <p>The safest way, in nearly every scenario the exam poses, is to <strong>attach</strong> the service account to the resource that needs it (a Compute Engine instance, a Cloud Run revision) rather than generate and download a long-lived JSON key. Downloaded keys are a recurring trap: they don't expire on their own, they're easy to leak into source control or a laptop, and rotating them is a manual, easy-to-forget process. When impersonation is on the table instead — one identity temporarily acting as a service account via <code>roles/iam.serviceAccountTokenCreator</code> — that's the modern, short-lived-credential alternative the exam wants you to recognize as the better answer.</p>
@@ -117,11 +127,11 @@
     <div class="explain"><strong>Why:</strong> Scopes are a legacy per-VM credential limiter; effective access = intersection of scopes and IAM. Recommended: full cloud-platform scope + least-privilege IAM, one control plane instead of two.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=5#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=5#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -147,13 +157,13 @@
       <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
       <a href="../infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are

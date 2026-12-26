@@ -15,4 +15,4 @@
 
 export const SITE_URL = "https://cloudaceprep.com";
 export const SITE_NAME = "GCP ACE Practice";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/icons/icon-512.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/icons/og-cloud.png`;

@@ -47,6 +47,8 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SAMPLES_PER_DOMAIN = 8;
 const SAMPLES_PER_TOPIC = 6;
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Change this only when the wording of the privacy policy changes.
+const PRIVACY_UPDATED = "2026-08-01";
 
 // ---------------------------------------------------------------------------
 // 1. Load the question bank the same way index.html does (script tags in
@@ -850,27 +852,45 @@ function pageHead({ title, description, canonicalPath, jsonLd, rootRelPrefix = "
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="${esc(SITE_NAME)}">
 <meta property="og:image" content="${DEFAULT_OG_IMAGE}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${rootRelPrefix}icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${rootRelPrefix}styles/base.css">
 <link rel="stylesheet" href="${rootRelPrefix}styles/pages.css">
 ${(Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
 <body>
-<nav class="site-nav"><a href="${rootRelPrefix}">${esc(SITE_NAME)}</a> · <a href="${rootRelPrefix}study-guide/">Study guide</a></nav>
-<div class="wrap">`;
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="${rootRelPrefix}">${SKY_MARK}${esc(SITE_NAME)}</a>
+  <a href="${rootRelPrefix}study-guide/">Study guide</a>
+  <a href="${rootRelPrefix}topics/">Topics</a>
+</nav>
+<div class="page-title">
+${SKY_MARK.replace("<svg ", '<svg class="page-cloud" ')}`;
 }
 
-const FOOTER = (depth) => `</div>
+// The sun behind a cloud, the same mark as the app's header.
+const SKY_MARK = `<svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>`;
+
+// Every page body opens with its breadcrumbs, title and lede. Those belong in the
+// sky at the top, and everything after them on the page below it.
+function belowSky(body) {
+  const lede = /<p class="lede">[\s\S]*?<\/p>/;
+  if (!lede.test(body)) throw new Error("Page body has no .lede paragraph to split at.");
+  return body.replace(lede, (m) => `${m}\n</div>\n</header>\n<main class="wrap">`);
+}
+
+const FOOTER = (depth) => `</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="${depth}">${esc(SITE_NAME)}</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="${depth}">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>${esc(SITE_NAME)} has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are
@@ -1016,11 +1036,11 @@ function buildDomainPage(domain, samples) {
   in a real practice session.</p>
 ${samples.map(renderQuestionCard).join("\n")}
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this domain for real</h3>
-    <p>The app has dozens more Domain ${domain.num} questions with instant scoring, spaced
-    repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=${domain.num}#view-home">Start Domain ${domain.num} practice →</a>
+    <p>The app has dozens more Domain ${domain.num} questions with instant scoring, the
+    ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=${domain.num}#view-home">Start Domain ${domain.num} practice</a>
   </div>
 
   <h2>Other exam domains</h2>
@@ -1028,7 +1048,7 @@ ${samples.map(renderQuestionCard).join("\n")}
     ${otherDomains}
   </div>
 ${relatedTopicsBlock}`;
-  return head + body + FOOTER("../../");
+  return head + belowSky(body) + FOOTER("../../");
 }
 
 function buildTopicPage(topic, samples) {
@@ -1081,11 +1101,11 @@ function buildTopicPage(topic, samples) {
   in a real practice session.</p>
 ${samples.map(renderQuestionCard).join("\n")}
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=${topic.primaryDomain}#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=${topic.primaryDomain}#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -1098,7 +1118,7 @@ ${samples.map(renderQuestionCard).join("\n")}
     ${otherTopics}
   </div>
 `;
-  return head + body + FOOTER("../../");
+  return head + belowSky(body) + FOOTER("../../");
 }
 
 function buildTopicsIndexPage() {
@@ -1147,13 +1167,13 @@ function buildTopicsIndexPage() {
     ${grid}
   </div>
 
-  <div class="card" style="text-align:center;margin-top:24px">
+  <div class="card band">
     <h3>Ready to practice?</h3>
     <p>658 original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
-    <a class="cta" href="../">Start practicing free →</a>
+    <a class="cta" href="../">Start practicing free</a>
   </div>
 `;
-  return head + body + FOOTER("../");
+  return head + belowSky(body) + FOOTER("../");
 }
 
 function buildStudyGuidePage() {
@@ -1207,7 +1227,7 @@ function buildStudyGuidePage() {
   ).join("\n      ");
 
   const domainGrid = DOMAINS.map(
-    (d) => `<a href="../domains/${d.slug}/"><strong>Domain ${d.num} · ${d.weight}</strong>${esc(d.title)}</a>`
+    (d) => `<a href="../domains/${d.slug}/"><strong>Domain ${d.num}, ${d.weight}</strong>${esc(d.title)}</a>`
   ).join("\n      ");
 
   const body = `
@@ -1249,13 +1269,13 @@ function buildStudyGuidePage() {
     ${faqs.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("\n    ")}
   </dl>
 
-  <div class="card" style="text-align:center;margin-top:24px">
+  <div class="card band">
     <h3>Ready to practice?</h3>
     <p>658 original questions, four study modes, and free progress tracking — no sign-up required to start.</p>
-    <a class="cta" href="../">Start practicing free →</a>
+    <a class="cta" href="../">Start practicing free</a>
   </div>
 `;
-  return head + body + FOOTER("../");
+  return head + belowSky(body) + FOOTER("../");
 }
 
 // ---------------------------------------------------------------------------
@@ -1301,12 +1321,12 @@ function buildAboutPage() {
   sponsored by Google. "Google Cloud" and "Associate Cloud Engineer" are trademarks of Google LLC;
   they're used here only to describe what this site helps you study for.</p>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Questions or found a mistake?</h3>
     <p>See the <a href="../contact/">Contact page</a> — corrections to questions are always welcome.</p>
   </div>
 `;
-  return head + body + FOOTER("../");
+  return head + belowSky(body) + FOOTER("../");
 }
 
 function buildContactPage() {
@@ -1353,7 +1373,7 @@ function buildContactPage() {
     export/delete), or email the address above.</p>
   </div>
 `;
-  return head + body + FOOTER("../");
+  return head + belowSky(body) + FOOTER("../");
 }
 
 function buildPrivacyPage() {
@@ -1372,7 +1392,7 @@ function buildPrivacyPage() {
   const body = `
   <p class="crumbs"><a href="../">${esc(SITE_NAME)}</a> / Privacy</p>
   <h1>Privacy Policy</h1>
-  <p class="lede">Last updated ${BUILD_DATE}. Plain-language summary: this site stores your quiz
+  <p class="lede">Last updated ${PRIVACY_UPDATED}. Plain-language summary: this site stores your quiz
   progress, optionally syncs it to the cloud if you create an account, and may show ads to keep
   the app free. Details below.</p>
 
@@ -1441,7 +1461,7 @@ function buildPrivacyPage() {
   <h2>Contact</h2>
   <p>Questions about this policy or a privacy request — see <a href="../contact/">Contact</a>.</p>
 `;
-  return head + body + FOOTER("../");
+  return head + belowSky(body) + FOOTER("../");
 }
 
 // ---------------------------------------------------------------------------
@@ -1536,7 +1556,7 @@ function buildHomeSeoBlock() {
       "658 original practice questions across all 5 ACE exam domains",
       "Written explanation after every answer",
       "120-minute timed mock exam matching the real exam's domain weighting",
-      "Per-domain practice and a review-missed mode with spaced repetition",
+      "Per-domain practice and a mode that brings back the questions you missed",
       "Progress tracking with charts, synced to the cloud when signed in",
     ],
   };
@@ -1551,7 +1571,7 @@ function buildHomeSeoBlock() {
 <meta property="og:url" content="${SITE_URL}/">
 <meta property="og:site_name" content="${esc(SITE_NAME)}">
 <meta property="og:image" content="${DEFAULT_OG_IMAGE}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>

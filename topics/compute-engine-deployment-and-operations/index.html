@@ -12,24 +12,34 @@
 <meta property="og:description" content="Compute Engine on the GCP ACE exam: instance templates, managed instance groups, startup scripts, and day-2 operations like machine-type changes — free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/topics/compute-engine-deployment-and-operations/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compute Engine Deployment &amp; Operations — GCP ACE Exam Guide">
 <meta name="twitter:description" content="Compute Engine on the GCP ACE exam: instance templates, managed instance groups, startup scripts, and day-2 operations like machine-type changes — free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"Compute Engine Deployment & Operations","item":"https://cloudaceprep.com/topics/compute-engine-deployment-and-operations/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: Compute Engine Deployment & Operations — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Compute Engine Deployment & Operations"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"You are provisioning your team's first VM: web-1, machine type e2-medium, in zone us-central1-a. Which command creates it?","acceptedAnswer":{"@type":"Answer","text":"gcloud compute instances create web-1 --machine-type=e2-medium --zone=us-central1-a — gcloud compute instances create is the canonical command; --machine-type and --zone set shape and placement (omitting --zone uses your configured default). The other forms are not valid gcloud syntax."}},{"@type":"Question","name":"A Linux VM stopped responding to SSH entirely. Which built-in tool lets you see boot/kernel output and even log in for debugging?","acceptedAnswer":{"@type":"Answer","text":"The serial console (view serial port output / enable interactive serial console) — Serial port output shows boot logs even when networking is broken, and the interactive serial console permits emergency login. Trace and flow logs won't show a hung boot."}},{"@type":"Question","name":"You need every new VM in your fleet to run a setup script automatically on first boot, with no manual steps. What do you use?","acceptedAnswer":{"@type":"Answer","text":"A startup script via instance metadata (--metadata=startup-script=... or startup-script-url) — Compute Engine executes the startup-script metadata key at boot (every boot, in fact). It's the standard bootstrap mechanism; manual steps don't scale to MIGs, and descriptions are inert text."}},{"@type":"Question","name":"Snapshots of critical disks must be taken every 6 hours automatically, retaining 14 days. What do you configure?","acceptedAnswer":{"@type":"Answer","text":"A snapshot schedule (resource policy) attached to the disks — Snapshot schedules automate creation and retention/deletion per disk. Templates define new VMs and live migration is host maintenance — neither backs anything up."}},{"@type":"Question","name":"You need a shell on one of your Linux VMs to check application logs. How do you connect to it using gcloud?","acceptedAnswer":{"@type":"Answer","text":"gcloud compute ssh web-1 --zone=us-central1-a — gcloud compute ssh manages keys and connects (through IAP tunneling if configured for internal-only VMs). RDP is the Windows path (via a generated password and an RDP client); the other commands don't exist or are insecure."}},{"@type":"Question","name":"You resized disk data-1 on one of your VMs from 200GB to 500GB, but df -h inside the VM still shows 200GB. Why?","acceptedAnswer":{"@type":"Answer","text":"The filesystem/partition must be grown inside the OS after the disk resize — Cloud-level resize only enlarges the block device; the OS must extend the partition/filesystem (growpart + resize2fs/xfs_growfs; Windows Disk Management). This two-step is a classic ops gotcha."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / Compute Engine Deployment &amp; Operations</p>
   <h1>Compute Engine Deployment &amp; Operations</h1>
   <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
   the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p><code>gcloud compute instances create</code> is the canonical way to create a VM, with <code>--machine-type</code> and <code>--zone</code> setting shape and placement (omitting <code>--zone</code> falls back to your configured default, which the exam likes to use as a "why did this land in the wrong place" trap). For repeatable, scalable deployment, an <strong>instance template</strong> plus a <strong>managed instance group (MIG)</strong> is the pattern to reach for — MIGs are how you get autoscaling, autohealing, and rolling updates, and almost any "deploy this at scale" scenario resolves to "create a template, then a MIG from it," not manually creating individual instances.</p>
   <p>Bootstrapping runs through the <code>startup-script</code> metadata key, which Compute Engine executes on every boot (not just the first) — the standard way to configure a fresh instance without baking a fully custom image, though a custom image is the better answer when the setup is heavy enough that repeating it at every boot would be wasteful.</p>
@@ -117,11 +127,11 @@
     <div class="explain"><strong>Why:</strong> Cloud-level resize only enlarges the block device; the OS must extend the partition/filesystem (growpart + resize2fs/xfs_growfs; Windows Disk Management). This two-step is a classic ops gotcha.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=3#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=3#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -148,13 +158,13 @@
       <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
       <a href="../infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are

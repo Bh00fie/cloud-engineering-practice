@@ -12,24 +12,34 @@
 <meta property="og:description" content="ACE exam Domain 3 study guide, the exam&#39;s largest domain: deploying Compute Engine, GKE, Cloud Run, and data services — plus 8 free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/domains/deploying-and-implementing-a-cloud-solution/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GCP ACE Domain 3: Deploying &amp; Implementing a Cloud Solution">
 <meta name="twitter:description" content="ACE exam Domain 3 study guide, the exam&#39;s largest domain: deploying Compute Engine, GKE, Cloud Run, and data services — plus 8 free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Domain 3","item":"https://cloudaceprep.com/domains/deploying-and-implementing-a-cloud-solution/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE Domain 3: Deploying & Implementing a Cloud Solution — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Deploying & Implementing a Cloud Solution"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Your repo has an app.yaml ready and you must deploy the App Engine app from source. Which command?","acceptedAnswer":{"@type":"Answer","text":"gcloud app deploy — gcloud app deploy reads app.yaml and deploys a new version (optionally --no-promote to keep traffic on the old version). appcfg is long dead; the others don't exist."}},{"@type":"Question","name":"Your CI machine has a locally built Docker image that must land in Artifact Registry. What are the steps to push it?","acceptedAnswer":{"@type":"Answer","text":"Configure auth (gcloud auth configure-docker REGION-docker.pkg.dev), tag the image with the repo path, docker push — Artifact Registry uses standard Docker protocol: configure the credential helper, tag REGION-docker.pkg.dev/PROJECT/REPO/IMAGE:TAG, push. Buckets and kubectl are not registries."}},{"@type":"Question","name":"You must run thousands of independent containerized simulations with retries and machine provisioning handled for you. Which service is designed for this?","acceptedAnswer":{"@type":"Answer","text":"Batch (or Cloud Run jobs for simpler cases) — Batch schedules containerized/script jobs onto managed VM pools (Spot supported) with queues and retries. Cloud Run jobs cover simpler container-to-completion workloads; the others are unrelated."}},{"@type":"Question","name":"You have a local CSV that must land in a new BigQuery table, letting BigQuery infer the schema. Which command?","acceptedAnswer":{"@type":"Answer","text":"bq load --autodetect --source_format=CSV dataset.table ./data.csv — bq load ingests local files or GCS URIs; --autodetect infers schema. BigQuery has its own bq CLI (not gcloud bigquery for loads), bq insert is for JSON streaming rows, and bq:// isn't a real scheme."}},{"@type":"Question","name":"Your five-person team merges to the main branch several times a day. Each merge should automatically build a container image, push it to Artifact Registry, and deploy it to a staging Cloud Run service — with build logs kept for audits. Nobody wants to maintain a Jenkins server. What should you use?","acceptedAnswer":{"@type":"Answer","text":"A Cloud Build trigger on the repository's main branch running a cloudbuild.yaml that builds, pushes, and deploys — Cloud Build triggers give serverless CI on every merge with logged, IAM-governed builds and native Artifact Registry/Cloud Run integration. Workstation crons die with the laptop, Friday batches defeat continuous delivery, and 'lightly maintained Jenkins' is the server they explicitly refused."}},{"@type":"Question","name":"On every push to main, your container should be built and deployed to Cloud Run automatically. Which service provides the managed CI pipeline?","acceptedAnswer":{"@type":"Answer","text":"Cloud Build with a trigger on the repo (cloudbuild.yaml builds and deploys) — Cloud Build triggers watch repos (GitHub etc.), run build steps in managed workers, and can deploy to Cloud Run/GKE. Scheduler is time-based, and laptops are not CI."}},{"@type":"Question","name":"You must point www.example.com at your load balancer's IP 203.0.113.10 using Cloud DNS. What do you set up?","acceptedAnswer":{"@type":"Answer","text":"Create/verify a public zone for example.com, then add an A record for www → 203.0.113.10 (and delegate the domain's NS to Cloud DNS) — Public serving requires a public zone whose name servers the registrar delegates to, plus the A/AAAA record. Private zones only resolve inside chosen VPCs; names and firewall rules don't publish DNS."}},{"@type":"Question","name":"An HTTP-triggered function needs to reject unauthenticated calls. What enforces this?","acceptedAnswer":{"@type":"Answer","text":"Require authentication (no allUsers invoker); callers present IAM-signed identity tokens — Serverless invocation is gated by IAM: grant roles/cloudfunctions.invoker (or run.invoker) only to authorized identities and require OIDC tokens. Hardcoded secrets and secret URLs are not authentication."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / Domain 3</p>
   <h1>GCP ACE Domain 3: Deploying &amp; Implementing a Cloud Solution</h1>
   <p class="lede">Roughly ~22% of the Google Cloud Associate Cloud Engineer exam. What it
   actually covers, the traps to know, and 8 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p>Domain 3 carries the most weight on the real exam, and it's where planning turns into actual <code>gcloud</code> commands and console clicks. For <strong>Compute Engine</strong>, know instance templates and managed instance groups (MIGs) cold — MIGs are how you get autoscaling, autohealing, and rolling updates, and a huge share of "how do you deploy this at scale" questions resolve to "create an instance template, then a MIG from it." Custom images versus startup scripts versus baked containers is another recurring choice.</p>
   <p>For <strong>GKE</strong>, expect questions on cluster types (zonal vs regional, and the tradeoffs of Autopilot vs Standard), deploying workloads (Deployments, Services, and how a LoadBalancer-type Service gets you an external IP), and node pool management — resizing, upgrading, and taints/tolerations at a conceptual level. You won't need deep Kubernetes YAML mastery for ACE, but you do need to recognize what each object is for.</p>
@@ -139,11 +149,11 @@
     <div class="explain"><strong>Why:</strong> Serverless invocation is gated by IAM: grant roles/cloudfunctions.invoker (or run.invoker) only to authorized identities and require OIDC tokens. Hardcoded secrets and secret URLs are not authentication.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this domain for real</h3>
-    <p>The app has dozens more Domain 3 questions with instant scoring, spaced
-    repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=3#view-home">Start Domain 3 practice →</a>
+    <p>The app has dozens more Domain 3 questions with instant scoring, the
+    ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=3#view-home">Start Domain 3 practice</a>
   </div>
 
   <h2>Other exam domains</h2>
@@ -167,13 +177,13 @@
       <a href="../../topics/data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
       <a href="../../topics/infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are

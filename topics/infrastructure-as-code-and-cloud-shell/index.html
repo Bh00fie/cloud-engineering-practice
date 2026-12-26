@@ -12,24 +12,34 @@
 <meta property="og:description" content="Cloud Shell and infrastructure-as-code basics for the GCP ACE exam: what&#39;s ephemeral, what persists, and when to reach for Terraform — plus free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/topics/infrastructure-as-code-and-cloud-shell/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Infrastructure as Code &amp; Cloud Shell — GCP ACE Exam Guide">
 <meta name="twitter:description" content="Cloud Shell and infrastructure-as-code basics for the GCP ACE exam: what&#39;s ephemeral, what persists, and when to reach for Terraform — plus free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"Infrastructure as Code & Cloud Shell","item":"https://cloudaceprep.com/topics/infrastructure-as-code-and-cloud-shell/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: Infrastructure as Code & Cloud Shell — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Infrastructure as Code & Cloud Shell"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"You need a machine with gcloud, kubectl, and terraform pre-installed to run a few admin commands, without installing anything locally. What is the fastest option?","acceptedAnswer":{"@type":"Answer","text":"Use Cloud Shell from the Google Cloud console — Cloud Shell is a free, browser-based shell with the Cloud SDK, kubectl, terraform, and many tools preinstalled, plus 5 GB of persistent home storage — ideal for quick admin work. A VM or local Docker adds setup time, and the mobile app is for monitoring and basic management, not full CLI work."}},{"@type":"Question","name":"Your team wants all infrastructure declared in versioned code with plan/preview before changes. The de-facto standard tool on Google Cloud today is:","acceptedAnswer":{"@type":"Answer","text":"Terraform with the Google provider (Infrastructure Manager as the managed runner) — Terraform is the dominant IaC on Google Cloud (Google's Infrastructure Manager runs it as a service); it previews plans and stores state. Deployment Manager is legacy/deprecated-adjacent for new projects, and script piles have no state or plan."}},{"@type":"Question","name":"Which statement about Cloud Shell is true?","acceptedAnswer":{"@type":"Answer","text":"Your $HOME directory persists between sessions, but the VM itself is ephemeral — Cloud Shell provisions an ephemeral VM per session, but mounts a persistent 5 GB $HOME so files, scripts, and configs survive. Software installed outside $HOME is lost when the session recycles, and no disk management is needed or possible."}},{"@type":"Question","name":"A teammate reviewing your CI pipeline asks what its terraform plan and terraform apply steps do respectively. What is the answer?","acceptedAnswer":{"@type":"Answer","text":"plan previews changes between config and real state; apply executes them — plan computes an execution diff (create/update/destroy) without touching anything; apply performs it (showing the plan again first by default). Nothing is destroyed unless the plan says so."}},{"@type":"Question","name":"Which is a limitation of Cloud Shell you should plan around?","acceptedAnswer":{"@type":"Answer","text":"Sessions time out with inactivity and the VM is recycled, so long-running jobs shouldn't run there — Cloud Shell is for interactive admin work: sessions end after inactivity (about 20 minutes) and there are weekly usage limits, so long jobs belong on a VM, Cloud Run job, or build service. It is free, has the SDK preinstalled, and has outbound internet access."}},{"@type":"Question","name":"You are pitching IaC to a team at your company that manages everything by console clicking. Why is IaC preferred for production? (Choose two.)","acceptedAnswer":{"@type":"Answer","text":"Changes are reviewable/versioned and environments are reproducible — IaC buys review, history, reproducibility, and drift detection — governance benefits. It has zero effect on runtime performance and complements (never replaces) IAM."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / Infrastructure as Code &amp; Cloud Shell</p>
   <h1>Infrastructure as Code &amp; Cloud Shell</h1>
   <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
   the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p><strong>Cloud Shell</strong> is a free, browser-based shell with the Cloud SDK, <code>kubectl</code>, Terraform, and most common tools preinstalled — genuinely useful for interactive admin work without setting up a local environment. The exam-relevant detail is what persists and what doesn't: Cloud Shell provisions an <strong>ephemeral VM per session</strong>, but mounts a <strong>persistent 5 GB <code>$HOME</code></strong>, so files, scripts, and configs saved there survive between sessions while anything installed <em>outside</em> <code>$HOME</code> does not. Sessions also end after roughly 20 minutes of inactivity and are subject to weekly usage limits, which makes Cloud Shell wrong for long-running jobs — those belong on a VM, Cloud Build, or another durable compute option.</p>
   <p>Cloud Shell also includes a full graphical code editor over your persistent <code>$HOME</code>, plus a <strong>Web Preview</strong> feature that proxies a port from the Cloud Shell VM to your browser — useful for quickly checking a locally-running web app without deploying it anywhere first.</p>
@@ -117,11 +127,11 @@
     <div class="explain"><strong>Why:</strong> IaC buys review, history, reproducibility, and drift detection — governance benefits. It has zero effect on runtime performance and complements (never replaces) IAM.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=1#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=1#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -147,13 +157,13 @@
       <a href="../serverless-compute-cloud-run-and-app-engine/"><strong>Topic</strong>Serverless Compute: Cloud Run &amp; App Engine</a>
       <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are
