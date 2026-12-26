@@ -1373,6 +1373,8 @@ function buildAboutPage() {
   return head + belowSky(body) + FOOTER("../");
 }
 
+const ISSUES_URL = "https://github.com/Bh00fie/cloud-engineering-practice/issues/new";
+
 function buildContactPage() {
   const canonicalPath = "/contact/";
   const breadcrumb = breadcrumbJsonLd([
@@ -1381,40 +1383,32 @@ function buildContactPage() {
   ]);
   const head = pageHead({
     title: `Contact — ${SITE_NAME}`,
-    description: "Get in touch about GCP ACE Practice: question corrections, feedback, or privacy requests.",
+    description: "How to report a wrong question on GCP ACE Practice, and how to get or delete your data.",
     canonicalPath,
     jsonLd: breadcrumb,
     rootRelPrefix: "../",
   });
-  // TODO(owner): replace the placeholder address below with a real inbox
-  // before going live with ads — AdSense reviewers check that this resolves
-  // to something real, and visitors need a way to reach you for privacy
-  // requests (see privacy/index.html).
+  // No email address here, by the owner's choice (2026-12-26). GitHub issues are
+  // the way to reach him, and they are public, so the page has to say so.
   const body = `
   <p class="crumbs"><a href="../">${esc(SITE_NAME)}</a> / Contact</p>
   <h1>Contact</h1>
-  <p class="lede">Questions, corrections to a practice question, or a privacy request — all welcome.</p>
-
-  <div class="card">
-    <h3>Email</h3>
-    <p><a href="mailto:TODO-owner-email@example.com">TODO-owner-email@example.com</a></p>
-    <p style="color:var(--ink-3);font-size:13px">
-      <strong>TODO (site owner):</strong> replace this placeholder with a real inbox before
-      submitting the AdSense application — reviewers check that a contact address actually works.
-    </p>
-  </div>
+  <p class="lede">Corrections, questions and ideas are welcome on GitHub, where the site's code lives.</p>
 
   <div class="card">
     <h3>Found a wrong or outdated question?</h3>
-    <p>Cloud products change; if a question is out of date or you think an answer is wrong, include
-    the question text (or its topic) in your email and it'll be reviewed.</p>
+    <p>Cloud products change. <a href="${ISSUES_URL}">Open an issue on GitHub</a> with the
+    question's text or its topic, and what you think is wrong. You need a free GitHub account.</p>
   </div>
 
   <div class="card">
-    <h3>Privacy requests</h3>
-    <p>To access, export, or delete data associated with an account, see the
-    <a href="../privacy/">privacy policy</a> for the quickest self-service options (in-app
-    export/delete), or email the address above.</p>
+    <h3>Your data</h3>
+    <p>You can do most of this yourself on the <a href="../">home screen</a>.
+    <strong>Export progress</strong> gives you a copy. <strong>Reset progress</strong> deletes it
+    from this device and, if you're signed in, from the cloud too.</p>
+    <p>If you made an account, your email address and login stay until the account is removed. To
+    have that done, <a href="${ISSUES_URL}">open an issue on GitHub</a>. Issues are public, so
+    don't put your email address or anything private in one.</p>
   </div>
 `;
   return head + belowSky(body) + FOOTER("../");
@@ -1451,7 +1445,9 @@ function buildPrivacyPage() {
   additionally syncs to <strong>Cloud Firestore</strong> (also Google), scoped to your account by
   server-side security rules so only you can read or write it. We store your email address and the
   same progress data described above — nothing else. Signing out clears the local copy on that
-  device; the cloud copy remains until you request deletion (see Contact).</p>
+  device but keeps the cloud copy. "Reset progress" while signed in deletes your progress from the
+  cloud. Your email address and login stay until you ask for the account to be removed (see
+  Contact).</p>
   <p><strong>Chat feature.</strong> The in-quiz "Ask" chat sends your typed question (and the text
   of the practice question you're viewing, so it can answer in context) to Google's
   <strong>Gemini API</strong> via a server-side proxy — your message isn't tied to your account or
@@ -1464,15 +1460,16 @@ function buildPrivacyPage() {
 
   <h2>Cookies and similar technology</h2>
   <p>Firebase Authentication uses cookies/local storage to keep you signed in. If ads are active
-  on this site (see below), Google AdSense and its partners may set cookies to serve and measure
-  ads, including for personalization. A consent notice governs whether those ad cookies are set —
-  see "Ads and consent" below.</p>
+  on this site (see below), Google AdSense and its partners may set cookies to limit how often you
+  see an ad and to count ads. They aren't used to personalize ads here. A consent notice governs
+  whether those ad cookies are set — see "Ads and consent" below.</p>
 
   <h2>Ads and consent</h2>
-  <p>${esc(SITE_NAME)} may display ads served by <strong>Google AdSense</strong>. When active,
-  AdSense and its advertising partners can use cookies and similar technology (including the
-  DoubleClick/Google Ads cookie) to serve ads and measure their performance, and — if you consent —
-  to personalize which ads you see based on your visits to this and other sites.</p>
+  <p>${esc(SITE_NAME)} may display ads served by <strong>Google AdSense</strong>.
+  <strong>They are not personalized, for anyone, wherever you are.</strong> Every ad request asks
+  Google for non-personalized ads. Google picks those from the page you're on and your rough
+  location, such as your city, and not from your past behavior. AdSense and its partners still use
+  cookies and similar technology to limit how often you see an ad and to report on ads in total.</p>
   <p>Before any ad cookie is set, this site shows an on-site notice where you can
   <strong>Accept</strong> or choose <strong>Necessary only</strong>; your choice is remembered in
   your browser (localStorage) and no ad script loads until you accept. You can change your mind
@@ -1482,19 +1479,18 @@ function buildPrivacyPage() {
   available through the <a href="https://optout.networkadvertising.org/">Network Advertising
   Initiative</a> and <a href="https://optout.aboutads.info/">DAA WebChoices</a> tools. Most
   browsers also let you block third-party cookies entirely.</p>
-  <p style="color:var(--ink-2)"><strong>Note on the EEA/UK:</strong> the on-site notice above is a
-  simple accept/decline gate, not a certified Consent Management Platform (CMP). If personalized
-  advertising to EEA/UK visitors is ever enabled, it will go through a Google-certified CMP as
-  required by Google's EU user consent policy and the IAB Transparency & Consent Framework — until
-  then, ad personalization for those visitors is not enabled regardless of the on-site choice
-  above.</p>
+  <p style="color:var(--ink-2)"><strong>Note on the EEA, the UK and Switzerland:</strong> the
+  on-site notice above is a simple accept/decline gate, not a certified Consent Management Platform
+  (CMP). If personalized ads are ever switched on, this page will change first, and visitors there
+  will be asked through a Google-certified CMP.</p>
 
   <h2>Your choices</h2>
   <ul>
     <li>Practice fully anonymously — an account is never required.</li>
     <li>Export or delete your local progress any time from the home screen.</li>
     <li>Decline ad cookies via the consent notice or "Cookie preferences" in the footer.</li>
-    <li>Request deletion of your cloud account data — see <a href="../contact/">Contact</a>.</li>
+    <li>Delete your cloud progress with "Reset progress" while signed in.</li>
+    <li>Ask for your account to be removed — see <a href="../contact/">Contact</a>.</li>
   </ul>
 
   <h2>Children's privacy</h2>

@@ -13,7 +13,9 @@ body { min-height: 100svh; display: flex; flex-direction: column; line-height: 1
 .page-cloud { display: none; }
 @media (min-width: 1000px) {
   .page-sky { overflow: hidden; }
-  .page-cloud { display: block; position: absolute; right: 0; bottom: calc(clamp(34px, 5vw, 64px) * -1 - 12px); width: min(31vw, 440px); }
+  .page-cloud { display: block; position: absolute; right: 0; bottom: calc(clamp(34px, 5vw, 64px) * -1 - 12px); width: min(31vw, 440px);
+    /* Never taller than the title beside it, or the sun covers the menu. */
+    max-height: calc(100% + clamp(34px, 5vw, 64px) + 12px); }
   .lede { max-width: 50ch; }
 }
 .crumbs { margin: 0; font-size: 15px; }

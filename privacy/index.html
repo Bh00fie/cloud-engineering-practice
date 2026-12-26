@@ -52,7 +52,9 @@
   additionally syncs to <strong>Cloud Firestore</strong> (also Google), scoped to your account by
   server-side security rules so only you can read or write it. We store your email address and the
   same progress data described above — nothing else. Signing out clears the local copy on that
-  device; the cloud copy remains until you request deletion (see Contact).</p>
+  device but keeps the cloud copy. "Reset progress" while signed in deletes your progress from the
+  cloud. Your email address and login stay until you ask for the account to be removed (see
+  Contact).</p>
   <p><strong>Chat feature.</strong> The in-quiz "Ask" chat sends your typed question (and the text
   of the practice question you're viewing, so it can answer in context) to Google's
   <strong>Gemini API</strong> via a server-side proxy — your message isn't tied to your account or
@@ -65,15 +67,16 @@
 
   <h2>Cookies and similar technology</h2>
   <p>Firebase Authentication uses cookies/local storage to keep you signed in. If ads are active
-  on this site (see below), Google AdSense and its partners may set cookies to serve and measure
-  ads, including for personalization. A consent notice governs whether those ad cookies are set —
-  see "Ads and consent" below.</p>
+  on this site (see below), Google AdSense and its partners may set cookies to limit how often you
+  see an ad and to count ads. They aren't used to personalize ads here. A consent notice governs
+  whether those ad cookies are set — see "Ads and consent" below.</p>
 
   <h2>Ads and consent</h2>
-  <p>GCP ACE Practice may display ads served by <strong>Google AdSense</strong>. When active,
-  AdSense and its advertising partners can use cookies and similar technology (including the
-  DoubleClick/Google Ads cookie) to serve ads and measure their performance, and — if you consent —
-  to personalize which ads you see based on your visits to this and other sites.</p>
+  <p>GCP ACE Practice may display ads served by <strong>Google AdSense</strong>.
+  <strong>They are not personalized, for anyone, wherever you are.</strong> Every ad request asks
+  Google for non-personalized ads. Google picks those from the page you're on and your rough
+  location, such as your city, and not from your past behavior. AdSense and its partners still use
+  cookies and similar technology to limit how often you see an ad and to report on ads in total.</p>
   <p>Before any ad cookie is set, this site shows an on-site notice where you can
   <strong>Accept</strong> or choose <strong>Necessary only</strong>; your choice is remembered in
   your browser (localStorage) and no ad script loads until you accept. You can change your mind
@@ -83,19 +86,18 @@
   available through the <a href="https://optout.networkadvertising.org/">Network Advertising
   Initiative</a> and <a href="https://optout.aboutads.info/">DAA WebChoices</a> tools. Most
   browsers also let you block third-party cookies entirely.</p>
-  <p style="color:var(--ink-2)"><strong>Note on the EEA/UK:</strong> the on-site notice above is a
-  simple accept/decline gate, not a certified Consent Management Platform (CMP). If personalized
-  advertising to EEA/UK visitors is ever enabled, it will go through a Google-certified CMP as
-  required by Google's EU user consent policy and the IAB Transparency & Consent Framework — until
-  then, ad personalization for those visitors is not enabled regardless of the on-site choice
-  above.</p>
+  <p style="color:var(--ink-2)"><strong>Note on the EEA, the UK and Switzerland:</strong> the
+  on-site notice above is a simple accept/decline gate, not a certified Consent Management Platform
+  (CMP). If personalized ads are ever switched on, this page will change first, and visitors there
+  will be asked through a Google-certified CMP.</p>
 
   <h2>Your choices</h2>
   <ul>
     <li>Practice fully anonymously — an account is never required.</li>
     <li>Export or delete your local progress any time from the home screen.</li>
     <li>Decline ad cookies via the consent notice or "Cookie preferences" in the footer.</li>
-    <li>Request deletion of your cloud account data — see <a href="../contact/">Contact</a>.</li>
+    <li>Delete your cloud progress with "Reset progress" while signed in.</li>
+    <li>Ask for your account to be removed — see <a href="../contact/">Contact</a>.</li>
   </ul>
 
   <h2>Children's privacy</h2>

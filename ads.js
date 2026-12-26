@@ -14,13 +14,13 @@
 //      — ads inside a standalone install perform poorly and are a policy
 //      grey area, so they're suppressed there unconditionally
 //
+// Every ad request asks Google for NON-PERSONALISED ads, for every visitor
+// (loadAdSenseScript below). Those still use cookies to limit repeats and to
+// count ads, so they still need the visitor's consent.
+//
 // IMPORTANT — what this is NOT: a certified Consent Management Platform.
-// Google requires an IAB-registered, Google-certified CMP to legally serve
-// *personalized* ads to EEA/UK visitors. This file is a simple accept/decline
-// gate that withholds ad loading until a choice is stored locally — it is
-// useful (it stops any ad request before consent, and lets a visitor opt
-// out), but it does not satisfy the EEA CMP requirement by itself. See
-// privacy/index.html and docs/ads-and-analytics.md for what a real launch still needs.
+// Never switch personalised ads on without one. docs/ads-and-analytics.md
+// says what Google asks for in the EEA, the UK and Switzerland.
 // ---------------------------------------------------------------------------
 
 (function () {
@@ -58,6 +58,10 @@
   function loadAdSenseScript() {
     if (scriptRequested || document.getElementById("adsbygoogle-loader")) return;
     scriptRequested = true;
+    // Non-personalised ads for everyone, everywhere. Google reads this from the
+    // queue, so it has to be set before the script loads and before any push().
+    // See https://support.google.com/adsense/answer/7670312
+    (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
     var s = document.createElement("script");
     s.id = "adsbygoogle-loader";
     s.async = true;
@@ -139,8 +143,8 @@
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-label", "Cookie and ad consent");
     banner.innerHTML =
-      '<p>This site can show ads to keep practice free. Accepting allows Google AdSense to set ' +
-      "cookies for ad personalization; declining keeps ads off. See our " +
+      '<p>This site can show ads to keep practice free. They are never personalized. If you accept, ' +
+      "Google AdSense sets cookies to limit repeats and count ads; declining keeps ads off. See our " +
       '<a href="/privacy/">privacy policy</a> for details.</p>' +
       '<div class="consent-actions">' +
       '<button type="button" id="consent-decline">Necessary only</button>' +
