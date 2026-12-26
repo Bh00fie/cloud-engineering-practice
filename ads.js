@@ -194,7 +194,7 @@
     btn.className = "link-btn";
     btn.textContent = "Cookie preferences";
     btn.onclick = showBanner;
-    slot.append(" · ", btn);
+    slot.append(btn);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", wireFooterControl);

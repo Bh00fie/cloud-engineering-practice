@@ -12,24 +12,34 @@
 <meta property="og:description" content="GCP resource hierarchy, project lifecycle, and enabling APIs for the ACE exam — the structural fundamentals every other domain builds on, plus free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/topics/resource-hierarchy-projects-and-apis/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Resource Hierarchy, Projects &amp; APIs — GCP ACE Exam Guide">
 <meta name="twitter:description" content="GCP resource hierarchy, project lifecycle, and enabling APIs for the ACE exam — the structural fundamentals every other domain builds on, plus free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"Resource Hierarchy, Projects & APIs","item":"https://cloudaceprep.com/topics/resource-hierarchy-projects-and-apis/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: Resource Hierarchy, Projects & APIs — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Resource Hierarchy, Projects & APIs"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Your new project throws an error that the Compute Engine API has not been used or is disabled. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Enable the API with gcloud services enable compute.googleapis.com — Each project must explicitly enable the APIs it uses; gcloud services enable (or the console API Library) fixes this. IAM roles and service accounts don't matter if the API itself is disabled, and billing being enabled is a prerequisite but the error specifically indicates a disabled API."}},{"@type":"Question","name":"You accidentally deleted a project yesterday. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Restore it with gcloud projects undelete within the 30-day recovery window — A deleted project enters a ~30-day pending-deletion state during which someone with the right permissions can restore it (gcloud projects undelete or the console). After the window it is gone permanently, and its project ID can never be reused — so re-creating with the same ID is impossible and support isn't required within the window."}},{"@type":"Question","name":"Your company wants IAM policies for the finance department to automatically apply to all of that department's current and future projects. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Create a folder for finance, move its projects into it, and apply the IAM policies at the folder level — IAM policies set on a folder are inherited by every project (and resource) inside it, so a Finance folder gives centralized, automatic policy management. Repeating policies per project is error-prone, a second organization fragments administration, and labels are metadata for organization and billing reports — IAM policies cannot target labels."}},{"@type":"Question","name":"How can you list which APIs are currently enabled in your project?","acceptedAnswer":{"@type":"Answer","text":"gcloud services list --enabled — gcloud services list shows enabled services by default (--available lists everything you could enable). The other commands don't exist in that form or list unrelated resources."}},{"@type":"Question","name":"Which attribute of a Google Cloud project can be changed after the project is created?","acceptedAnswer":{"@type":"Answer","text":"Project name — The project name is a mutable display label. The project ID is chosen at creation and immutable afterward, and the project number is assigned by Google and also immutable. This is why teams should pick meaningful project IDs up front."}},{"@type":"Question","name":"What is the correct top-down order of the Google Cloud resource hierarchy?","acceptedAnswer":{"@type":"Answer","text":"Organization → Folder → Project → Resource — The hierarchy is Organization at the root, optional Folders below it (which can nest), Projects inside folders or directly under the organization, and individual resources (VMs, buckets, etc.) inside projects. IAM policies inherit down this tree."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / Resource Hierarchy, Projects &amp; APIs</p>
   <h1>Resource Hierarchy, Projects &amp; APIs</h1>
   <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
   the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p>Every resource in Google Cloud sits inside a strict hierarchy: an <strong>organization</strong> at the root, optional <strong>folders</strong> beneath it (folders can nest inside folders), <strong>projects</strong> inside folders or directly under the organization, and individual <strong>resources</strong> — VMs, buckets, databases — inside projects. IAM policies set higher in the tree are inherited downward, which makes a Finance folder with a policy on it a genuinely effective way to manage access centrally across every project underneath, automatically, without touching each project individually.</p>
   <p><strong>Project lifecycle</strong> has two facts the exam tests constantly: the <strong>project ID</strong> is chosen once at creation and is immutable forever, while the <strong>project name</strong> is just a mutable display label — and the <strong>project number</strong> is a third, separate identifier Google assigns automatically. A deleted project enters a roughly 30-day pending-deletion state during which someone with the right permissions can run <code>gcloud projects undelete</code> or use the console to restore it; after that window, it's gone for good and its ID can never be reused by anyone.</p>
@@ -117,11 +127,11 @@
     <div class="explain"><strong>Why:</strong> The hierarchy is Organization at the root, optional Folders below it (which can nest), Projects inside folders or directly under the organization, and individual resources (VMs, buckets, etc.) inside projects. IAM policies inherit down this tree.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=1#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=1#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -146,13 +156,13 @@
       <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
       <a href="../infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are

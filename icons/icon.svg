@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#2a78d6"/>
-  <!-- cloud: two side circles, one top circle, flat base -->
-  <circle cx="176" cy="300" r="58" fill="#ffffff"/>
-  <circle cx="336" cy="300" r="58" fill="#ffffff"/>
-  <circle cx="256" cy="240" r="76" fill="#ffffff"/>
-  <rect x="176" y="286" width="160" height="72" fill="#ffffff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#b7bdf6"/><g transform="translate(92 142) scale(4.05)"><circle cx="54" cy="23" r="20" fill="#ffd326"/><g fill="#ffffff"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></g></svg>

@@ -1,0 +1,174 @@
+/* ---------------------------------------------------------------------------
+ * Shared by the app (index.html) and the content pages: typefaces, colours,
+ * buttons, footer, ads and the consent banner. This is the one place colours
+ * are defined.
+ *
+ * Day and night: a dark-mode visitor gets the same sky at night, with the moon
+ * where the sun was.
+ * ------------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("../fonts/bagel-fat-one.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --sky-start: #b7bdf6;   /* nothing learned yet */
+  --sky-clear: #5fc4ff;   /* everything learned */
+  --sky: var(--sky-start);
+  --puff: #ffffff;
+  --puff-edge: #d3d9f7;
+  --storm: #56609f;
+  --rain: #2a3fb0;
+  --sun: #ffd326;
+  --page: #ffffff;
+  --panel: #eef1ff;
+  --ink: #14153f;
+  --ink-2: #464a78;
+  --rule: #14153f;
+  --right: #ffdf57;
+  --right-ink: #14153f;
+  --wrong: #2f3f9f;
+  --wrong-ink: #ffffff;
+  --alarm: #b3261e;
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Page margin: grows on wide screens so the content stays 1240px across. */
+  --edge: max(clamp(16px, 4.4vw, 56px), calc(50vw - 620px));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky-start: #2b2f6b;
+    --sky-clear: #10205c;
+    --puff: #c9d0f4;
+    --puff-edge: #8f99d3;
+    --storm: #59639f;
+    --rain: #86a4ff;
+    --sun: #ffedb0;
+    --page: #0d1034;
+    --panel: #1b1f52;
+    --ink: #ffffff;
+    --ink-2: #c3c8ee;
+    --rule: #7f88c9;
+    --right: #ffd84a;
+    --right-ink: #14153f;
+    --wrong: #5a68d6;
+    --wrong-ink: #ffffff;
+    --alarm: #ff9d94;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3 { margin: 0; line-height: 1.05; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.09em; }
+a:hover { text-decoration-thickness: 0.16em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+/* ------------------------------------------------------------------ buttons */
+
+button, .cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 20px;
+  border: 2px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: 700 16px/1.2 var(--body); text-decoration: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button.primary, .cta { background: var(--ink); color: var(--page); }
+button.danger { border-color: var(--alarm); background: var(--alarm); color: var(--page); }
+button:disabled { opacity: 0.4; cursor: default; }
+button:not(:disabled):active, .cta:active { transform: scale(0.97); }
+@media (hover: hover) {
+  button:not(:disabled):not(.primary):not(.danger):not(.link-btn):not(.auth-link):hover { background: var(--ink); color: var(--page); }
+}
+
+/* The one big button on a page is a cloud: a pill with two bumps on top. */
+.cloud-btn {
+  position: relative; isolation: isolate;
+  min-height: 60px; margin-top: 22px; padding: 10px 32px 12px;
+  border: 0; background: var(--ink); color: var(--page);
+  font: 400 21px/1.1 var(--display);
+}
+.cloud-btn::before, .cloud-btn::after {
+  content: ""; position: absolute; z-index: -1;
+  border-radius: 50%; background: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.cloud-btn::before { width: 62px; height: 62px; left: 19%; top: -19px; }
+.cloud-btn::after { width: 48px; height: 48px; left: 48%; top: -13px; }
+@media (hover: hover) {
+  .cloud-btn:hover::before { transform: translateY(-6px); }
+  .cloud-btn:hover::after { transform: translateY(-9px); }
+}
+
+.link-btn {
+  min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: none; color: inherit; font: inherit; text-decoration: underline;
+}
+
+/* -------------------------------------------------------------------- brand */
+
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand svg { width: 42px; flex: 0 0 auto; }
+
+/* ------------------------------------------------------------------- footer */
+
+.site-footer {
+  margin-top: 56px; padding: 28px var(--edge) calc(32px + env(safe-area-inset-bottom));
+  background: var(--panel); font-size: 15px;
+}
+.site-footer p { margin: 6px 0 0; max-width: 70ch; }
+.footer-links a { margin-right: 18px; }
+
+/* ---------------------------------------------------------------------- ads */
+/* Ad containers are inert markup until ads.js decides (config + consent + not a
+   standalone PWA) to insert an <ins>. :empty keeps them fully collapsed until
+   then, and space is reserved only once adsbygoogle.js reports a real fill
+   through data-ad-status, so a pending or unfilled slot is never a blank box. */
+.ad-slot:empty { display: none; }
+.ad-slot:not(:empty) { margin: 40px 0; }
+.ad-slot .ad-label { margin-bottom: 6px; font-size: 13px; color: var(--ink-2); }
+.ad-slot ins.adsbygoogle { display: block; }
+.ad-slot ins.adsbygoogle[data-ad-status="filled"] { min-height: 250px; }
+.ad-slot ins.adsbygoogle[data-ad-status="unfilled"] { display: none; }
+
+/* ----------------------------------------------------------- consent banner */
+
+.consent-banner {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+  max-width: 620px; margin: 0 auto; padding: 18px 20px;
+  border: 2px solid var(--ink); border-radius: 26px;
+  background: var(--page); color: var(--ink); font-size: 15px;
+}
+.consent-banner p { margin: 0 0 14px; }
+.consent-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

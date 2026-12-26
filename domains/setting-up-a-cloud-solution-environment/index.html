@@ -12,24 +12,34 @@
 <meta property="og:description" content="ACE exam Domain 1 study guide: resource hierarchy, projects, billing, Cloud Identity, and the gcloud CLI — plus 8 free sample questions with explanations.">
 <meta property="og:url" content="https://cloudaceprep.com/domains/setting-up-a-cloud-solution-environment/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GCP ACE Domain 1: Setting Up a Cloud Solution Environment">
 <meta name="twitter:description" content="ACE exam Domain 1 study guide: resource hierarchy, projects, billing, Cloud Identity, and the gcloud CLI — plus 8 free sample questions with explanations.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Domain 1","item":"https://cloudaceprep.com/domains/setting-up-a-cloud-solution-environment/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE Domain 1: Setting Up a Cloud Solution Environment — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — Setting Up a Cloud Solution Environment"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Your new project throws an error that the Compute Engine API has not been used or is disabled. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Enable the API with gcloud services enable compute.googleapis.com — Each project must explicitly enable the APIs it uses; gcloud services enable (or the console API Library) fixes this. IAM roles and service accounts don't matter if the API itself is disabled, and billing being enabled is a prerequisite but the error specifically indicates a disabled API."}},{"@type":"Question","name":"A project's resources keep running but you want a different department to pay for them. What should you do?","acceptedAnswer":{"@type":"Answer","text":"Link the project to the other department's billing account — A project is linked to exactly one billing account at a time, and changing that link (requires Project Billing Manager on the project plus Billing Account User on the target account, or Billing Account Administrator) redirects all future charges without touching any resources. Migrating resources or reorganizing the hierarchy is unnecessary, and budgets only monitor spend — they don't change who pays."}},{"@type":"Question","name":"A new hire must be able to link and unlink projects to the company billing account but must NOT see or change billing account settings like payment methods. Which role should you grant on the billing account?","acceptedAnswer":{"@type":"Answer","text":"Billing Account User — Billing Account User allows associating projects with the billing account and nothing more, which matches least privilege here (paired with Project Billing Manager or Owner on the projects). Administrator could change payment settings, Viewer can only read cost information, and Project Owner is a project-level role that grants nothing on the billing account."}},{"@type":"Question","name":"Your company wants employees to use corporate credentials for Google Cloud instead of personal Gmail accounts, and it does not use Google Workspace. What should it set up?","acceptedAnswer":{"@type":"Answer","text":"Cloud Identity, then create the organization and manage users there — Cloud Identity provides managed corporate identities (and creates the Organization node) without requiring Google Workspace, and it can federate with an existing IdP such as Active Directory. Personal accounts are unmanaged, shared accounts destroy auditability, and service accounts are for workloads, not people."}},{"@type":"Question","name":"You need a machine with gcloud, kubectl, and terraform pre-installed to run a few admin commands, without installing anything locally. What is the fastest option?","acceptedAnswer":{"@type":"Answer","text":"Use Cloud Shell from the Google Cloud console — Cloud Shell is a free, browser-based shell with the Cloud SDK, kubectl, terraform, and many tools preinstalled, plus 5 GB of persistent home storage — ideal for quick admin work. A VM or local Docker adds setup time, and the mobile app is for monitoring and basic management, not full CLI work."}},{"@type":"Question","name":"You're on a train with only your phone and need to restart a misbehaving VM. What's the quickest supported option?","acceptedAnswer":{"@type":"Answer","text":"Use the Google Cloud mobile app to stop/start the instance — The Cloud mobile app supports monitoring and key management actions like starting/stopping VMs, viewing alerts, and checking billing. It's the tool designed for exactly this scenario; Cloud Shell in a phone browser technically works but is far clumsier."}},{"@type":"Question","name":"You want to experiment with Google Cloud personally with minimal risk of charges. Which combination helps most?","acceptedAnswer":{"@type":"Answer","text":"Use the free trial credits and set a budget with alert thresholds — The free trial gives credits for new accounts, the always-free tier covers small amounts of some services, and a budget with alerts warns you as spend approaches limits. Google never silently stops billing for paid accounts, and disabling APIs can break running resources without necessarily stopping charges (e.g., storage)."}},{"@type":"Question","name":"Which best describes how IAM policy inheritance works?","acceptedAnswer":{"@type":"Answer","text":"Policies are inherited downward, and the effective policy is the union of the resource's policy and its ancestors' policies — IAM is additive: a resource's effective policy is the union of policies set on it and everything above it, so you cannot remove an inherited grant at a lower level (deny policies are a separate, newer mechanism). Grants at higher levels therefore deserve extra care."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / Domain 1</p>
   <h1>GCP ACE Domain 1: Setting Up a Cloud Solution Environment</h1>
   <p class="lede">Roughly ~20% of the Google Cloud Associate Cloud Engineer exam. What it
   actually covers, the traps to know, and 8 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p>This is the exam's "GCP fundamentals" domain, and it's usually the easiest to pick up fast because it's about structure rather than services. Before you can deploy anything, you need somewhere to put it — and Google Cloud's answer is a strict hierarchy: an <strong>organization</strong> at the root, optional <strong>folders</strong> under it (folders can nest inside folders), <strong>projects</strong> inside folders or directly under the organization, and individual <strong>resources</strong> — VMs, buckets, databases — inside projects. IAM policies set higher in the tree are inherited downward, which is the single most-tested idea in this domain: put a policy on a folder and every project under it inherits it automatically.</p>
   <p>Expect questions on <strong>project lifecycle</strong> (project IDs are chosen once and are immutable forever; a deleted project sits in a ~30-day recoverable state before it's gone for good and its ID can never be reused), on <strong>billing</strong> (a billing account can fund many projects; budgets and budget alerts don't cap spend by themselves — they only notify), and on <strong>Cloud Identity</strong> versus a Google Workspace account for managing users who don't need Gmail or Docs.</p>
@@ -139,11 +149,11 @@
     <div class="explain"><strong>Why:</strong> IAM is additive: a resource&#39;s effective policy is the union of policies set on it and everything above it, so you cannot remove an inherited grant at a lower level (deny policies are a separate, newer mechanism). Grants at higher levels therefore deserve extra care.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this domain for real</h3>
-    <p>The app has dozens more Domain 1 questions with instant scoring, spaced
-    repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=1#view-home">Start Domain 1 practice →</a>
+    <p>The app has dozens more Domain 1 questions with instant scoring, the
+    ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=1#view-home">Start Domain 1 practice</a>
   </div>
 
   <h2>Other exam domains</h2>
@@ -164,13 +174,13 @@
       <a href="../../topics/resource-hierarchy-projects-and-apis/"><strong>Topic</strong>Resource Hierarchy, Projects &amp; APIs</a>
       <a href="../../topics/infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are

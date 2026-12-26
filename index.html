@@ -14,514 +14,37 @@
 <meta property="og:description" content="658 original Associate Cloud Engineer (ACE) practice questions with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.">
 <meta property="og:url" content="https://cloudaceprep.com/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free GCP Associate Cloud Engineer (ACE) Practice Exam – 658 Questions">
 <meta name="twitter:description" content="658 original Associate Cloud Engineer (ACE) practice questions with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GCP ACE Practice","url":"https://cloudaceprep.com/","description":"658 original Associate Cloud Engineer (ACE) practice questions with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["658 original practice questions across all 5 ACE exam domains","Written explanation after every answer","120-minute timed mock exam matching the real exam's domain weighting","Per-domain practice and a review-missed mode with spaced repetition","Progress tracking with charts, synced to the cloud when signed in"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GCP ACE Practice","url":"https://cloudaceprep.com/","description":"658 original Associate Cloud Engineer (ACE) practice questions with full explanations, a 120-minute mock exam, and free progress tracking. No sign-up required to start.","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["658 original practice questions across all 5 ACE exam domains","Written explanation after every answer","120-minute timed mock exam matching the real exam's domain weighting","Per-domain practice and a mode that brings back the questions you missed","Progress tracking with charts, synced to the cloud when signed in"]}</script>
 <!-- SEO:END -->
 
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ACE Practice">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<style>
-  :root {
-    --surface-1: #fcfcfb;
-    --page: #f9f9f7;
-    --ink-1: #0b0b0b;
-    --ink-2: #52514e;
-    --ink-3: #898781;
-    --grid: #e1e0d9;
-    --baseline: #c3c2b7;
-    --border: rgba(11,11,11,0.10);
-    --border-strong: rgba(11,11,11,0.18);
-    --accent: #2a78d6;
-    --accent-soft: #cde2fb;
-    --good: #006300;
-    --good-bg: rgba(12,163,12,0.10);
-    --bad: #d03b3b;
-    --bad-bg: rgba(208,59,59,0.08);
-    --warn: #8a5a00;
-    --warn-bg: rgba(154,107,0,0.10);
-    --radius-sm: 10px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --shadow-sm: 0 1px 2px rgba(11,11,11,0.05);
-    --shadow-md: 0 6px 20px rgba(11,11,11,0.07), 0 1px 3px rgba(11,11,11,0.05);
-    --shadow-lg: 0 16px 40px rgba(11,11,11,0.14), 0 2px 8px rgba(11,11,11,0.08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19;
-      --page: #0d0d0d;
-      --ink-1: #ffffff;
-      --ink-2: #c3c2b7;
-      --ink-3: #898781;
-      --grid: #2c2c2a;
-      --baseline: #383835;
-      --border: rgba(255,255,255,0.10);
-      --border-strong: rgba(255,255,255,0.20);
-      --accent: #3987e5;
-      --accent-soft: #184f95;
-      --good: #0ca30c;
-      --good-bg: rgba(12,163,12,0.14);
-      --bad: #e66767;
-      --bad-bg: rgba(230,103,103,0.10);
-      --warn: #f0b429;
-      --warn-bg: rgba(240,180,41,0.14);
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
-      --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
-      --shadow-lg: 0 20px 48px rgba(0,0,0,0.55);
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--page);
-    color: var(--ink-1);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-  header { padding: 20px 24px 4px; max-width: 980px; margin: 0 auto; }
-  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-  header h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
-  header p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
-  main { max-width: 980px; margin: 0 auto; padding: 16px 24px 64px; }
-  .card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 18px 20px;
-    box-shadow: var(--shadow-sm);
-  }
-  .row { display: grid; gap: 14px; margin-bottom: 14px; }
-  .stats-row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-  .stat { position: relative; }
-  .stat-icon { color: var(--accent); margin-bottom: 8px; }
-  .stat .label { font-size: 13px; color: var(--ink-2); }
-  .stat .value { font-size: 30px; font-weight: 650; margin-top: 2px; letter-spacing: -0.01em; }
-  .stat .sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-  .modes-row { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .mode-card { transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease; }
-  .mode-card h3 { margin: 0 0 4px; font-size: 15px; }
-  .mode-card p { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); min-height: 34px; }
-  .charts-row { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 760px) { .charts-row { grid-template-columns: 1fr; } }
-  .card h2 { font-size: 15px; margin: 0 0 10px; font-weight: 650; }
-  .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .chart-head h2 { margin: 0; }
-  .chart-head select { font-size: 13px; padding: 4px 8px; }
-  @media (hover: hover) {
-    .mode-card:hover, .guide-links a:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-1px); }
-  }
-
-  /* Hero — first-run empty state (see renderDashboard() in app.js) */
-  .hero-card {
-    border-radius: var(--radius-lg);
-    padding: 28px 26px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 14px;
-  }
-  .hero-eyebrow {
-    /* ink-1 (not accent) on accent-soft: accent-on-accent-soft measures only
-       2.2:1 in dark mode — well under the 4.5:1 minimum for 12px text. The
-       tinted pill still reads as "accent" via its background. */
-    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-    color: var(--ink-1); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin: 0 0 14px;
-  }
-  .hero-title { font-size: 27px; line-height: 1.25; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
-  .hero-sub { font-size: 15.5px; color: var(--ink-2); margin: 0 0 20px; max-width: 58ch; }
-  .hero-cta { font-size: 16px; padding: 13px 22px; }
-  .hero-note { font-size: 12.5px; color: var(--ink-3); margin: 12px 0 0; }
-  .resume-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-  button {
-    font: inherit;
-    font-size: 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface-1);
-    color: var(--ink-1);
-    padding: 8px 16px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease, filter .15s ease;
-  }
-  button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: var(--shadow-sm);
-  }
-  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
-  /* Hover feedback only on devices that actually hover — on touch screens
-     these styles would stick to the last tapped element. */
-  @media (hover: hover) {
-    button:not(:disabled):hover { border-color: var(--accent); }
-    button.primary:not(:disabled):hover { filter: brightness(1.08); box-shadow: var(--shadow-md); }
-  }
-  button:not(:disabled):active { transform: scale(0.98); }
-  button:disabled { opacity: 0.45; cursor: default; }
-  select {
-    font: inherit; font-size: 14px; padding: 7px 10px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border); background: var(--surface-1); color: var(--ink-1);
-    max-width: 100%;
-  }
-
-  /* ---------------------------------------------------------------- header account bar */
-  .account-bar { position: relative; flex: 0 0 auto; padding-top: 2px; }
-  .auth-card { background: none; border: none; padding: 0; box-shadow: none; }
-  .account-toggle {
-    display: none; align-items: center; gap: 7px; font-size: 13px; font-weight: 600;
-    padding: 7px 12px 7px 10px; border-radius: 999px;
-  }
-  .account-toggle .chev { transition: transform .15s ease; }
-  .account-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
-  #account-bar-header .account-toggle { display: inline-flex; }
-  #account-bar-header .account-form {
-    display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 30;
-    width: 300px; max-width: calc(100vw - 32px); background: var(--surface-1); border: 1px solid var(--border);
-    border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-lg); text-align: left;
-  }
-  #account-bar-header .account-form.expanded { display: block; }
-  #account-bar-header .account-form h2 { font-size: 15px; margin: 0 0 10px; }
-  #account-bar-header #auth-signedin { font-size: 13px; }
-  #account-bar-header .auth-signedin-row { flex-wrap: wrap; }
-  #account-bar-header .auth-signedin-detail { display: none; }
-  #r-save-card .account-toggle { display: none; }
-  #r-save-card .auth-signedin-detail { display: inline; }
-  .auth-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-  .auth-row input {
-    /* 16px minimum: anything smaller makes iOS Safari zoom in when the field is focused */
-    font: inherit; font-size: 16px; padding: 8px 10px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border); background: var(--page); color: var(--ink-1);
-    min-width: 180px; flex: 1 1 180px;
-  }
-  .auth-note { font-size: 12px; color: var(--ink-3); margin: 8px 0 0; }
-  .auth-error { font-size: 13px; color: var(--bad); margin: 8px 0 0; }
-  .auth-link { background: none; border: none; color: var(--accent); padding: 0; font-size: 12px; cursor: pointer; }
-  .auth-signedin-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-  .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: 0 0 auto; }
-  .confirm-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
-  .confirm-row[hidden] { display: none; }
-
-  .quiz-top {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
-  }
-  .quiz-meta { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; }
-  .chip {
-    display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--ink-1); margin-left: 8px;
-  }
-  #timer {
-    display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-weight: 700;
-    padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink-1);
-    font-size: 13px; letter-spacing: 0.02em;
-  }
-  #timer::before {
-    content: ""; width: 12px; height: 12px; flex: 0 0 auto; background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10.5' r='7.3' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M10 6.6v4l2.7 1.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10.5' r='7.3' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M10 6.6v4l2.7 1.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
-  #timer.low { background: var(--bad-bg); color: var(--bad); }
-  @media (prefers-reduced-motion: no-preference) {
-    #timer.low { animation: timer-pulse 1.6s ease-in-out infinite; }
-  }
-  @keyframes timer-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(208,59,59,0); }
-    50% { box-shadow: 0 0 0 6px rgba(208,59,59,0.14); }
-  }
-  .progress-track {
-    height: 8px; border-radius: 4px; background: var(--grid);
-    margin-bottom: 16px; overflow: hidden;
-  }
-  .progress-fill { height: 100%; background: var(--accent); border-radius: 4px; width: 0; transition: width .25s ease; }
-  .quiz-card { box-shadow: var(--shadow-md); }
-  .qtext { font-size: 18px; font-weight: 650; line-height: 1.4; margin: 0 0 18px; white-space: pre-wrap; }
-  .multi-note { font-size: 13px; color: var(--ink-2); margin: -12px 0 14px; }
-  .options { display: grid; gap: 9px; margin-bottom: 16px; }
-  .opt {
-    text-align: left; padding: 12px 14px; border-radius: var(--radius-sm); line-height: 1.45;
-    border: 1px solid var(--border); background: var(--surface-1); color: var(--ink-1);
-    display: flex; gap: 12px; align-items: center; cursor: pointer; font-size: 14.5px;
-    transition: border-color .12s ease, background-color .12s ease, transform .08s ease;
-  }
-  @media (hover: hover) {
-    .opt:not(.locked):hover { border-color: var(--accent); }
-  }
-  .opt .key {
-    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-    width: 24px; height: 24px; border-radius: 50%; background: var(--grid); color: var(--ink-2);
-    font-weight: 700; font-size: 12px; transition: background-color .12s ease, color .12s ease;
-  }
-  .opt.selected { border-color: var(--accent); outline: 1px solid var(--accent); }
-  .opt.selected .key { background: var(--accent); color: #fff; }
-  .opt.correct { border-color: var(--good); background: var(--good-bg); outline: 1px solid var(--good); }
-  .opt.correct .key { background: var(--good); color: #fff; }
-  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); outline: 1px solid var(--bad); }
-  .opt.wrong .key { background: var(--bad); color: #fff; }
-  .opt.locked { cursor: default; }
-  .feedback { border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 16px; font-size: 14px; }
-  .feedback.ok { background: var(--good-bg); border: 1px solid var(--good); }
-  .feedback.no { background: var(--bad-bg); border: 1px solid var(--bad); }
-  .feedback .verdict { display: flex; align-items: center; gap: 8px; font-weight: 650; margin-bottom: 6px; }
-  .feedback .verdict::before {
-    content: ""; width: 18px; height: 18px; flex: 0 0 auto; background-color: currentColor;
-  }
-  .feedback.ok .verdict { color: var(--good); }
-  .feedback.ok .verdict::before {
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.3l4 4L16.5 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.3l4 4L16.5 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
-  .feedback.no .verdict { color: var(--bad); }
-  .feedback.no .verdict::before {
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
-  .quiz-actions { display: flex; gap: 10px; justify-content: flex-end; }
-
-  /* ---------------------------------------------------------------- results screen */
-  .results-score-card { margin-bottom: 14px; }
-  .results-score-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-  .score-ring-wrap { position: relative; width: 100px; height: 100px; flex: 0 0 auto; }
-  .score-ring { display: block; width: 100%; height: 100%; }
-  .score-ring-track { fill: none; stroke: var(--grid); stroke-width: 10; }
-  .score-ring-fill {
-    fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round;
-    transform-origin: 60px 60px; transform: rotate(-90deg);
-    transition: stroke-dashoffset .6s cubic-bezier(.4,0,.2,1), stroke .3s ease;
-  }
-  .score-ring-fill.band-good { stroke: var(--good); }
-  .score-ring-fill.band-warn { stroke: var(--warn); }
-  .score-ring-fill.band-bad { stroke: var(--bad); }
-  .score-ring-value {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 25px; font-weight: 700; letter-spacing: -0.01em;
-  }
-  .results-score-copy { flex: 1 1 220px; min-width: 0; }
-  .results-score-label { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
-  .results-sub { color: var(--ink-2); font-size: 14px; }
-  @media (prefers-reduced-motion: reduce) { .score-ring-fill { transition: none; } }
-
-  .domain-bar-row { padding: 11px 0; border-top: 1px solid var(--grid); }
-  .domain-bar-row:first-child { border-top: none; padding-top: 2px; }
-  .domain-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-  .domain-bar-name { font-size: 13.5px; color: var(--ink-1); }
-  .domain-flag {
-    display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11px; font-weight: 700;
-    color: var(--bad); text-transform: uppercase; letter-spacing: 0.02em; vertical-align: middle;
-  }
-  .domain-bar-value { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .domain-bar-track { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
-  .domain-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); transition: width .5s ease; }
-  .domain-bar-fill.band-good { background: var(--good); }
-  .domain-bar-fill.band-warn { background: var(--warn); }
-  .domain-bar-fill.band-bad { background: var(--bad); }
-  @media (prefers-reduced-motion: reduce) { .domain-bar-fill { transition: none; } }
-
-  .promo-slot { display: none; }
-  .promo-slot:not(:empty) { display: block; margin-bottom: 14px; }
-  .results-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-  /* ---------------------------------------------------------------- ads */
-  /* Ad containers are inert markup until ads.js decides (config + consent +
-     not-a-standalone-PWA) to insert an <ins> — :empty keeps them fully
-     collapsed (zero height, no visual footprint) until that happens, so the
-     page looks identical to today whenever no publisher ID is configured. */
-  .ad-slot:empty { display: none; }
-  .ad-slot[hidden] { display: none !important; }
-  /* Same reasoning as .promo-slot above: bare sibling cards have no gap of
-     their own, so a filled (non-empty) ad slot needs its own margin to stay
-     properly spaced from whatever comes after it. */
-  .ad-slot:not(:empty) { margin-bottom: 14px; }
-  .ad-slot .ad-label {
-    font-size: 11px; color: var(--ink-3); text-transform: uppercase;
-    letter-spacing: 0.04em; margin-bottom: 6px;
-  }
-  /* adsbygoogle.js sets data-ad-status="filled" or "unfilled" on the <ins>
-     once it decides whether it actually has a real ad to serve (Google's own
-     documented mechanism for this). Reserve space ONLY once genuinely
-     filled — protecting against CLS when a real ad loads — rather than
-     unconditionally the instant the (possibly-empty) element exists. Before
-     that status resolves, or while an account is still pending AdSense
-     review, the <ins> has no content and no forced height, so it stays
-     visually collapsed instead of showing as a permanent blank box. An
-     explicit "unfilled" result is hidden outright, matching Google's own
-     recommended CSS for this exact scenario. */
-  .ad-slot ins.adsbygoogle { display: block; }
-  .ad-slot ins.adsbygoogle[data-ad-status="filled"] { min-height: 250px; }
-  .ad-slot ins.adsbygoogle[data-ad-status="unfilled"] { display: none; }
-
-  .consent-banner {
-    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
-    z-index: 60; max-width: 640px; margin: 0 auto;
-    background: var(--surface-1); color: var(--ink-1); border: 1px solid var(--border-strong);
-    border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 14px 16px; font-size: 13px;
-  }
-  .consent-banner p { margin: 0 0 10px; }
-  .consent-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-
-  .link-btn {
-    background: none; border: none; padding: 0; color: var(--accent);
-    font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline;
-  }
-
-  .site-footer {
-    max-width: 980px; margin: 24px auto 0; padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3);
-  }
-  .site-footer a { color: var(--ink-3); }
-  .site-footer .footer-links { margin-bottom: 4px; }
-
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); }
-  th { color: var(--ink-2); font-weight: 600; font-size: 13px; }
-  td.num { font-variant-numeric: tabular-nums; }
-  .sessions-list { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
-  .sessions-list div { padding: 3px 0; border-top: 1px solid var(--grid); display: flex; justify-content: space-between; }
-  .chart-empty { color: var(--ink-3); font-size: 13px; padding: 30px 0; text-align: center; }
-  .footer-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .footer-tools .note { font-size: 12px; color: var(--ink-3); }
-  .chat-card { margin-top: 14px; box-shadow: none; }
-  /* Bare, non-.row cards (not spaced by grid gap) need their own margin —
-     this one sits directly above #home-ad-slot, which collapses to zero
-     height while empty (.ad-slot:empty), so without this the card would
-     touch whatever comes after it directly whenever no ad is showing. */
-  .guide-card { margin-bottom: 14px; }
-  .chat-log {
-    display: grid; gap: 8px; margin-bottom: 12px;
-    max-height: 260px; overflow-y: auto;
-  }
-  .chat-msg {
-    font-size: 14px; line-height: 1.45; padding: 9px 12px; border-radius: 10px;
-    max-width: 85%; white-space: pre-wrap; overflow-wrap: break-word;
-  }
-  .chat-msg.user { background: var(--accent-soft); justify-self: end; }
-  .chat-msg.bot { background: var(--page); border: 1px solid var(--border); justify-self: start; }
-  .chat-msg.error { color: var(--bad); }
-  .chat-msg.thinking { color: var(--ink-3); font-style: italic; }
-  .chat-row { display: flex; gap: 8px; }
-  .chat-row input {
-    /* 16px minimum so iOS Safari doesn't zoom on focus */
-    font: inherit; font-size: 16px; padding: 8px 10px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border); background: var(--page); color: var(--ink-1);
-    flex: 1 1 auto; min-width: 0;
-  }
-  .chat-note { font-size: 12px; color: var(--ink-3); margin: 8px 0 0; }
-
-  #tooltip {
-    position: fixed; pointer-events: none; z-index: 10; display: none;
-    background: var(--ink-1); color: var(--page); font-size: 12px;
-    padding: 5px 9px; border-radius: 6px; white-space: nowrap;
-  }
-  svg text { font-family: inherit; }
-
-  #toast-region {
-    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-    z-index: 50; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none;
-    width: 100%; padding: 0 16px;
-  }
-  .toast {
-    background: var(--ink-1); color: var(--page); font-size: 13.5px; padding: 10px 16px; border-radius: 999px;
-    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
-    max-width: min(90vw, 420px); text-align: center;
-  }
-  .toast.show { opacity: 1; transform: translateY(0); }
-  /* Fixed (not token-driven) dark red: --bad is tuned for text-on-light-surface
-     use and is too light against white text in dark mode (3.2:1) — this pairing
-     is checked independently at 6.5:1 in both themes since the toast is a
-     transient overlay, not a themed page surface. */
-  .toast.toast-error { background: #b3261e; color: #fff; }
-  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
-
-  .domain-pick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  /* Present for heading hierarchy / screen readers without changing the visual layout. */
-  .visually-hidden {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-  }
-  .guide-links { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .guide-links a {
-    display: block; font-size: 13px; color: var(--ink-2); text-decoration: none;
-    padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface-1);
-  }
-  .guide-links a:hover, .guide-links a:focus-visible { color: var(--accent); }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  /* Respect the notch / home-indicator when launched from the home screen */
-  body {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-  header { padding-top: calc(20px + env(safe-area-inset-top)); }
-  main { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-
-  /* Phone layout */
-  @media (max-width: 600px) {
-    header { padding-left: 14px; padding-right: 14px; }
-    header h1 { font-size: 17px; }
-    main { padding-left: 14px; padding-right: 14px; }
-    .card { padding: 14px; }
-    .stat .value { font-size: 24px; }
-    .hero-card { padding: 20px 18px; }
-    .hero-title { font-size: 21px; }
-    .hero-cta { width: 100%; }
-    .results-score-row { gap: 16px; }
-    .score-ring-wrap { width: 80px; height: 80px; }
-    .score-ring-value { font-size: 20px; }
-    /* Thumb-sized answer options and action buttons (44px Apple HIG minimum) */
-    .opt { padding: 13px 14px; font-size: 15px; }
-    .quiz-actions { flex-direction: column-reverse; }
-    .quiz-actions button { width: 100%; min-height: 46px; font-size: 16px; }
-    .results-actions { flex-direction: column-reverse; }
-    .results-actions button { width: 100%; min-height: 46px; font-size: 15px; }
-    .auth-row button { min-height: 42px; }
-    .auth-row .auth-link { min-height: 0; }
-    .mode-card button.primary { width: 100%; min-height: 42px; }
-    .domain-pick { width: 100%; }
-    .domain-pick select { flex: 1 1 auto; min-height: 42px; }
-    #account-bar-header .account-form { position: fixed; left: 12px; right: 12px; top: auto; width: auto; max-width: none; }
-  }
-</style>
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div>
-      <h1>GCP Associate Cloud Engineer — Practice</h1>
-      <p>Question bank aligned to the official exam guide. Progress is saved in this browser.</p>
-    </div>
-    <div class="account-bar" id="account-bar-header">
-      <div class="card auth-card" id="auth-card" hidden>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
+    <h1>GCP Associate Cloud Engineer practice</h1>
+  </div>
+  <div class="account-bar" id="account-bar-header">
+      <div class="auth-card" id="auth-card" hidden>
         <div id="auth-signedout" hidden>
           <button type="button" class="account-toggle" id="account-toggle-btn" aria-expanded="false" aria-controls="account-form" onclick="toggleAccountForm(this)">
-            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="4.5" y="9" width="11" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 9V6.3a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            <span>Save progress</span>
-            <svg class="chev" viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Save progress
           </button>
           <div class="account-form" id="account-form">
             <h2 id="account-form-heading">Save your progress</h2>
@@ -532,14 +55,14 @@
               <button id="auth-signup-btn">Create account</button>
               <button class="auth-link" id="auth-reset-btn">Forgot password?</button>
             </div>
-            <p class="auth-note">Sign in to save your progress to the cloud and access it from any device.
-              Without an account you can still practice — progress then stays in this browser only.</p>
+            <p class="auth-note">Sign in and your progress follows you to any device. You can practice without an
+              account too. Your progress then stays in this browser.</p>
           </div>
         </div>
         <div id="auth-signedin" hidden>
           <div class="auth-signedin-row">
             <span class="sync-dot" title="Cloud sync on"></span>
-            <span>Signed in as <strong id="auth-user-email"></strong><span class="auth-signedin-detail"> — progress syncs to the cloud.</span></span>
+            <span>Signed in as <strong id="auth-user-email"></strong><span class="auth-signedin-detail">. Your progress is saved to your account.</span></span>
             <button id="auth-signout-btn">Sign out</button>
           </div>
           <div class="confirm-row" id="signout-confirm" hidden>
@@ -550,216 +73,221 @@
         </div>
         <div class="auth-error" id="auth-error" hidden></div>
       </div>
-    </div>
   </div>
 </header>
 
 <main>
   <!-- HOME -->
   <section id="view-home">
-    <!-- Shown only when a saved localStorage snapshot of an in-progress quiz
-         exists — see saveQuizProgress()/renderResumeBanner() in app.js. Sits
-         above hero-firstrun since resuming an already-started session is
-         more urgent than the first-run pitch. -->
-    <section class="card hero-card" id="resume-card" hidden>
-      <p class="hero-eyebrow">In progress</p>
-      <h2 class="hero-title">Resume where you left off</h2>
-      <p class="hero-sub" id="resume-sub"></p>
-      <div class="resume-actions">
-        <button class="primary hero-cta" onclick="resumeQuiz()">Resume</button>
-        <button onclick="discardQuizProgress()">Discard</button>
-      </div>
-    </section>
-
-    <section class="card hero-card" id="hero-firstrun" hidden>
-      <p class="hero-eyebrow">658 practice questions · 5 exam domains · free</p>
-      <h2 class="hero-title">Study smarter for the Associate Cloud Engineer exam</h2>
-      <p class="hero-sub">Answer real exam-style questions, get a full explanation every time, and see
-        exactly which domains need more work — before you sit the real thing.</p>
-      <button class="primary hero-cta" onclick="startQuiz('quick')">Start practicing — 10 questions</button>
-      <p class="hero-note">No account needed. Progress saves automatically in this browser.</p>
-    </section>
-
-    <h2 class="visually-hidden" id="stat-tiles-heading">Your progress</h2>
-    <div class="row stats-row" id="stat-tiles"></div>
-
-    <h2 class="visually-hidden">Practice modes</h2>
-    <div class="row modes-row">
-      <div class="card mode-card">
-        <h3>Quick quiz</h3>
-        <p>10 questions, all domains. New questions first, then ones you missed.</p>
-        <button class="primary" onclick="startQuiz('quick')">Start</button>
-      </div>
-      <div class="card mode-card">
-        <h3>Mock exam</h3>
-        <p>50 questions weighted like the real exam, 120-minute timer.</p>
-        <button class="primary" onclick="startQuiz('mock')">Start</button>
-      </div>
-      <div class="card mode-card">
-        <h3>Domain practice</h3>
-        <p>20 questions from one exam domain.</p>
-        <div class="domain-pick">
-          <select id="domain-select"></select>
-          <button class="primary" onclick="startQuiz('domain')">Start</button>
+    <div class="sky">
+      <div class="sky-in">
+        <!-- One of these three speaks at a time (see renderDashboard() in app.js):
+             an unfinished quiz to pick up, the first visit, or the record so far. -->
+        <div class="say" id="resume-card" hidden>
+          <h2>You left a quiz half done.</h2>
+          <p id="resume-sub"></p>
+          <div class="resume-actions">
+            <button class="cloud-btn" onclick="resumeQuiz()">Pick it up again</button>
+            <button onclick="discardQuizProgress()">Discard it</button>
+          </div>
         </div>
-      </div>
-      <div class="card mode-card">
-        <h3>Review missed</h3>
-        <p id="missed-desc">Retry every question you last answered incorrectly.</p>
-        <button class="primary" id="missed-btn" onclick="startQuiz('missed')">Start</button>
+
+        <div class="say" id="hero-firstrun" hidden>
+          <h2>658 questions between you and a clear sky.</h2>
+          <p>Free practice for the Associate Cloud Engineer exam. Every puff in this cloud is a question. Get
+            it right and it clears. Every answer is explained, and you don't need an account.</p>
+          <button class="cloud-btn" onclick="startQuiz('quick')">Start with 10 questions</button>
+        </div>
+
+        <div class="say" id="hero-back" hidden>
+          <h2 id="outlook"></h2>
+          <div class="stat-line" id="stat-tiles"></div>
+          <button class="cloud-btn" onclick="startQuiz('quick')">Clear 10 more</button>
+        </div>
+
+        <div id="cloud"></div>
+        <h2 class="visually-hidden">Forecast by exam domain</h2>
+        <div id="bar-chart"></div>
+        <p class="key" id="cloud-key"></p>
       </div>
     </div>
 
-    <div class="row charts-row" id="charts-row">
-      <div class="card">
-        <div class="chart-head">
-          <h2>Score by session</h2>
+    <div class="wrap">
+      <section class="section">
+        <h2>Ways to practice</h2>
+        <div class="modes">
+          <div class="mode-card">
+            <h3>Quick quiz</h3>
+            <p>10 questions from all five domains. New ones first, then ones you missed.</p>
+            <button class="primary" onclick="startQuiz('quick')">Start</button>
+          </div>
+          <div class="mode-card">
+            <h3>Mock exam</h3>
+            <p>50 questions in 120 minutes, mixed like the real exam.</p>
+            <button class="primary" onclick="startQuiz('mock')">Start</button>
+          </div>
+          <div class="mode-card">
+            <h3>One domain</h3>
+            <p>20 questions from the part of the exam you choose.</p>
+            <div class="domain-pick">
+              <select id="domain-select" aria-label="Exam domain"></select>
+              <button class="primary" onclick="startQuiz('domain')">Start</button>
+            </div>
+          </div>
+          <div class="mode-card">
+            <h3>Stop the rain</h3>
+            <p id="missed-desc"></p>
+            <button class="primary" id="missed-btn" onclick="startQuiz('missed')">Start</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="charts-row">
+        <div class="section-head">
+          <h2>Your scores</h2>
           <select id="session-filter" aria-label="Filter sessions by quiz mode">
-            <option value="all">All modes</option>
+            <option value="all">All quizzes</option>
             <option value="quick">Quick quiz</option>
             <option value="mock">Mock exam</option>
-            <option value="domain">Domain practice</option>
-            <option value="missed">Review missed</option>
+            <option value="domain">One domain</option>
+            <option value="missed">Missed questions</option>
           </select>
         </div>
-        <div id="line-chart"></div>
-        <div class="sessions-list" id="sessions-list"></div>
-      </div>
-      <div class="card">
-        <h2>Accuracy by domain (all time)</h2>
-        <div id="bar-chart"></div>
-      </div>
-    </div>
+        <div class="record">
+          <div id="line-chart"></div>
+          <div class="sessions-list" id="sessions-list"></div>
+        </div>
+      </section>
 
-    <div class="card guide-card">
-      <h2>Free study guides</h2>
-      <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2)">Prose write-ups and sample questions for each exam domain — no account needed to read them.</p>
-      <div class="guide-links">
-        <a href="/study-guide/">Exam study guide (format, cost, FAQ)</a>
-        <a href="/topics/">Browse by topic (IAM, GKE, networking & more)</a>
-        <a href="/domains/setting-up-a-cloud-solution-environment/">Domain 1: Setting up a cloud environment</a>
-        <a href="/domains/planning-and-configuring-a-cloud-solution/">Domain 2: Planning & configuring</a>
-        <a href="/domains/deploying-and-implementing-a-cloud-solution/">Domain 3: Deploying & implementing</a>
-        <a href="/domains/ensuring-successful-operation/">Domain 4: Ensuring successful operation</a>
-        <a href="/domains/configuring-access-and-security/">Domain 5: Access & security</a>
-      </div>
-    </div>
+      <section class="section">
+        <h2>Read up first</h2>
+        <p>Plain write-ups of each part of the exam, with sample questions. No account needed.</p>
+        <div class="guide-links">
+          <a href="/study-guide/">Exam study guide: format, cost and FAQ</a>
+          <a href="/topics/">Browse by topic: IAM, GKE, networking and more</a>
+          <a href="/domains/setting-up-a-cloud-solution-environment/">Domain 1: Setting up a cloud environment</a>
+          <a href="/domains/planning-and-configuring-a-cloud-solution/">Domain 2: Planning and configuring</a>
+          <a href="/domains/deploying-and-implementing-a-cloud-solution/">Domain 3: Deploying and implementing</a>
+          <a href="/domains/ensuring-successful-operation/">Domain 4: Ensuring successful operation</a>
+          <a href="/domains/configuring-access-and-security/">Domain 5: Access and security</a>
+        </div>
+      </section>
 
-    <!-- Home-screen ad slot: below the fold, below every practice CTA and the
-         study guides — see ads.js. Collapses to zero height (.ad-slot:empty)
-         until a client ID + consent + a "home" slot ID are all configured. -->
-    <div class="card ad-slot" id="home-ad-slot" data-ad-name="home"></div>
+      <!-- Home-screen ad slot: below the fold, below every practice CTA and the
+           study guides, see ads.js. Collapses to zero height (.ad-slot:empty)
+           until a client ID + consent + a "home" slot ID are all configured. -->
+      <div class="section ad-slot" id="home-ad-slot" data-ad-name="home"></div>
 
-    <div class="card footer-tools">
-      <button onclick="exportProgress()">Export progress</button>
-      <button onclick="document.getElementById('import-file').click()">Import progress</button>
-      <input type="file" id="import-file" accept=".json" hidden onchange="importProgress(this)">
-      <button id="reset-btn" onclick="askResetProgress()">Reset progress</button>
-      <span class="confirm-row" id="reset-confirm" hidden>
-        <span>Delete all progress? This can't be undone.</span>
-        <button class="danger" type="button" onclick="confirmResetProgress()">Yes, delete</button>
-        <button type="button" onclick="cancelResetProgress()">Cancel</button>
-      </span>
-      <span class="note" id="bank-note"></span>
+      <section class="section footer-tools">
+        <button onclick="exportProgress()">Export progress</button>
+        <button onclick="document.getElementById('import-file').click()">Import progress</button>
+        <input type="file" id="import-file" accept=".json" hidden onchange="importProgress(this)">
+        <button id="reset-btn" onclick="askResetProgress()">Reset progress</button>
+        <span class="confirm-row" id="reset-confirm" hidden>
+          <span>Delete all progress? This can't be undone.</span>
+          <button class="danger" type="button" onclick="confirmResetProgress()">Yes, delete</button>
+          <button type="button" onclick="cancelResetProgress()">Cancel</button>
+        </span>
+        <span class="note" id="bank-note"></span>
+      </section>
     </div>
   </section>
 
   <!-- QUIZ -->
   <section id="view-quiz" hidden>
-    <div class="quiz-top">
-      <div class="quiz-meta">
-        <span id="q-counter"></span><span class="chip" id="q-domain"></span>
+    <div class="quiz-sky">
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <span id="q-counter"></span><span id="q-domain"></span>
+        </div>
+        <div class="quiz-meta">
+          <span id="timer" hidden></span>
+          <button onclick="quitQuiz()">End quiz</button>
+        </div>
       </div>
-      <div class="quiz-meta">
-        <span id="timer" hidden></span>
-        <button onclick="quitQuiz()" style="margin-left:12px">End session</button>
-      </div>
+      <div class="q-puffs" id="q-progress" role="img"></div>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
-    <div class="card quiz-card">
-      <p class="qtext" id="q-text"></p>
-      <p class="multi-note" id="q-multinote" hidden>Select all answers that apply, then check.</p>
-      <div class="options" id="q-options"></div>
-      <div class="feedback" id="q-feedback" hidden>
-        <div class="verdict" id="q-verdict"></div>
-        <div id="q-explanation"></div>
-      </div>
-      <div class="quiz-actions">
-        <button class="primary" id="q-check" onclick="checkAnswer()" disabled>Check answer</button>
-        <button class="primary" id="q-next" onclick="nextQuestion()" hidden>Next</button>
-      </div>
-    </div>
+    <div class="wrap">
+      <div class="quiz-card">
+        <p class="qtext" id="q-text"></p>
+        <p class="multi-note" id="q-multinote" hidden>Select every answer that applies, then check.</p>
+        <div class="options" id="q-options"></div>
+        <div class="feedback" id="q-feedback" aria-live="polite" hidden>
+          <span id="q-weather" style="display:contents"></span>
+          <div class="verdict" id="q-verdict"></div>
+          <div id="q-explanation"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="primary" id="q-check" onclick="checkAnswer()" disabled>Check answer</button>
+          <button class="primary" id="q-next" onclick="nextQuestion()" hidden>Next</button>
+        </div>
 
-    <!-- Quiz-flow ad slot: a footer position, outside the question card and
-         below the Check/Next buttons — physically separated from every
-         clickable option, so it's visible for the whole question rather than
-         gated to only after checking. renderQuestion() in app.js reveals it;
-         AdsBridge.reveal()'s dataset.filled guard means it's inserted once
-         and stays put — a fresh question never re-requests a new ad. -->
-    <div class="card ad-slot" id="quiz-ad-slot" data-ad-name="quizFeedback" hidden></div>
+        <!-- Quiz-flow ad slot: a footer position, outside the question and below
+             the Check/Next buttons, physically separated from every clickable
+             option. renderQuestion() in app.js reveals it; AdsBridge.reveal()'s
+             dataset.filled guard means it's inserted once and stays put, so a
+             fresh question never re-requests a new ad. -->
+        <div class="ad-slot" id="quiz-ad-slot" data-ad-name="quizFeedback" hidden></div>
+      </div>
 
-    <!-- Chat is switched off: GEMINI_API_KEY has been removed from the Netlify
-         environment, so /api/chat returns 500 and this panel would only show an
-         error. To turn it back on, restore GEMINI_API_KEY in Netlify (the
-         endpoint is now origin-checked and rate-limited, see
-         netlify/functions/chat.mjs) and delete the `hidden` attribute below. -->
-    <div class="card chat-card" hidden>
-      <h2>Not sure what a term means? Ask.</h2>
-      <div class="chat-log" id="chat-log" hidden></div>
-      <form class="chat-row" id="chat-form">
-        <input id="chat-input" placeholder='e.g. "What is a service account?"'
-               autocomplete="off" maxlength="500">
-        <button class="primary" id="chat-send" type="submit">Ask</button>
-      </form>
-      <p class="chat-note">Explains GCP terms and services — it won't reveal the answer to the current question.</p>
+      <!-- Chat is switched off: GEMINI_API_KEY has been removed from the Netlify
+           environment, so /api/chat returns 500 and this panel would only show an
+           error. To turn it back on, restore GEMINI_API_KEY in Netlify (the
+           endpoint is now origin-checked and rate-limited, see
+           netlify/functions/chat.mjs) and delete the `hidden` attribute below. -->
+      <div class="chat-card" hidden>
+        <h2>Not sure what a term means? Ask.</h2>
+        <div class="chat-log" id="chat-log" hidden></div>
+        <form class="chat-row" id="chat-form">
+          <input id="chat-input" placeholder='e.g. "What is a service account?"'
+                 autocomplete="off" maxlength="500">
+          <button class="primary" id="chat-send" type="submit">Ask</button>
+        </form>
+        <p class="chat-note">Explains GCP terms and services. It won't reveal the answer to the current question.</p>
+      </div>
     </div>
   </section>
 
   <!-- RESULTS -->
   <section id="view-results" hidden>
-    <div class="card results-score-card">
-      <div class="results-score-row">
-        <div class="score-ring-wrap" aria-hidden="true">
-          <svg class="score-ring" viewBox="0 0 120 120">
-            <circle class="score-ring-track" cx="60" cy="60" r="52"></circle>
-            <circle class="score-ring-fill" id="r-ring" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="score-ring-value" id="r-score"></div>
+    <div class="sky">
+      <div class="sky-in">
+        <div class="result">
+          <div>
+            <h2><span id="r-score"></span> <span id="r-score-label"></span></h2>
+            <p id="r-sub"></p>
+            <div class="results-actions">
+              <button class="primary" id="r-weakest-cta" onclick="practiceWeakestDomain()" hidden></button>
+              <button class="primary" onclick="startQuiz(lastMode)" id="r-again">Practice again</button>
+              <button onclick="goHome()">Back to the cloud</button>
+            </div>
+          </div>
+          <div id="r-picture"></div>
         </div>
-        <div class="results-score-copy">
-          <div class="results-score-label" id="r-score-label"></div>
-          <div class="results-sub" id="r-sub"></div>
+        <div id="r-breakdown-card">
+          <h2>This quiz, by domain</h2>
+          <div id="r-breakdown"></div>
         </div>
       </div>
     </div>
 
-    <div class="card" id="r-breakdown-card" style="margin-bottom:14px">
-      <h2>Accuracy by domain this session</h2>
-      <div id="r-breakdown"></div>
-    </div>
+    <div class="wrap">
+      <div class="save-card" id="r-save-card" hidden>
+        <div id="r-save-card-inner"></div>
+      </div>
 
-    <div class="card" id="r-save-card" hidden style="margin-bottom:14px">
-      <div id="r-save-card-inner"></div>
-    </div>
-
-    <!-- PROMO SLOT: ad unit goes here — the highest-intent moment on the site.
-         Revealed lazily by finishQuiz() in app.js (via AdsBridge.reveal), which
-         also matches the results screen being hidden until a quiz finishes.
-         .promo-slot/.ad-slot both collapse to zero height while empty, so this
-         stays invisible whenever no publisher ID + slot + consent are configured. -->
-    <div class="card promo-slot ad-slot" id="results-promo-slot" data-ad-name="results"></div>
-
-    <div class="results-actions">
-      <button class="primary" id="r-weakest-cta" onclick="practiceWeakestDomain()" hidden></button>
-      <button class="primary" onclick="startQuiz(lastMode)" id="r-again">Practice again</button>
-      <button onclick="goHome()">Back to dashboard</button>
+      <!-- PROMO SLOT: the highest-intent moment on the site. Revealed lazily by
+           finishQuiz() in app.js (via AdsBridge.reveal), and collapsed to zero
+           height while empty, so it stays invisible whenever no publisher ID +
+           slot + consent are configured. -->
+      <div class="section promo-slot ad-slot" id="results-promo-slot" data-ad-name="results"></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
   <p>GCP ACE Practice is an independent study tool and is not affiliated with or endorsed by Google.</p>
 </footer>
@@ -786,6 +314,7 @@
 <script defer src="data/scenarios-a.js"></script>
 <script defer src="data/scenarios-b.js"></script>
 <script defer src="data/scenarios-c.js"></script>
+<script defer src="sky.js"></script>
 <script defer src="app.js"></script>
 <script defer src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>

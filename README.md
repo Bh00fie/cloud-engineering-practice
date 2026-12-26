@@ -53,8 +53,9 @@ and safe-area padding for notched phones.
 ## What's inside
 
 ```
-index.html          App shell, styling, view layout
-app.js              All application logic (quiz engine, progress tracking, charts)
+index.html          App shell and view layout
+app.js              All application logic (quiz engine, progress tracking, score chart)
+sky.js              Draws the weather: the cloud of questions, the domain forecast, the results
 auth.js             Firebase Authentication + Firestore cloud sync (ES module)
 firebase-config.js  Firebase web-app config for project ace-practice-91738 (not secret)
 firestore.rules     Firestore security rules (the DEPLOYED version — keep in sync)
@@ -84,7 +85,10 @@ seo.config.mjs      THE single place the site's public base URL lives (see "SEO 
 tools/
   build-pages.mjs   Generates the static SEO pages listed below — run manually, see below
 styles/
-  pages.css         Shared stylesheet for the generated /study-guide/ and /domains/ pages
+  base.css          Typefaces, colours (day and night), buttons, footer: used by every page
+  app.css           The practice app
+  pages.css         The generated study guide, domain, topic and info pages
+fonts/              Bagel Fat One (headings) and Atkinson Hyperlegible Next (text), both OFL
 study-guide/index.html   Generated: "what's on the exam" page (format, cost, FAQ, links to every domain)
 domains/<slug>/index.html  Generated: one real study page per exam domain, with sample questions
 about/index.html    Generated: what this site is, and that questions are original (not dumps)
@@ -96,6 +100,25 @@ robots.txt          Generated: allows crawling, points crawlers at sitemap.xml
 
 The per-domain question counts mirror the official exam weighting
 (~20% / 18% / 22% / 20% / 20%).
+
+---
+
+## The design: clear the cloud
+
+The question bank is drawn as one cloud with a puff for every question. Get a question right and
+its puff clears, so the sun behind shows through. Get it wrong and the puff goes dark and rains
+until you get it right. The picture is never decoration: it is your saved progress, one puff per
+question, in five slices that line up with the five exam domains.
+
+- **`sky.js` only draws.** It is handed the questions and the saved attempts, and changes neither.
+- **One weather scale** is used everywhere (`WEATHER` in `sky.js`): 90% clear skies, 80% sunny, 65%
+  bright spells, 50% cloudy, 30% rain, and storms below that.
+- **Colours live in `styles/base.css` only.** Dark mode is the same sky at night. The sky brightens
+  from `--sky-start` to `--sky-clear` as the cloud goes.
+- **Right and wrong are never told by colour alone**: the answer is always given in words too.
+- Everything holds still for visitors who ask for reduced motion.
+- `icons/og-cloud.png` is the link preview, a 1200 x 630 picture of the first screen.
+- The look before this one (August to December 2026) is kept on the `old-look` branch.
 
 ---
 

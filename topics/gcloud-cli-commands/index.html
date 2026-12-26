@@ -12,24 +12,34 @@
 <meta property="og:description" content="The gcloud CLI commands most tested on the GCP ACE exam: config, auth, impersonation, and the difference between gcloud, Cloud Shell, and the Console — free sample questions.">
 <meta property="og:url" content="https://cloudaceprep.com/topics/gcloud-cli-commands/">
 <meta property="og:site_name" content="GCP ACE Practice">
-<meta property="og:image" content="https://cloudaceprep.com/icons/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cloudaceprep.com/icons/og-cloud.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gcloud CLI Commands — GCP ACE Exam Guide">
 <meta name="twitter:description" content="The gcloud CLI commands most tested on the GCP ACE exam: config, auth, impersonation, and the difference between gcloud, Cloud Shell, and the Console — free sample questions.">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b7bdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2f6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/base.css">
 <link rel="stylesheet" href="../../styles/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GCP ACE Practice","item":"https://cloudaceprep.com/"},{"@type":"ListItem","position":2,"name":"Study guide","item":"https://cloudaceprep.com/study-guide/"},{"@type":"ListItem","position":3,"name":"Topics","item":"https://cloudaceprep.com/topics/"},{"@type":"ListItem","position":4,"name":"gcloud CLI Commands","item":"https://cloudaceprep.com/topics/gcloud-cli-commands/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"GCP ACE: gcloud CLI Commands — sample questions","about":{"@type":"Thing","name":"Google Cloud Associate Cloud Engineer exam — gcloud CLI Commands"},"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Google Cloud Associate Cloud Engineer certification"},"hasPart":[{"@type":"Question","name":"Which command shows the account, project, and other properties of your active gcloud configuration?","acceptedAnswer":{"@type":"Answer","text":"gcloud config list — gcloud config list prints the active configuration's properties (account, project, region/zone). auth login authenticates, projects describe shows metadata of a project (not your CLI config), and configurations create makes a new profile."}},{"@type":"Question","name":"You need to run gcloud commands as a service account from your workstation for a script. Which approach is recommended TODAY over downloading a JSON key?","acceptedAnswer":{"@type":"Answer","text":"Use service account impersonation with gcloud --impersonate-service-account after granting yourself Token Creator — Impersonation issues short-lived credentials and requires the roles/iam.serviceAccountTokenCreator grant, avoiding long-lived key files that can leak. Downloaded JSON keys are discouraged and often blocked by org policy; service accounts have no passwords, and groups don't confer identity."}},{"@type":"Question","name":"Which command authenticates your user account in the gcloud CLI on a new machine?","acceptedAnswer":{"@type":"Answer","text":"gcloud auth login — gcloud auth login opens a browser flow to authenticate your Google identity (gcloud auth application-default login is the related command for Application Default Credentials used by client libraries). The other commands are not valid."}},{"@type":"Question","name":"You want to see all projects your account can access. Which command do you run?","acceptedAnswer":{"@type":"Answer","text":"gcloud projects list — gcloud projects list enumerates projects on which you hold at least resourcemanager.projects.get. gcloud config list shows CLI settings, and the others aren't valid commands."}},{"@type":"Question","name":"Your script must run gcloud non-interactively in CI and answer 'yes' to prompts automatically. Which flag helps?","acceptedAnswer":{"@type":"Answer","text":"--quiet (or -q) to disable prompts and accept defaults — --quiet suppresses interactive prompts, using default answers (aborting when there is no safe default) — standard for automation. The other flags don't exist globally in gcloud."}},{"@type":"Question","name":"What does gcloud auth application-default login configure?","acceptedAnswer":{"@type":"Answer","text":"Application Default Credentials used by client libraries and tools like Terraform running locally — ADC is the credential chain client libraries look up; the application-default login command stores user credentials for local development so code and Terraform can authenticate. gcloud auth login (without application-default) is what authenticates the CLI itself — the two are separate credential stores."}}]}</script>
 </head>
 <body>
-<nav class="site-nav"><a href="../../">GCP ACE Practice</a> · <a href="../../study-guide/">Study guide</a></nav>
-<div class="wrap">
+<header class="page-sky">
+<nav class="site-nav">
+  <a class="brand" href="../../"><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>GCP ACE Practice</a>
+  <a href="../../study-guide/">Study guide</a>
+  <a href="../../topics/">Topics</a>
+</nav>
+<div class="page-title">
+<svg class="page-cloud" viewBox="0 0 84 60" aria-hidden="true"><circle cx="54" cy="23" r="20" fill="var(--sun)"/><g fill="var(--puff)"><circle cx="20" cy="41" r="14"/><circle cx="38" cy="31" r="18"/><circle cx="58" cy="42" r="13"/><rect x="20" y="36" width="38" height="19"/></g></svg>
   <p class="crumbs"><a href="../../">GCP ACE Practice</a> / <a href="../../study-guide/">Study guide</a> / <a href="../../topics/">Topics</a> / gcloud CLI Commands</p>
   <h1>gcloud CLI Commands</h1>
   <p class="lede">What actually gets tested on the Google Cloud Associate Cloud Engineer exam,
   the traps to know, and 6 free sample questions with full explanations.</p>
+</div>
+</header>
+<main class="wrap">
 
   <p>The ACE exam expects you to recognize what a <code>gcloud</code> command does when you see it, not memorize every flag. <code>gcloud config list</code> prints the active configuration's properties — account, project, default region/zone — which is different from <code>gcloud projects list</code> (enumerates every project you can at least <code>resourcemanager.projects.get</code> on) and different again from <code>gcloud projects describe</code> (metadata for one specific project). Mixing these three up is one of the exam's most common wrong-answer patterns.</p>
   <p>On authentication, <code>gcloud auth login</code> opens a browser flow to authenticate your own Google identity for interactive CLI use; the related but distinct <code>gcloud auth application-default login</code> sets up Application Default Credentials for code and client libraries running on your machine — the exam expects you to know these are two different credential stores serving two different purposes, not the same command twice.</p>
@@ -117,11 +127,11 @@
     <div class="explain"><strong>Why:</strong> ADC is the credential chain client libraries look up; the application-default login command stores user credentials for local development so code and Terraform can authenticate. gcloud auth login (without application-default) is what authenticates the CLI itself — the two are separate credential stores.</div>
   </div>
 
-  <div class="card" style="text-align:center">
+  <div class="card band">
     <h3>Practice this for real</h3>
     <p>The app has dozens more questions on this and every other topic, with instant scoring,
-    spaced repetition of what you get wrong, and progress tracking across sessions.</p>
-    <a class="cta" href="../../?domain=1#view-home">Start practicing →</a>
+    the ones you get wrong brought back to you, and progress tracking across sessions.</p>
+    <a class="cta" href="../../?domain=1#view-home">Start practicing</a>
   </div>
 
   <h2>This topic shows up in</h2>
@@ -147,13 +157,13 @@
       <a href="../data-protection-encryption-and-secret-manager/"><strong>Topic</strong>Data Protection: Encryption &amp; Secret Manager</a>
       <a href="../infrastructure-as-code-and-cloud-shell/"><strong>Topic</strong>Infrastructure as Code &amp; Cloud Shell</a>
   </div>
-</div>
+</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="../../">GCP ACE Practice</a> — free practice questions and explanations for the
-    Google Cloud Associate Cloud Engineer exam. Not affiliated with Google.
+    <a href="../../">Practice</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span>
   </div>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a><span id="cookie-prefs-slot"></span></p>
+  <p>GCP ACE Practice has free practice questions and explanations for the Google Cloud Associate Cloud
+    Engineer exam. It is not affiliated with or endorsed by Google.</p>
 </footer>
 <!-- Analytics + ad config/loaders — both inert (no script requests, no
      cookies, no DOM insertion) while their respective config values are
