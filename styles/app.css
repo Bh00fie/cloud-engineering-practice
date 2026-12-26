@@ -67,7 +67,7 @@ header.top h1 { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.1; }
 
 /* ----------------------------------------------------------------- forecast */
 
-.forecast { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+.forecast { display: grid; grid-template-columns: var(--slices, repeat(auto-fit, minmax(200px, 1fr))); margin: 0; padding: 0; list-style: none; }
 .forecast li { padding: 4px 18px 0; border-left: 2px solid color-mix(in srgb, var(--ink) 26%, transparent); }
 .forecast li:first-child { padding-left: 0; border-left: 0; }
 .forecast li { display: flex; flex-direction: column; align-items: flex-start; }

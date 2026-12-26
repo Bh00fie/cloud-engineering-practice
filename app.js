@@ -8,15 +8,14 @@ const BANK = window.QUESTION_BANK || [];
 
 const DOMAINS = {
   1: "Setting up a cloud solution environment",
-  2: "Planning and configuring a cloud solution",
-  3: "Deploying and implementing a cloud solution",
-  4: "Ensuring successful operation",
-  5: "Configuring access and security",
+  2: "Planning and implementing a cloud solution",
+  3: "Ensuring successful operation",
+  4: "Configuring access and security",
 };
 
-// Weighting from the exam guide in use until 30 June 2026 (20/17.5/25/20/17.5),
-// applied to a 50-question mock. The current guide has four sections (20/30/30/20).
-const MOCK_MIX = { 1: 10, 2: 9, 3: 12, 4: 10, 5: 9 };
+// The current exam guide weights its four sections 20/30/30/20. This is that,
+// applied to a 50-question mock. (Until mid-2026 there were five sections.)
+const MOCK_MIX = { 1: 10, 2: 15, 3: 15, 4: 10 };
 
 const STORE_KEY = "gcp-ace-progress-v1";
 const QUIZ_RESUME_KEY = "gcp-ace-quiz-inprogress-v1";
@@ -188,6 +187,19 @@ function buildQuizSet(mode) {
 
 let quiz = null;       // { qs, i, correct, byDomain, mode, checked, selection }
 let lastMode = "quick";
+
+// Right and total per domain for the questions already answered in a quiz that
+// is being picked up again. Counted from the saved answers and not read from the
+// snapshot, so a quiz started under older domain numbers still adds up.
+function tallyByDomain(answered) {
+  const byDomain = {};
+  for (const q of answered) {
+    const row = (byDomain[q.domain] ??= [0, 0]);
+    row[0] += store.attempts[q.id]?.last === 1 ? 1 : 0;
+    row[1] += 1;
+  }
+  return byDomain;
+}
 let timerHandle = null;
 let timerEndsAt = null;
 
@@ -382,9 +394,10 @@ function quitQuiz() {
 // What a score means. The weather gives the feel of it; this says it plainly.
 function scoreMeaning(pct, mode) {
   if (mode !== "mock") return "";
-  if (pct >= 90) return " That's well past the usual pass mark of about 70%.";
-  if (pct >= 70) return " That's at or above the usual pass mark of about 70%.";
-  return " The usual pass mark is about 70%, so keep going.";
+  // Google doesn't publish the pass mark, so this never claims to know it.
+  if (pct >= 90) return " That's well past 70%, a common target. Google doesn't publish the real pass mark.";
+  if (pct >= 70) return " That's past 70%, a common target. Google doesn't publish the real pass mark.";
+  return " Aim for 70% or more. Google doesn't publish the real pass mark.";
 }
 
 // Set alongside the breakdown so the "Practice weakest domain" button (in the
@@ -544,7 +557,7 @@ function renderResumeBanner() {
   // auto-finished (and recorded) rather than offered as "resumable" with a
   // dead clock. This runs quietly — no banner flash before it resolves.
   if (saved.mode === "mock" && saved.timerEndsAt && saved.timerEndsAt <= Date.now()) {
-    quiz = { qs, i: saved.i, correct: saved.correct, byDomain: saved.byDomain, mode: saved.mode, checked: false, selection: new Set() };
+    quiz = { qs, i: saved.i, correct: saved.correct, byDomain: tallyByDomain(qs.slice(0, saved.i)), mode: saved.mode, checked: false, selection: new Set() };
     finishQuiz(true);
     return;
   }
@@ -567,7 +580,7 @@ function resumeQuiz() {
 
   layoutAuthForHome();
   lastMode = saved.mode;
-  quiz = { qs, i: saved.i, correct: saved.correct, byDomain: saved.byDomain, mode: saved.mode, checked: false, selection: new Set() };
+  quiz = { qs, i: saved.i, correct: saved.correct, byDomain: tallyByDomain(qs.slice(0, saved.i)), mode: saved.mode, checked: false, selection: new Set() };
   resetChat();
   show("view-quiz");
   const timerEl = document.getElementById("timer");
@@ -632,7 +645,7 @@ function renderDashboard() {
     : "Try again at any question you last got wrong. There are none yet.";
   document.getElementById("missed-btn").disabled = counts.wrong === 0;
   document.getElementById("bank-note").textContent =
-    `${BANK.length} questions across 5 domains. Your progress is kept in this browser.`;
+    `${BANK.length} questions across ${Object.keys(DOMAINS).length} domains. Your progress is kept in this browser.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -672,8 +685,8 @@ function renderLineChart() {
     return;
   }
 
-  // Every quiz is a sun or a cloud, standing at its score. The line across is the
-  // usual pass mark.
+  // Every quiz is a sun or a cloud, standing at its score. The line across is a
+  // target to aim for, not Google's pass mark, which isn't published.
   const W = 640, H = 270, padL = 40, padR = 62, padT = 22, padB = 28;
   const iw = W - padL - padR, ih = H - padT - padB;
   const yOf = (pct) => padT + ih - (pct / 100) * ih;
@@ -688,7 +701,7 @@ function renderLineChart() {
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your last ${sessions.length} scores, the latest ${last.pct}%">
       <rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" rx="18" fill="var(--panel)"/>
       <line x1="${padL}" y1="${yOf(70)}" x2="${W - padR}" y2="${yOf(70)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-      <text x="${padL + 12}" y="${yOf(70) - 8}">Usual pass mark, about 70%</text>
+      <text x="${padL + 12}" y="${yOf(70) - 8}">Aim for 70% or more</text>
       <text x="${padL - 9}" y="${yOf(100) + 10}" text-anchor="end">100</text>
       <text x="${padL - 9}" y="${yOf(0)}" text-anchor="end">0</text>
       <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -707,7 +720,7 @@ function renderLineChart() {
   });
 }
 
-// The five domains under the cloud: accuracy over every answer so far.
+// The domains under the cloud: accuracy over every answer so far.
 function renderForecast() {
   const rows = Object.keys(DOMAINS).map(Number).map((d) => {
     let c = 0, t = 0, seen = 0, total = 0;
@@ -896,7 +909,7 @@ window.showToast = showToast;
   // pre-selected mode instead of a generic homepage. Purely cosmetic —
   // falls through quietly if the param is absent or invalid.
   const domainParam = Number(new URLSearchParams(location.search).get("domain"));
-  if (domainParam >= 1 && domainParam <= 5) {
+  if (DOMAINS[domainParam]) {
     sel.value = String(domainParam);
   }
 

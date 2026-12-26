@@ -4,7 +4,7 @@
  * The weather. The question bank is drawn as one big cloud with a puff for every
  * question: unseen puffs are white, a right answer clears its puff away, and a
  * wrong one turns it dark and makes it rain until it is put right. The cloud is
- * cut into five slices, one per exam domain, that sit above the domain forecast.
+ * cut into slices, one per exam domain, that sit above the domain forecast.
  *
  * Nothing here decides anything about the quiz. app.js passes in the questions
  * and the saved attempts, and this file only draws them. Colours are CSS custom
@@ -54,13 +54,14 @@ window.Sky = (() => {
   const BASE = 400;         // the flat underside of the cloud
   const STEP = 17.4;        // distance between neighbouring puffs
   const ROW = STEP * 0.866; // rows of a hexagonal grid
-  // Slices are wider at the ends so the cloud is low there and tall in the middle.
+  // One slice per domain, wider for domains with more questions so that the
+  // cloud stays low at the ends and tall in the middle. The columns of the
+  // forecast underneath use the same widths (--slices), so they line up.
   const SLICES = [
-    { x: 0, w: 246, lean: 0.68, tall: 158 },
-    { x: 246, w: 172, lean: 0.54, tall: 212 },
-    { x: 418, w: 180, lean: 0.5, tall: 246 },
-    { x: 598, w: 170, lean: 0.44, tall: 206 },
-    { x: 768, w: 232, lean: 0.34, tall: 164 },
+    { x: 0, w: 235, lean: 0.68, tall: 170 },
+    { x: 235, w: 315, lean: 0.52, tall: 250 },
+    { x: 550, w: 255, lean: 0.42, tall: 215 },
+    { x: 805, w: 195, lean: 0.34, tall: 165 },
   ];
 
   // The same question always gets the same wobble, so the cloud never reshuffles.
@@ -159,7 +160,7 @@ window.Sky = (() => {
    * rows: [{ d, name, pct (or null), note, action (HTML, optional), flag }]
    */
   function forecast(host, rows) {
-    host.innerHTML = `<ol class="forecast">${rows.map((r) => {
+    host.innerHTML = `<ol class="forecast"${rows.length === SLICES.length ? ` style="--slices:${SLICES.map((s) => `${s.w}fr`).join(" ")}"` : ""}>${rows.map((r) => {
       const w = weather(r.pct);
       return `<li${r.flag ? ' class="is-weakest"' : ""}>
         ${glyph(w.kind)}
