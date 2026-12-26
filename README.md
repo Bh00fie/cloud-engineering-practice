@@ -180,9 +180,9 @@ make its slice bigger in `SLICES` in `sky.js`.
 
 ## Still to fix
 
-- The contact page shows a placeholder email address (`TODO-owner-email@example.com`). Set a real one in
-  `tools/build-pages.mjs` and regenerate.
-- The privacy page says visitors in the EEA and UK get no personalised ads. Nothing in the code enforces that. See
+- Nobody can remove their own account in the app, only their progress. The contact page sends them to GitHub issues,
+  which are public. A "Delete account" button would fix that.
+- Google may expect a certified consent banner for visitors in the EEA, the UK and Switzerland. See
   [Analytics, ads and consent](docs/ads-and-analytics.md).
 - Analytics and ads each show their own consent banner, in the same place. They should become one.
 
